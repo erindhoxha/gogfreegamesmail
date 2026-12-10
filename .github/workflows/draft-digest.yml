@@ -1,6 +1,7 @@
 name: Draft GOG digest
 
-# Creates a Mailjet campaign draft from the pending queue and emails a test copy for review.
+# Creates a Mailjet campaign draft from the pending queue and emails a test copy for review,
+# then updates the website: the list, the home section and the email cards next to the headline.
 # Nothing reaches subscribers until the draft is sent by hand in Mailjet.
 # GitHub cron is UTC only, and scheduled runs often start hours late. So this runs
 # hourly through the evening and draft-digest.js makes one draft per day, on the first
@@ -46,13 +47,14 @@ jobs:
       - name: Commit state
         run: |
           set -euo pipefail
-          if git diff --quiet -- data; then
+          if git diff --quiet -- data docs; then
             echo "No state change."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data
-          git commit -m "chore: mark drafted games as seen"
+          # data: games marked as drafted; docs: the site and its email cards
+          git add data docs
+          git commit -m "chore: mark drafted games as seen, update the site"
           git pull --rebase --autostash
           git push

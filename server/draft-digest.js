@@ -12,6 +12,8 @@ const path = require("path");
 const Mailjet = require("node-mailjet");
 const { readState, writeState, gameKey } = require("./state");
 const { buildSubject, buildHtml, buildText } = require("./email");
+const { buildSite } = require("./site");
+const { drawCard } = require("./card");
 
 const SEND_TIMEZONE = "Europe/Berlin";
 const SEND_HOUR = 17;
@@ -204,6 +206,18 @@ async function main() {
   state.pending = [];
   state.lastDraftDay = today;
   writeState(state);
+
+  // Then the website: the list and home section (the checker already keeps these current, this
+  // just makes sure), and the email cards next to the headline, redrawn from this email.
+  try {
+    const { listChanged, homeChanged } = buildSite(draftedAt);
+    console.log(`site ${listChanged || homeChanged ? "updated" : "unchanged"}`);
+    drawCard(html);
+    console.log(`email cards redrawn: ${games[0].title}`);
+  } catch (error) {
+    // The draft exists either way, so don't fail the run over the website.
+    console.error(`site update failed: ${error.message}`);
+  }
 }
 
 if (require.main === module) {
