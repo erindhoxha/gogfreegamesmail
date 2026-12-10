@@ -2,7 +2,9 @@ name: Check GOG free games
 
 on:
   schedule:
-    - cron: "*/30 * * * *"
+    # Odd minutes: GitHub often delays or drops scheduled runs at :00 and :30, which is
+    # what "*/30" means. On that schedule this ran only 2-3 times a day instead of 48.
+    - cron: "13,43 * * * *"
   workflow_dispatch:
 
 permissions:

@@ -7,7 +7,7 @@ name: Draft GOG digest
 # run at or after 17:00 Europe/Berlin.
 on:
   schedule:
-    - cron: "5 15-21 * * *" # 16:05-22:05 CET / 17:05-23:05 CEST
+    - cron: "17 15-21 * * *" # 16:17-22:17 CET / 17:17-23:17 CEST (odd minute: GitHub delays or drops :00/:30 runs)
   workflow_dispatch:
 
 permissions:
