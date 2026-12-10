@@ -101,6 +101,36 @@ function listRow(g, now) {
             </li>`;
 }
 
+// Structured data for the list page: a collection page within the site, and a breadcrumb trail
+// (Home > Free games) that Google can show in search results. "<" is escaped so a game name can't
+// close the script tag.
+function structuredData(url, name, description) {
+  const data = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "CollectionPage",
+        "@id": url,
+        url,
+        name,
+        description,
+        inLanguage: "en",
+        isPartOf: { "@id": `${SITE}/#website` },
+        breadcrumb: { "@id": `${url}#breadcrumb` },
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": `${url}#breadcrumb`,
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: `${SITE}/` },
+          { "@type": "ListItem", position: 2, name: "Free games", item: url },
+        ],
+      },
+    ],
+  };
+  return `<script type="application/ld+json">${JSON.stringify(data).replace(/</g, "\\u003c")}</script>`;
+}
+
 function renderList(history, now) {
   const months = new Map();
   for (const g of history) {
@@ -165,6 +195,7 @@ function renderList(history, now) {
       details[open] > summary::before { content: "\\2212"; }
       summary > span:first-child { flex: 1; }
     </style>
+    ${structuredData(`${SITE}/free-games`, title, description)}
   </head>
   <body class="bg-gog-bg text-gog-text overflow-x-hidden">
     <nav class="border-b border-gog-panel/60 bg-gog-header/40 text-[15px] font-semibold max-[360px]:text-sm" aria-label="Main">
