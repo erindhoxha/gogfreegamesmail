@@ -1,0 +1,41 @@
+name: Send GOG test email
+
+# Manual only. Checks the Mailjet keys and list ID, then emails a test copy (a real GOG game,
+# clearly marked as a test) to TEST_RECIPIENT. Sends nothing to the list and creates no
+# campaign draft, so it's safe to run any time.
+on:
+  workflow_dispatch:
+    inputs:
+      product_id:
+        description: "GOG product ID to use (optional, default Rayman Origins)"
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    env:
+      MJ_APIKEY_PUBLIC: ${{ secrets.MJ_APIKEY_PUBLIC }}
+      MJ_APIKEY_PRIVATE: ${{ secrets.MJ_APIKEY_PRIVATE }}
+      MJ_CONTACT_LIST_ID: ${{ vars.MJ_CONTACT_LIST_ID }}
+      MJ_FROM_EMAIL: ${{ vars.MJ_FROM_EMAIL }}
+      MJ_FROM_NAME: ${{ vars.MJ_FROM_NAME }}
+      TEST_RECIPIENT: ${{ vars.TEST_RECIPIENT }}
+      PRODUCT_ID: ${{ inputs.product_id }}
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Check Mailjet and send the test email
+        run: node server/send-test.js $PRODUCT_ID

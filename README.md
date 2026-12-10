@@ -50,6 +50,8 @@ npm run draft       # create the draft only if it is 17:00 in Europe/Berlin
 npm run draft:now   # ignore the time gate
 ```
 
+To check the Mailjet setup at any time, run the **Send GOG test email** workflow (or `node server/send-test.js`). It checks the keys and list ID, then emails a test copy to `TEST_RECIPIENT` only. It creates no draft and sends nothing to the list.
+
 ## Website
 
 `docs/` is the static site for gogfreegamesmail.com, served by GitHub Pages from the `/docs` folder of `master`. It mirrors epicfreegamesmail.com and steamfreegamesmail.com: Tailwind, the same layout, and a Mailjet subscription widget.
