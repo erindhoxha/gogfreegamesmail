@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- Site favicon: dark purple (#1F1929, the site background) with a bold "G", the same size
+       and stroke weight as the "E" and "S" of the Epic and Steam sites. Drawn as shapes, not
+       text, so it looks the same everywhere. The PNG and ICO favicons are exported from this file. -->
+  <rect width="512" height="512" fill="#1F1929"/>
+  <path fill="none" stroke="#F1F4F8" stroke-width="64"
+        d="M370 144H234a56 56 0 0 0-56 56v112a56 56 0 0 0 56 56h48a56 56 0 0 0 56-56v-56h-80"/>
+</svg>
