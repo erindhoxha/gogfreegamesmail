@@ -31,7 +31,7 @@ Entries in `seen` expire after 45 days, so a game GOG gives away again later is 
 ## Setup
 
 1. In Mailjet, create a contact list `GOGFreeGamesMail` and add `gogfreegamesmail.com` as a sending domain (SPF, DKIM and ownership records in DNS).
-2. In Mailjet, create a subscription widget for that list and put its iframe `src` into `docs/index.html` (search for `MAILJET-WIDGET`).
+2. The Mailjet subscription widget for that list (`s11r`) is in `docs/index.html`. Its look and wording are edited in Mailjet, not here.
 3. Add repository secrets: `MJ_APIKEY_PUBLIC`, `MJ_APIKEY_PRIVATE`.
 4. Add repository variables: `MJ_CONTACT_LIST_ID`, `MJ_FROM_EMAIL`, `MJ_FROM_NAME`, `TEST_RECIPIENT`.
 5. For local runs, copy `.env.example` to `.env` and fill it in.
