@@ -155,7 +155,7 @@ const heading = () => ["Free to keep on GOG", "Claim before the offer ends and t
 
 const psNote = () => `
   <tr><td style="padding:12px 4px 8px;">
-    ${p(`<strong class="ink" style="color:${C.ink};">P.S.</strong> I also run ${link(EPIC_URL, "Epic Free Games Mail")} (free Epic Games Store games every Thursday) and ${link(STEAM_URL, "Steam Free Games Mail")}, if you play there too.`, { margin: "0 0 14px" })}
+    ${p(`<strong class="ink" style="color:${C.ink};">P.S.</strong> I also run an ${link(EPIC_URL, "Epic version")} that emails you the free Epic Games Store games every Thursday, and a ${link(STEAM_URL, "Steam version")} for Steam games that go 100% off or are free for the weekend. Sign up if you play there too.`, { margin: "0 0 14px" })}
     ${p(`If these emails save you some money, you can ${link(COFFEE_URL, "buy me a coffee")}. Thanks for reading!`, { margin: "0 0 4px" })}
     ${p("Erind", { cls: "ink", color: C.ink, margin: "0", extra: "font-weight:600;" })}
   </td></tr>`;
@@ -206,7 +206,7 @@ function buildText(games, sponsor = sponsorFor()) {
   return [
     `FREE TO KEEP ON GOG\n\n${games.map(block).join("\n\n")}`,
     sponsor ? [`SPONSORED: ${sponsor.title}`, sponsor.description && truncate(sponsor.description), sponsor.url].filter(Boolean).join("\n") : "",
-    `P.S. I also run Epic Free Games Mail and Steam Free Games Mail, if you play there too:\n${EPIC_URL}\n${STEAM_URL}`,
+    `P.S. I also run an Epic version that emails you the free Epic Games Store games every Thursday, and a Steam version for Steam games that go 100% off or are free for the weekend:\nEpic: ${EPIC_URL}\nSteam: ${STEAM_URL}`,
     `Buy me a coffee: ${COFFEE_URL}\nErind`,
     "Unsubscribe: [[UNSUB_LINK_EN]]",
     `Advertise in this email: ${ADVERTISE_URL}`,
