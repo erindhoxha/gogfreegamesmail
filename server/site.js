@@ -135,21 +135,30 @@ function renderList(history, now) {
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>${esc(title)}</title>
     <meta name="description" content="${esc(description)}" />
-    <meta property="og:title" content="${esc(title)}" />
-    <meta property="og:description" content="${esc(description)}" />
-    <meta property="og:image" content="${SITE}/img/og-image.jpg?v=4" />
-    <meta property="og:url" content="${SITE}/free-games" />
-    <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="GOGFreeGamesMail" />
     <link rel="canonical" href="${SITE}/free-games" />
-    <link href="/styles/output.css" rel="stylesheet" />
+    <meta name="robots" content="index, follow" />
+    <meta name="theme-color" content="#17121f" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
     <link rel="manifest" href="/site.webmanifest" />
-    <meta name="theme-color" content="#17121f" />
-    <meta name="robots" content="index, follow" />
+    <link href="/styles/output.css" rel="stylesheet" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="GOG Free Games Mail" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:url" content="${SITE}/free-games" />
+    <meta property="og:title" content="${esc(title)}" />
+    <meta property="og:description" content="${esc(description)}" />
+    <meta property="og:image" content="${SITE}/img/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="GOG Free Games Mail: email alerts for free GOG games" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="${esc(title)}" />
+    <meta name="twitter:description" content="${esc(description)}" />
+    <meta name="twitter:image" content="${SITE}/img/og-image.jpg" />
+    <meta name="twitter:image:alt" content="GOG Free Games Mail: email alerts for free GOG games" />
     <style>
       summary::-webkit-details-marker { display: none; }
       summary::before { content: "+"; width: 16px; color: #9a8fab; font-weight: 400; }
@@ -158,9 +167,10 @@ function renderList(history, now) {
     </style>
   </head>
   <body class="bg-gog-bg text-gog-text overflow-x-hidden">
+    <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-gog-buy focus:px-3 focus:py-2 focus:font-semibold focus:text-white">Skip to content</a>
     <nav class="border-b border-gog-panel/60 bg-gog-header/40 text-[15px] font-semibold max-[360px]:text-sm" aria-label="Main">
       <div class="mx-auto flex h-16 max-w-screen-sm items-center justify-between gap-3 px-4 max-[360px]:gap-2 max-[360px]:px-3">
-        <a href="/" class="flex items-center gap-2 whitespace-nowrap rounded-md font-bold text-gog-ink outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gog-link"><img src="/favicon.svg" alt="" width="24" height="24" class="h-6 w-6 flex-none" /><span class="max-[480px]:hidden">GOG Free Games Mail</span></a>
+        <a href="/" class="flex items-center gap-2 whitespace-nowrap rounded-md font-bold text-gog-ink outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gog-link"><img src="/favicon.svg" alt="" width="24" height="24" class="h-6 w-6 flex-none" /><span class="max-[480px]:sr-only">GOG Free Games Mail</span></a>
         <div class="flex items-center gap-1 max-[360px]:gap-0">
           <a href="/free-games" aria-current="page" class="rounded-md px-2.5 py-1.5 whitespace-nowrap outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gog-link max-[480px]:px-2 max-[360px]:px-1.5 bg-gog-panel text-gog-ink">Free games</a>
           <a href="/advertise" class="rounded-md px-2.5 py-1.5 whitespace-nowrap outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gog-link max-[480px]:px-2 max-[360px]:px-1.5 hover:bg-gog-panel hover:text-gog-ink">Advertise</a>
@@ -168,7 +178,7 @@ function renderList(history, now) {
         </div>
       </div>
     </nav>
-    <main class="mx-auto w-full max-w-screen-sm px-4 pb-16 pt-8">
+    <main id="main" class="mx-auto w-full max-w-screen-sm px-4 pb-16 pt-8">
       <h1 class="text-3xl font-bold text-gog-ink">Every free GOG game we've found</h1>
       <p class="mt-3">
         Paid GOG games that were free to keep, through a giveaway or a 100% discount.
@@ -235,7 +245,23 @@ function buildSite(now = Date.now()) {
   if (!index.includes("<!-- free-now:start")) throw new Error("free-now markers missing from docs/index.html");
   const homeChanged = writeIfChanged(indexFile, index.replace(/<!-- free-now:start[\s\S]*?<!-- free-now:end -->/, renderHome(history, now)));
 
+  updateSitemap({ "/free-games": listChanged, "/": homeChanged }, now);
   return { listChanged, homeChanged };
+}
+
+// Tells search engines when the generated pages last changed. Only the pages that just
+// changed get today's date, so a quiet day leaves the sitemap (and the repo) alone.
+function updateSitemap(changed, now) {
+  const file = path.join(DOCS, "sitemap.xml");
+  const day = dayOf(now);
+  let xml = fs.readFileSync(file, "utf8");
+  for (const [page, didChange] of Object.entries(changed)) {
+    if (!didChange) continue;
+    const entry = new RegExp(`(<loc>${SITE.replace(/\./g, "\\.")}${page}</loc><lastmod>)[^<]*(</lastmod>)`);
+    if (!entry.test(xml)) throw new Error(`${page} missing from sitemap.xml`);
+    xml = xml.replace(entry, `$1${day}$2`);
+  }
+  fs.writeFileSync(file, xml);
 }
 
 module.exports = { buildSite };
