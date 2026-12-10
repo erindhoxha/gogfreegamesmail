@@ -125,6 +125,17 @@
           <p>3. Get an email whenever a GOG game is free to keep.</p>
         </div>
         <div class="flex flex-col">
+          <h2 class="text-xl font-bold text-gog-ink">Questions</h2>
+          <h3 class="mt-4 font-semibold text-gog-ink">How often does GOG give away free games?</h3>
+          <p class="mt-1">There's no fixed schedule. Every so often GOG gives a paid game away, and the offer usually lasts only a few days.</p>
+          <h3 class="mt-4 font-semibold text-gog-ink">Do I keep the free games?</h3>
+          <p class="mt-1">Yes. Claim a game on GOG while it's free and it stays in your GOG library for good, DRM-free.</p>
+          <h3 class="mt-4 font-semibold text-gog-ink">How do I get notified about free GOG games?</h3>
+          <p class="mt-1">Sign up with the form above. We check GOG every 30 minutes and email you when a game turns free, at most once a day.</p>
+          <h3 class="mt-4 font-semibold text-gog-ink">Does the newsletter cost anything?</h3>
+          <p class="mt-1">No. It's free, and you can unsubscribe from any email.</p>
+        </div>
+        <div class="flex flex-col">
           <h2 class="text-xl font-bold text-gog-ink">Your privacy matters to us</h2>
           <p class="mt-4">
             Your email address is stored securely and used only to send you free GOG game alerts. You can
@@ -196,6 +207,48 @@
             "publisher": {
               "@id": "https://gogfreegamesmail.com/#organization"
             }
+          },
+          {
+            "@type": "FAQPage",
+            "@id": "https://gogfreegamesmail.com/#faq",
+            "url": "https://gogfreegamesmail.com/",
+            "isPartOf": {
+              "@id": "https://gogfreegamesmail.com/#website"
+            },
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "How often does GOG give away free games?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "There's no fixed schedule. Every so often GOG gives a paid game away, and the offer usually lasts only a few days."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Do I keep the free games?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. Claim a game on GOG while it's free and it stays in your GOG library for good, DRM-free."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How do I get notified about free GOG games?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Sign up with the form above. We check GOG every 30 minutes and email you when a game turns free, at most once a day."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Does the newsletter cost anything?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "No. It's free, and you can unsubscribe from any email."
+                }
+              }
+            ]
           }
         ]
       }
