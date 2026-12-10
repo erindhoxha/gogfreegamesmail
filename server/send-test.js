@@ -36,7 +36,7 @@ async function main() {
   const res = await mailjet.post("send", { version: "v3.1" }).request({
     Messages: [
       {
-        From: { Email: requireEnv("MJ_FROM_EMAIL"), Name: process.env.MJ_FROM_NAME || "GOG Free Games" },
+        From: { Email: requireEnv("MJ_FROM_EMAIL"), Name: process.env.MJ_FROM_NAME || "GOG Free Games Mail" },
         To: [{ Email: to }],
         Subject: `[TEST] Free on GOG: ${game.title}`,
         HTMLPart: buildHtml([game]),

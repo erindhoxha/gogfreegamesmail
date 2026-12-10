@@ -83,8 +83,8 @@ async function createDraft(mailjet, { subject, html, text, games, urgent = false
   const dateLabel = new Date().toISOString().slice(0, 10);
   const draft = await mailjet.post("campaigndraft", { version: "v3" }).request({
     Locale: "en_US",
-    Sender: process.env.MJ_FROM_NAME || "GOG Free Games",
-    SenderName: process.env.MJ_FROM_NAME || "GOG Free Games",
+    Sender: process.env.MJ_FROM_NAME || "GOG Free Games Mail",
+    SenderName: process.env.MJ_FROM_NAME || "GOG Free Games Mail",
     SenderEmail: requireEnv("MJ_FROM_EMAIL"),
     Subject: subject,
     ContactsListID: Number(requireEnv("MJ_CONTACT_LIST_ID")),
