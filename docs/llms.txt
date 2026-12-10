@@ -1,0 +1,25 @@
+# GOG Free Games Mail
+
+> A free email alert for when a paid GOG game is free to keep. The site checks GOG every 30 minutes and emails subscribers when a giveaway appears, at most once a day. No spam, unsubscribe any time.
+
+- GOG giveaways have no fixed day and usually last only a few days, so they are easy to miss.
+- A game claimed while it's free stays in the player's GOG library forever, DRM-free.
+- The site watches both the giveaway on the GOG home page and any game discounted to free in the GOG catalog.
+- No email is sent on days without a giveaway.
+- Not affiliated with GOG sp. z o.o. or CD PROJEKT.
+
+## Pages
+
+- [Home and signup](https://gogfreegamesmail.com/): What the newsletter is, what's free on GOG right now, how it works and the signup form
+- [Every free GOG game](https://gogfreegamesmail.com/free-games): Every GOG giveaway the site has found, newest first, updated automatically
+
+## Sister newsletters
+
+- [Epic Free Games Mail](https://epicfreegamesmail.com/llms.txt): The free Epic Games Store games, every Thursday
+- [Steam Free Games Mail](https://steamfreegamesmail.com/llms.txt): An email when a paid Steam game is free to keep
+
+## Optional
+
+- [Advertise](https://gogfreegamesmail.com/advertise): Sponsorships in the email
+- [Privacy policy](https://gogfreegamesmail.com/privacy-policy)
+- [Terms and conditions](https://gogfreegamesmail.com/terms-and-conditions)
