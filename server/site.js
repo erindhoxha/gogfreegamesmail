@@ -1,6 +1,6 @@
 // Builds the parts of the website that come from data/history.json:
 //   docs/free-games.html   every free GOG game we've found, by month, with search
-//   docs/index.html        the "Free on GOG right now" section, between the
+//   docs/index.html        the "Free on GOG right now" section (also on docs/welcome.html), between the
 //                          <!-- free-now:start --> and <!-- free-now:end --> markers
 // Runs after every check (check-free-games.js), and only writes a file when its content
 // changed, so the workflow commits only when something on the site is different.
@@ -243,6 +243,13 @@ function buildSite(now = Date.now()) {
   const index = fs.readFileSync(indexFile, "utf8");
   if (!index.includes("<!-- free-now:start")) throw new Error("free-now markers missing from docs/index.html");
   const homeChanged = writeIfChanged(indexFile, index.replace(/<!-- free-now:start[\s\S]*?<!-- free-now:end -->/, renderHome(history, now)));
+
+  // The welcome page (shown after confirming a subscription) has the same section.
+  const welcomeFile = path.join(DOCS, "welcome.html");
+  if (fs.existsSync(welcomeFile)) {
+    const welcome = fs.readFileSync(welcomeFile, "utf8");
+    writeIfChanged(welcomeFile, welcome.replace(/<!-- free-now:start[\s\S]*?<!-- free-now:end -->/, renderHome(history, now)));
+  }
 
   updateSitemap({ "/free-games": listChanged, "/": homeChanged }, now);
   return { listChanged, homeChanged };
