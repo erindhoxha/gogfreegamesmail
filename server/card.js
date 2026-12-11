@@ -1,4 +1,4 @@
-// Screenshots an email into docs/img/email.png: the tilted email cards next to the headline on
+// Screenshots an email into docs/img/email.webp: the tilted email cards next to the headline on
 // the home page. draft-digest.js calls drawCard() with each new draft, so the cards show the
 // latest email. Run by hand, it draws an email of the games free right now (from the history).
 // Needs Chrome or Chromium: set CHROME to its path, or it's looked up in the usual places.
@@ -7,8 +7,10 @@ const fs = require("fs");
 const os = require("os");
 const path = require("path");
 const { execFileSync } = require("child_process");
+const sharp = require("sharp");
 
-const OUT = path.join(__dirname, "..", "docs", "img", "email.png");
+// WebP, about a tenth of the PNG's size: it's the biggest thing on the home page.
+const OUT = path.join(__dirname, "..", "docs", "img", "email.webp");
 // 600x770 CSS pixels at 2x gives the 1200x1540 image the page is styled for: the header and
 // the first game, which is all the cards show.
 const WIDTH = 600;
@@ -30,7 +32,7 @@ function findChrome() {
 
 // The email follows the reader's light/dark setting; the site is dark, so the cards show the
 // dark version (Chrome is told the reader prefers dark).
-function drawCard(html) {
+async function drawCard(html) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "card-"));
   try {
     const page = path.join(dir, "email.html");
@@ -55,7 +57,7 @@ function drawCard(html) {
       { stdio: ["ignore", "ignore", "ignore"], timeout: 60000 },
     );
     if (!fs.existsSync(shot) || fs.statSync(shot).size < 50000) throw new Error("screenshot missing or blank");
-    fs.copyFileSync(shot, OUT);
+    await sharp(shot).webp({ quality: 80 }).toFile(OUT);
   } finally {
     fs.rmSync(dir, { recursive: true, force: true });
   }
@@ -72,8 +74,13 @@ if (require.main === module) {
   if (live.length === 0) {
     console.log("Nothing is free right now; keeping the old card.");
   } else {
-    drawCard(buildHtml(live));
-    console.log(`${live[0].title} -> docs/img/email.png`);
+    drawCard(buildHtml(live)).then(
+      () => console.log(`${live[0].title} -> docs/img/email.webp`),
+      (err) => {
+        console.error(err.message);
+        process.exit(1);
+      },
+    );
   }
 }
 

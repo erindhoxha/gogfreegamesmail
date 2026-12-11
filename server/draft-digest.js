@@ -212,7 +212,7 @@ async function main() {
   try {
     const { listChanged, homeChanged } = buildSite(draftedAt);
     console.log(`site ${listChanged || homeChanged ? "updated" : "unchanged"}`);
-    drawCard(html);
+    await drawCard(html);
     console.log("email cards redrawn");
   } catch (error) {
     // The draft exists either way, so don't fail the run over the website.
