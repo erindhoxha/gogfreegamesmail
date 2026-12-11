@@ -180,14 +180,14 @@ function renderList(history, now) {
     <meta property="og:url" content="${SITE}/free-games" />
     <meta property="og:title" content="${esc(title)}" />
     <meta property="og:description" content="${esc(description)}" />
-    <meta property="og:image" content="${SITE}/img/og-image.jpg" />
+    <meta property="og:image" content="${SITE}/img/og-image.jpg?v=2" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="GOG Free Games Mail: email alerts for free GOG games" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="${esc(title)}" />
     <meta name="twitter:description" content="${esc(description)}" />
-    <meta name="twitter:image" content="${SITE}/img/og-image.jpg" />
+    <meta name="twitter:image" content="${SITE}/img/og-image.jpg?v=2" />
     <meta name="twitter:image:alt" content="GOG Free Games Mail: email alerts for free GOG games" />
     <style>
       summary::-webkit-details-marker { display: none; }
