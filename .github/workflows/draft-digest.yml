@@ -9,7 +9,14 @@ name: Draft GOG digest
 on:
   schedule:
     - cron: "17 15-21 * * *" # 16:17-22:17 CET / 17:17-23:17 CEST (odd minute: GitHub delays or drops :00/:30 runs)
+  # Also started by cron-job.org (an outside scheduler, because GitHub's own schedule runs late
+  # or not at all), which leaves "force" off so the 17:00 and once-a-day checks still apply.
   workflow_dispatch:
+    inputs:
+      force:
+        description: "Make the draft now, ignoring the 17:00 and once-a-day checks"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -28,7 +35,7 @@ jobs:
       MJ_FROM_EMAIL: ${{ vars.MJ_FROM_EMAIL }}
       MJ_FROM_NAME: ${{ vars.MJ_FROM_NAME }}
       TEST_RECIPIENT: ${{ vars.TEST_RECIPIENT }}
-      FORCE_SEND: ${{ github.event_name == 'workflow_dispatch' }}
+      FORCE_SEND: ${{ inputs.force == true }}
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
