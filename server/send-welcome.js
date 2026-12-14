@@ -4,7 +4,7 @@
 // Usage (from the repo root):
 //   node server/send-welcome.js                  count who would get it; sends nothing
 //   node server/send-welcome.js --test [address] send one copy to you (TEST_RECIPIENT)
-//   node server/send-welcome.js --send           email the new subscribers
+//   node server/send-welcome.js --send           email the new subscribers, apply unsubscribes
 //
 // WELCOME_SINCE (an ISO date, a repository variable on GitHub) is the on switch: only signups
 // after it get the email, and without it nobody does. The repo and its logs are public, so
@@ -23,6 +23,8 @@ const FROM = {
 };
 const SUBJECT = "You're subscribed to GOG Free Games Mail";
 const WELCOMED = "gfgm_welcomed"; // contact property in Mailjet: when the welcome email was sent
+const CAMPAIGN = "gfgm-welcome";
+const LEFT = "unsubscribed"; // the same property, once their unsubscribe click has been applied
 const LOOK_BACK = 3 * 24 * 60 * 60 * 1000; // signups older than this are left alone
 const MAX_PER_RUN = 25; // more than this at once is an import or bots, not normal signups
 const PAGE = 1000;
@@ -37,7 +39,7 @@ const reason = (err) => (status(err) ? `Mailjet ${status(err)}` : err.code || "n
 
 const v3 = { version: "v3" };
 
-async function recentSignups(mailjet, since) {
+async function listMembers(mailjet) {
   const found = [];
   for (let offset = 0; ; offset += PAGE) {
     const res = await mailjet
@@ -46,10 +48,47 @@ async function recentSignups(mailjet, since) {
     found.push(...res.body.Data);
     if (res.body.Data.length < PAGE) break;
   }
-  return found.filter((r) => {
+  return found;
+}
+
+const recentSignups = (members, since) =>
+  members.filter((r) => {
     const at = Date.parse(r.SubscribedAt);
     return r.IsActive && !r.IsUnsubscribed && at >= since && at <= Date.now() - MIN_AGE;
   });
+
+// The unsubscribe link in an email sent one at a time, like this one, isn't tied to a list:
+// Mailjet records the click but leaves the person subscribed. So take them off the list here.
+// Each click is applied once (see LEFT), so someone who signs up again later stays on.
+async function clickedUnsubscribe(mailjet, members) {
+  const campaigns = await mailjet.get("campaign", v3).request({}, { CustomCampaign: CAMPAIGN, Limit: 10 });
+  const campaign = campaigns.body.Data.find((c) => c.CustomValue === CAMPAIGN);
+  if (!campaign) return [];
+  const byContact = new Map(members.map((r) => [r.ContactID, r]));
+  const found = new Set();
+  for (let offset = 0; ; offset += PAGE) {
+    const res = await mailjet
+      .get("message", v3)
+      .request({}, { Campaign: campaign.ID, MessageStatus: "unsub", Limit: PAGE, Offset: offset });
+    for (const m of res.body.Data) {
+      const member = byContact.get(m.ContactID);
+      if (member && !member.IsUnsubscribed) found.add(m.ContactID);
+    }
+    if (res.body.Data.length < PAGE) break;
+  }
+  const leaving = [];
+  for (const id of found) if ((await welcomeMark(mailjet, id)) !== LEFT) leaving.push(id);
+  return leaving;
+}
+
+async function unsubscribe(mailjet, id) {
+  const contact = (await mailjet.get("contact", v3).id(id).request()).body.Data[0];
+  await mailjet
+    .post("contactslist", v3)
+    .id(CONTACT_LIST_ID)
+    .action("managecontact")
+    .request({ Email: contact.Email, Action: "unsub" });
+  await setWelcomed(mailjet, id, LEFT);
 }
 
 async function gotCombinedWelcome(mailjet, { ContactID, SubscribedAt }) {
@@ -60,9 +99,9 @@ async function gotCombinedWelcome(mailjet, { ContactID, SubscribedAt }) {
   return res.body.Data.some((m) => m.Subject === COMBINED_SUBJECT);
 }
 
-async function isWelcomed(mailjet, id) {
+async function welcomeMark(mailjet, id) {
   const res = await mailjet.get("contactdata", v3).id(id).request();
-  return (res.body.Data[0]?.Data || []).some((d) => d.Name === WELCOMED && d.Value);
+  return (res.body.Data[0]?.Data || []).find((d) => d.Name === WELCOMED)?.Value;
 }
 
 const setWelcomed = (mailjet, id, value) =>
@@ -84,7 +123,7 @@ const sendTo = (mailjet, email, items, subject = SUBJECT) =>
         HTMLPart: buildWelcomeHtml(items),
         TextPart: buildWelcomeText(items),
         TemplateLanguage: true, // lets Mailjet fill in [[UNSUB_LINK_EN]]
-        CustomCampaign: subject === SUBJECT ? "gfgm-welcome" : "gfgm-welcome-test",
+        CustomCampaign: subject === SUBJECT ? CAMPAIGN : `${CAMPAIGN}-test`,
       },
     ],
   });
@@ -108,15 +147,33 @@ const liveGames = (now = Date.now()) =>
     return;
   }
 
+  const send = args.includes("--send");
+  const members = await listMembers(mailjet);
+  let failed = 0;
+
+  // Also when welcome emails are off: people can still click the link in one they already have.
+  const leaving = await clickedUnsubscribe(mailjet, members);
+  if (leaving.length) console.log(`${leaving.length} clicked unsubscribe`);
+  for (const id of send ? leaving : []) {
+    try {
+      await unsubscribe(mailjet, id);
+      console.log(`unsubscribed contact ${id}`);
+    } catch (err) {
+      failed++;
+      console.error(`unsubscribing contact ${id} failed: ${reason(err)}`);
+    }
+  }
+  if (failed) process.exitCode = 1;
+
   if (!WELCOME_SINCE) return console.log("WELCOME_SINCE is not set, so welcome emails are off.");
   const start = Date.parse(WELCOME_SINCE);
   if (Number.isNaN(start)) throw new Error("WELCOME_SINCE is not a date, e.g. 2026-12-14T18:00:00Z");
 
-  const recent = await recentSignups(mailjet, Math.max(start, Date.now() - LOOK_BACK));
+  const recent = recentSignups(members, Math.max(start, Date.now() - LOOK_BACK));
   const waiting = [];
-  for (const r of recent) if (!(await isWelcomed(mailjet, r.ContactID))) waiting.push(r);
+  for (const r of recent) if (!leaving.includes(r.ContactID) && !(await welcomeMark(mailjet, r.ContactID))) waiting.push(r);
   console.log(`${recent.length} recent signups, ${waiting.length} not welcomed yet`);
-  if (!args.includes("--send") || waiting.length === 0) return;
+  if (!send || waiting.length === 0) return;
   if (waiting.length > MAX_PER_RUN)
     throw new Error(
       `${waiting.length} at once is over the limit of ${MAX_PER_RUN}, so nothing was sent. ` +
@@ -125,7 +182,7 @@ const liveGames = (now = Date.now()) =>
 
   await ensureProperty(mailjet);
   const items = liveGames();
-  let failed = 0;
+  failed = 0;
   for (const signup of waiting) {
     const id = signup.ContactID;
     let marked = false;
