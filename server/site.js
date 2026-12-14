@@ -11,6 +11,7 @@
 // Usage: node server/site.js
 const fs = require("fs");
 const path = require("path");
+const crypto = require("crypto");
 const { readHistory, dayOf } = require("./history");
 
 const DOCS = path.join(__dirname, "..", "docs");
@@ -20,6 +21,9 @@ const DAY_MS = 24 * 60 * 60 * 1000;
 
 const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 const SHORT = MONTHS.map((m) => m.slice(0, 3));
+
+// The stylesheet's address changes when it does, so browsers don't show new pages with an old copy.
+const cssVersion = () => crypto.createHash("md5").update(fs.readFileSync(path.join(DOCS, "styles", "output.css"))).digest("hex").slice(0, 8);
 
 const yearPath = (year) => `/free-gog-games-${year}`;
 const LATEST_MONTHS = 3; // months shown on /free-games
@@ -222,7 +226,7 @@ function renderList(games, now, year) {
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
     <link rel="manifest" href="/site.webmanifest" />
-    <link href="/styles/output.css" rel="stylesheet" />
+    <link href="/styles/output.css?v=${cssVersion()}" rel="stylesheet" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="GOG Free Games Mail" />
     <meta property="og:locale" content="en_US" />
@@ -262,11 +266,6 @@ function renderList(games, now, year) {
       <p class="mt-3">
         Paid GOG games that were free to keep, through a giveaway or a 100% discount.
         ${year ? `${count} in ${year}${soFar}, month by month.` : `These are the latest. Pick a year for older ones: ${games.length} games in all, back to ${firstYear}.`}
-      </p>
-      <p class="mt-2">
-        Since December 2026 the dates are when our 30-minute check first and last saw each offer. Earlier giveaways are from
-        <a href="https://isthereanydeal.com/giveaways/" target="_blank" rel="noopener" class="text-gog-link underline">IsThereAnyDeal</a>,
-        and some may be missing, as GOG doesn't publish a list.
       </p>
       <p class="mt-2 text-sm text-gog-muted">Updated ${updated}</p>
       <nav class="mt-4 flex flex-wrap gap-1.5" aria-label="Free games by year">

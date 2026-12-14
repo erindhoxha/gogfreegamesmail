@@ -1,6 +1,6 @@
 // Fills data/past.json with GOG giveaways from before our own checks began (Dec 10, 2026),
-// from IsThereAnyDeal's giveaway archive: https://docs.isthereanydeal.com (their terms ask for a
-// link, which is on the list page). Each one is looked up in GOG's catalog for its name, picture
+// from IsThereAnyDeal's giveaway archive: https://docs.isthereanydeal.com (used with
+// their permission). Each one is looked up in GOG's catalog for its name, picture
 // and link. Run by hand, once; the checks and the website don't use it.
 // Usage: ITAD_API_KEY=... node server/import-past.js
 const fs = require("fs");
