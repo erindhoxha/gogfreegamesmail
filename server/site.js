@@ -13,6 +13,7 @@ const fs = require("fs");
 const path = require("path");
 const crypto = require("crypto");
 const { readHistory, dayOf } = require("./history");
+const { buildWelcomeHtml, buildWelcomeText } = require("./email");
 
 const DOCS = path.join(__dirname, "..", "docs");
 const SITE = "https://gogfreegamesmail.com";
@@ -356,6 +357,22 @@ function writeIfChanged(file, content) {
   return true;
 }
 
+// What's free right now, from the list the checker keeps.
+const liveGames = (now = Date.now()) =>
+  readHistory()
+    .filter((g) => isLive(g, now))
+    .map((g) => ({ ...g, note: g.endsAt ? `Free to keep until ${ends(g.endsAt)}` : "Free to keep for a limited time" }));
+
+// The welcome email, ready to send except for the unsubscribe link. The signup service
+// (worker/index.js in the freegamesmail repo) fetches it from the site for each new subscriber.
+// It isn't used after validUntil, when the first of its games stops being free.
+function welcomeEmail(now) {
+  const games = liveGames(now);
+  const ends = games.map((g) => g.endsAt).filter(Boolean);
+  const email = { validUntil: ends.length ? Math.min(...ends) : null, html: buildWelcomeHtml(games), text: buildWelcomeText(games) };
+  return `${JSON.stringify(email)}\n`;
+}
+
 function buildSite(now = Date.now()) {
   const history = readHistory();
   const past = fs.existsSync(PAST_FILE) ? JSON.parse(fs.readFileSync(PAST_FILE, "utf8")) : [];
@@ -381,6 +398,8 @@ function buildSite(now = Date.now()) {
     writeIfChanged(welcomeFile, welcome.replace(/<!-- free-now:start[\s\S]*?<!-- free-now:end -->/, renderHome(history, now)));
   }
 
+  writeIfChanged(path.join(DOCS, "welcome-email.json"), welcomeEmail(now));
+
   updateSitemap({ ...pages, "/": homeChanged }, now);
   return { listChanged, homeChanged };
 }
@@ -404,7 +423,7 @@ function updateSitemap(changed, now) {
   fs.writeFileSync(file, xml);
 }
 
-module.exports = { buildSite, isLive, ends };
+module.exports = { buildSite, liveGames };
 
 if (require.main === module) {
   const { listChanged, homeChanged } = buildSite();

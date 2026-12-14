@@ -1,5 +1,7 @@
 // Sends the welcome email to people who just signed up to the GOG list, once each.
-// Started every 10 minutes by cron-job.org (.github/workflows/welcome-email.yml).
+// Most already got it: the signup service (worker/index.js in the freegamesmail repo) sends it
+// straight away. This covers the rest (the backup Mailjet form, or when that failed), and takes
+// people off the list who clicked unsubscribe. Started by cron-job.org (.github/workflows/welcome-email.yml).
 //
 // Usage (from the repo root):
 //   node server/send-welcome.js                  count who would get it; sends nothing
@@ -12,8 +14,7 @@
 require("dotenv").config();
 
 const Mailjet = require("node-mailjet");
-const { readHistory } = require("./history");
-const { isLive, ends } = require("./site");
+const { liveGames } = require("./site");
 const { buildWelcomeHtml, buildWelcomeText } = require("./email");
 
 const CONTACT_LIST_ID = process.env.MJ_CONTACT_LIST_ID || 10608265; // GOGFreeGamesMail
@@ -28,10 +29,10 @@ const LEFT = "unsubscribed"; // the same property, once their unsubscribe click 
 const LOOK_BACK = 3 * 24 * 60 * 60 * 1000; // signups older than this are left alone
 const MAX_PER_RUN = 100; // a busy day fits; more than this in one go is an import or bots
 const PAGE = 1000;
-// freegamesmail.com adds people to this list too, and sends its own welcome email for all the
-// stores they picked. They're skipped here, so signing up there means one email, not four.
-const COMBINED_SUBJECT = "Welcome to Free Games Mail";
-const MIN_AGE = 60 * 1000; // gives that email time to show up in Mailjet before we look for it
+// Both are sent by the signup service: this same email to people who used this site's form, and
+// one email for all the stores they picked to people who used freegamesmail.com.
+const ALREADY_SENT = [SUBJECT, "Welcome to Free Games Mail"];
+const MIN_AGE = 60 * 1000; // gives those emails time to show up in Mailjet before we look for them
 
 const status = (err) => err.statusCode || err.response?.status;
 // Only the status: Mailjet's error messages can quote the address.
@@ -91,12 +92,12 @@ async function unsubscribe(mailjet, id) {
   await setWelcomed(mailjet, id, LEFT);
 }
 
-async function gotCombinedWelcome(mailjet, { ContactID, SubscribedAt }) {
+async function alreadyWelcomed(mailjet, { ContactID, SubscribedAt }) {
   const from = Math.floor(Date.parse(SubscribedAt) / 1000) - 5 * 60;
   const res = await mailjet
     .get("message", v3)
     .request({}, { Contact: ContactID, ShowSubject: true, FromTS: from, Limit: 100 });
-  return res.body.Data.some((m) => m.Subject === COMBINED_SUBJECT);
+  return res.body.Data.some((m) => ALREADY_SENT.includes(m.Subject));
 }
 
 async function welcomeMark(mailjet, id) {
@@ -127,12 +128,6 @@ const sendTo = (mailjet, email, items, subject = SUBJECT) =>
       },
     ],
   });
-
-// What's free right now, from the list the checker keeps.
-const liveGames = (now = Date.now()) =>
-  readHistory()
-    .filter((g) => isLive(g, now))
-    .map((g) => ({ ...g, note: g.endsAt ? `Free to keep until ${ends(g.endsAt)}` : "Free to keep for a limited time" }));
 
 (async () => {
   const { MJ_APIKEY_PUBLIC, MJ_APIKEY_PRIVATE, WELCOME_SINCE } = process.env;
@@ -189,9 +184,9 @@ const liveGames = (now = Date.now()) =>
     try {
       const contact = (await mailjet.get("contact", v3).id(id).request()).body.Data[0];
       if (contact.IsExcludedFromCampaigns || contact.IsSpamComplaining) continue;
-      if (await gotCombinedWelcome(mailjet, signup)) {
-        await setWelcomed(mailjet, id, "freegamesmail.com");
-        console.log(`contact ${id} was welcomed by freegamesmail.com`);
+      if (await alreadyWelcomed(mailjet, signup)) {
+        await setWelcomed(mailjet, id, "signup service");
+        console.log(`contact ${id} was already welcomed by the signup service`);
         continue;
       }
       // Marked first: if the run dies here, someone misses a welcome email rather than getting it twice.
