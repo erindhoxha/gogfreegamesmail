@@ -57,6 +57,10 @@ const stripHtml = (html) =>
 // GOG image URLs sometimes start with "//".
 const absolute = (url) => (url && url.startsWith("//") ? `https:${url}` : url || "");
 
+// GOG's full-size pictures are about 2 MB. Its server also has a 639px version (about 30 KB),
+// wide enough for the email. Addresses that already name a size are left alone.
+const mediumImage = (url) => url.replace(/(\/[0-9a-f]{64})\.(?:png|jpe?g|webp)$/, "$1_product_card_v2_mobile_slider_639.jpg");
+
 // "$9.99" from a catalog price, or "" when there isn't one.
 function basePrice(price) {
   const money = price?.baseMoney;
@@ -95,7 +99,7 @@ function toGame(entry, { description = "", endsAt = null, source }) {
     kind: "keep",
     productId: String(entry.id),
     title: entry.title,
-    image: absolute(entry.coverHorizontal || entry.image || ""),
+    image: mediumImage(absolute(entry.coverHorizontal || entry.image || "")),
     description,
     url: entry.storeLink || (entry.slug ? `https://www.gog.com/en/game/${entry.slug}` : "https://www.gog.com/"),
     price: basePrice(entry.price),
