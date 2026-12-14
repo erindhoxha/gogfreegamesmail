@@ -235,8 +235,7 @@ function buildWelcomeHtml(games) {
     `
     <tr><td style="padding:0 4px 24px;">
       ${p(WELCOME_HEADING, { cls: "ink", size: 20, color: C.ink, margin: "0 0 12px", extra: "font-weight:600;line-height:1.35;" })}
-      ${p(WELCOME_INTRO, { margin: "0 0 12px" })}
-      ${p(`To keep the emails out of spam, add <strong class="ink" style="color:${C.ink};">hello@gogfreegamesmail.com</strong> to your contacts.`, { margin: "0" })}
+      ${p(WELCOME_INTRO, { margin: "0" })}
     </td></tr>
     <tr><td style="padding:0 4px 16px;">
       ${
@@ -257,7 +256,6 @@ function buildWelcomeText(games) {
   return [
     WELCOME_HEADING,
     WELCOME_INTRO,
-    "To keep the emails out of spam, add hello@gogfreegamesmail.com to your contacts.",
     games.length
       ? `Free right now:\n\n${games.map((g) => [g.title, g.note, withUtm(g.url)].join("\n")).join("\n\n")}`
       : `Nothing is free on GOG right now, so the next giveaway will be your first email.\nPast free games: ${SITE_URL}/free-games`,
