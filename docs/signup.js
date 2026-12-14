@@ -83,7 +83,10 @@
       appearance: "interaction-only",
       callback: function (value) { token = value; asking = false; },
       "expired-callback": function () { token = ""; },
-      "before-interactive-callback": function () { asking = true; },
+      "before-interactive-callback": function () {
+        asking = true;
+        form.querySelector(".signup-check").classList.add("asking");
+      },
       "error-callback": function () { turnstileFailed(); return true; },
       "unsupported-callback": turnstileFailed,
     });

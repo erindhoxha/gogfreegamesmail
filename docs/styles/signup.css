@@ -22,16 +22,18 @@
 #subscribe a { color: var(--signup-link); text-decoration: underline; }
 #subscribe p { margin: 12px 0 0; }
 #signup-form p { margin: 0; }
-#subscribe .signup-check:empty { display: none; }
+/* The spam check takes up no room unless it shows its checkbox. */
+#signup-form { position: relative; }
+#subscribe .signup-check:not(.asking) { position: absolute; }
 #subscribe [role="status"]:empty { display: none; }
 #subscribe .signup-small { font-size: 14px; }
 #signup-form .signup-small { font-size: 13px; line-height: 1.5; }
 /* With room, the email box and the button share a row. */
 @media (min-width: 520px) {
-  #signup-form { grid-template-columns: minmax(0, 1fr) 150px; }
+  #signup-form { grid-template-columns: minmax(0, 1fr) auto; }
   #signup-form > * { grid-column: 1 / -1; }
   #signup-form input { grid-area: 2 / 1; }
-  #signup-form button { grid-area: 2 / 2; }
+  #signup-form button { grid-area: 2 / 2; padding: 10px 18px; }
 }
 #subscribe .signup-box { padding: 16px; border: 1px solid var(--signup-line); border-radius: 8px; }
 #subscribe .signup-box:focus { outline: none; }
