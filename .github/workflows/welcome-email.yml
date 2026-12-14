@@ -1,0 +1,49 @@
+name: Welcome email
+
+# Emails each new subscriber once (server/send-welcome.js). cron-job.org starts it every
+# 10 minutes; GitHub's own schedule runs too late for this.
+# Off until the repository variable WELCOME_SINCE is set (Settings > Secrets and variables >
+# Actions > Variables), e.g. 2026-12-14T18:00:00Z. Only signups after it get the email.
+# Delete the variable to switch it off.
+on:
+  workflow_dispatch:
+    inputs:
+      test:
+        description: "Only send a test copy to TEST_RECIPIENT"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+# One run at a time, so nobody gets it twice.
+concurrency:
+  group: welcome-email
+  cancel-in-progress: false
+
+jobs:
+  welcome:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      MJ_APIKEY_PUBLIC: ${{ secrets.MJ_APIKEY_PUBLIC }}
+      MJ_APIKEY_PRIVATE: ${{ secrets.MJ_APIKEY_PRIVATE }}
+      MJ_CONTACT_LIST_ID: ${{ vars.MJ_CONTACT_LIST_ID }}
+      MJ_FROM_EMAIL: ${{ vars.MJ_FROM_EMAIL }}
+      MJ_FROM_NAME: ${{ vars.MJ_FROM_NAME }}
+      TEST_RECIPIENT: ${{ vars.TEST_RECIPIENT }}
+      WELCOME_SINCE: ${{ vars.WELCOME_SINCE }}
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Send welcome emails
+        run: node server/send-welcome.js ${{ inputs.test && '--test' || '--send' }}

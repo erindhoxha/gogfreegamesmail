@@ -168,10 +168,8 @@ const footer = () => `
     ${p(`Not affiliated with GOG or CD PROJEKT. ${link(ADVERTISE_URL, "Advertise in this email", "muted", C.muted)}`, { cls: "muted", size: 12, color: C.muted, margin: "0" })}
   </td></tr>`;
 
-function buildHtml(games, sponsor = sponsorFor()) {
-  const [title, intro] = heading();
-  const preheader = `${title}: ${games.map((g) => g.title).join(", ")}`;
-
+// The page around the rows: styles, hidden preview text and the 552px column.
+function page(preheader, rows) {
   return `<!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -183,7 +181,19 @@ ${STYLE}
 <div style="display:none;max-height:0;overflow:hidden;opacity:0;">${esc(preheader)}</div>
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" class="bg" bgcolor="${C.page}" style="background:${C.page};"><tr><td align="center" style="padding:32px 16px 40px;">
   <table role="presentation" width="552" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:552px;">
-    <tr><td style="padding:0 4px 24px;">
+${rows}  </table>
+</td></tr></table>
+</body></html>
+`;
+}
+
+function buildHtml(games, sponsor = sponsorFor()) {
+  const [title, intro] = heading();
+  const preheader = `${title}: ${games.map((g) => g.title).join(", ")}`;
+
+  return page(
+    preheader,
+    `    <tr><td style="padding:0 4px 24px;">
       ${p("GOG Free Games Mail", { cls: "muted", size: 13, color: C.muted, margin: "0 0 14px", extra: "font-weight:600;" })}
       ${p(esc(title), { cls: "ink", size: 26, color: C.ink, margin: "0 0 8px", extra: "font-weight:700;line-height:1.25;letter-spacing:-0.3px;" })}
       ${p(esc(intro), { cls: "muted", color: C.muted, margin: "0" })}
@@ -192,10 +202,8 @@ ${STYLE}
     ${sponsor ? sponsorCard(sponsor) : ""}
     ${psNote()}
     ${footer()}
-  </table>
-</td></tr></table>
-</body></html>
-`;
+`,
+  );
 }
 
 function buildText(games, sponsor = sponsorFor()) {
@@ -215,4 +223,48 @@ function buildText(games, sponsor = sponsorFor()) {
     .join("\n\n");
 }
 
-module.exports = { buildSubject, buildHtml, buildText };
+// The welcome email for a new subscriber (send-welcome.js), with the games that are free right
+// now. Often there are none, and then it links to the website's list instead.
+const WELCOME_HEADING = "Thanks for signing up to GOG Free Games Mail";
+const WELCOME_INTRO =
+  "You'll get an email when a paid GOG game turns free to keep, at most once a day. Nothing on days without a giveaway.";
+
+function buildWelcomeHtml(games) {
+  return page(
+    games.length ? `Free on GOG right now: ${games.map((g) => g.title).join(", ")}` : "Here's what to expect",
+    `
+    <tr><td style="padding:0 4px 24px;">
+      ${p(WELCOME_HEADING, { cls: "ink", size: 20, color: C.ink, margin: "0 0 12px", extra: "font-weight:600;line-height:1.35;" })}
+      ${p(WELCOME_INTRO, { margin: "0 0 12px" })}
+      ${p(`To keep the emails out of spam, add <strong class="ink" style="color:${C.ink};">hello@gogfreegamesmail.com</strong> to your contacts.`, { margin: "0" })}
+    </td></tr>
+    <tr><td style="padding:0 4px 16px;">
+      ${
+        games.length
+          ? p("Free right now:", { margin: "0" })
+          : p("Nothing is free on GOG right now, so the next giveaway will be your first email.", { margin: "0 0 16px" }) +
+            button(`${SITE_URL}/free-games`, "See past free games")
+      }
+    </td></tr>
+    ${games.map(gameCard).join("")}
+    ${psNote()}
+    ${footer()}
+`,
+  );
+}
+
+function buildWelcomeText(games) {
+  return [
+    WELCOME_HEADING,
+    WELCOME_INTRO,
+    "To keep the emails out of spam, add hello@gogfreegamesmail.com to your contacts.",
+    games.length
+      ? `Free right now:\n\n${games.map((g) => [g.title, g.note, withUtm(g.url)].join("\n")).join("\n\n")}`
+      : `Nothing is free on GOG right now, so the next giveaway will be your first email.\nPast free games: ${SITE_URL}/free-games`,
+    `I also run an Epic version: ${EPIC_URL}\nand a Steam version: ${STEAM_URL}`,
+    "Erind",
+    "Unsubscribe: [[UNSUB_LINK_EN]]",
+  ].join("\n\n");
+}
+
+module.exports = { buildSubject, buildHtml, buildText, buildWelcomeHtml, buildWelcomeText };
