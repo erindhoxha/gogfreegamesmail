@@ -1,11 +1,13 @@
 name: Welcome email
 
-# Emails each new subscriber once (server/send-welcome.js). cron-job.org starts it every
-# 10 minutes; GitHub's own schedule runs too late for this.
-# Off until the repository variable WELCOME_SINCE is set (Settings > Secrets and variables >
-# Actions > Variables), e.g. 2026-12-14T18:00:00Z. Only signups after it get the email.
-# Delete the variable to switch it off.
+# Welcome emails are off: Mailjet's double opt-in email replaced them. What still runs, once a day,
+# is taking people off the list who clicked unsubscribe in a welcome email they already have
+# (server/send-welcome.js). To send welcome emails again, set the repository variable
+# WELCOME_SINCE (Settings > Secrets and variables > Actions > Variables), e.g. 2026-12-14T18:00:00Z:
+# only signups after it get one.
 on:
+  schedule:
+    - cron: "23 5 * * *" # daily 05:23 UTC
   workflow_dispatch:
     inputs:
       test:
