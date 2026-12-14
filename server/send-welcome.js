@@ -26,7 +26,7 @@ const WELCOMED = "gfgm_welcomed"; // contact property in Mailjet: when the welco
 const CAMPAIGN = "gfgm-welcome";
 const LEFT = "unsubscribed"; // the same property, once their unsubscribe click has been applied
 const LOOK_BACK = 3 * 24 * 60 * 60 * 1000; // signups older than this are left alone
-const MAX_PER_RUN = 25; // more than this at once is an import or bots, not normal signups
+const MAX_PER_RUN = 100; // a busy day fits; more than this in one go is an import or bots
 const PAGE = 1000;
 // freegamesmail.com adds people to this list too, and sends its own welcome email for all the
 // stores they picked. They're skipped here, so signing up there means one email, not four.
