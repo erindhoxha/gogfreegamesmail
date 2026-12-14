@@ -22,6 +22,19 @@
   var asking = false; // Turnstile is showing its checkbox
   var refused = 0;
 
+  var label = button.textContent;
+
+  // The button shows a spinner while the signup is on its way.
+  function setBusy(busy) {
+    button.disabled = busy;
+    button.textContent = busy ? "Signing up..." : label;
+    if (!busy) return;
+    var spinner = document.createElement("span");
+    spinner.className = "signup-spinner";
+    spinner.setAttribute("aria-hidden", "true");
+    button.insertBefore(spinner, button.firstChild);
+  }
+
   var wait = function (ms) { return new Promise(function (done) { setTimeout(done, ms); }); };
 
   function loadScript(src, onload, onerror) {
@@ -103,18 +116,18 @@
   form.addEventListener("submit", async function (event) {
     event.preventDefault();
     if (button.disabled) return;
-    button.disabled = true;
-    status.textContent = "Signing you up...";
+    setBusy(true);
+    status.textContent = "";
     var check = await getToken();
     if (!check && asking && !broken) {
       status.textContent = "Tick the box above, then press the button again.";
-      button.disabled = false;
+      setBusy(false);
       return;
     }
     if (!check) return useMailjet();
 
     var result = await post({ email: email.value, stores: [form.dataset.store], turnstile: check });
-    button.disabled = false;
+    setBusy(false);
     if (result.status === 200) {
       var done = document.getElementById("signup-done");
       done.querySelector("strong").textContent = email.value.trim();

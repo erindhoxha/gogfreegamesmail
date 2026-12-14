@@ -10,9 +10,12 @@
 #subscribe label { display: block; margin-bottom: 8px; }
 #subscribe input { display: block; width: 100%; box-sizing: border-box; padding: 8px 12px; border: 1px solid var(--signup-line); border-radius: 8px; background: var(--signup-field); color: var(--signup-ink); font: inherit; font-size: 16px; /* smaller makes iPhones zoom in */ }
 #subscribe input:focus-visible, #subscribe button:focus-visible { outline: 2px solid var(--signup-link); outline-offset: 2px; }
-#subscribe button { display: block; width: 100%; margin-top: 12px; padding: 9px 24px; border: 0; border-radius: 8px; background: var(--signup-button); color: #fff; font: inherit; font-weight: 600; cursor: pointer; }
+#subscribe button { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; margin-top: 12px; padding: 9px 24px; border: 0; border-radius: 8px; background: var(--signup-button); color: #fff; font: inherit; font-weight: 600; cursor: pointer; }
 #subscribe button:hover { filter: brightness(1.1); }
-#subscribe button:disabled { opacity: 0.6; cursor: default; filter: none; }
+#subscribe button:disabled { opacity: 0.75; cursor: default; filter: none; }
+#subscribe .signup-spinner { width: 16px; height: 16px; box-sizing: border-box; border: 2px solid rgba(255, 255, 255, 0.35); border-top-color: #fff; border-radius: 50%; animation: signup-spin 0.8s linear infinite; }
+@keyframes signup-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { #subscribe .signup-spinner { animation-duration: 3s; } }
 #subscribe a { color: var(--signup-link); text-decoration: underline; }
 #subscribe p { margin: 12px 0 0; }
 #subscribe .signup-check:not(:empty) { margin-top: 12px; }
