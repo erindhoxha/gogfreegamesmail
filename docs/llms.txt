@@ -11,7 +11,7 @@
 ## Pages
 
 - [Home and signup](https://gogfreegamesmail.com/): What the newsletter is, what's free on GOG right now, how it works and the signup form
-- [Every free GOG game](https://gogfreegamesmail.com/free-games): Every GOG giveaway the site has found, newest first, updated automatically
+- [Every free GOG game](https://gogfreegamesmail.com/free-games): Past and current GOG giveaways by year and month since 2014, updated automatically
 
 ## Sister newsletters
 
