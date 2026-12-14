@@ -9,7 +9,8 @@
     "draft:now": "FORCE_SEND=true node server/draft-digest.js",
     "preview": "PREVIEW=true node server/draft-digest.js",
     "site:css": "npx -y tailwindcss@3.4.1 -i docs/styles/input.css -o docs/styles/output.css --minify",
-    "site:dev": "npx -y serve@14.2.4 docs -l 8765"
+    "site:dev": "npx -y serve@14.2.4 docs -l 8765",
+    "test": "node --test test/"
   },
   "license": "ISC",
   "dependencies": {
@@ -17,5 +18,8 @@
     "dotenv": "^16.4.5",
     "node-mailjet": "^6.0.5",
     "sharp": "^0.33.5"
+  },
+  "devDependencies": {
+    "jsdom": "^24.1.3"
   }
 }

@@ -1,0 +1,29 @@
+name: Tests
+
+# Checks the signup form (test/signup.test.js) whenever the site's pages change. Sends nothing.
+on:
+  push:
+    paths: ["docs/index.html", "docs/confirm.html", "docs/signup.js", "docs/styles/signup.css", "test/**", "package.json", ".github/workflows/tests.yml"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 18
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Run tests
+        run: npm test

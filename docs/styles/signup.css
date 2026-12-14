@@ -1,42 +1,32 @@
-/* The signup form (signup.js). Colours come from --signup-* below. */
-#subscribe {
-  --signup-line: #6d5a8a;
-  --signup-field: #251E31;
-  --signup-ink: #ebe5f2;
-  --signup-link: #C39BFF;
-  --signup-button: #7A3FC4;
+/* The backup signup form (signup.js). Only shown when the Mailjet form is blocked. */
+#backup {
+  --backup-line: #6d5a8a;
+  --backup-ink: #ebe5f2;
+  --backup-link: #C39BFF;
+  --backup-button: #7A3FC4;
 }
-/* Closer to the text above and the games below than the page's usual gap. */
-#subscribe { margin: -12px 0; }
-#subscribe [hidden] { display: none; }
-#signup-form { display: grid; gap: 10px; padding: 16px; border: 1px solid color-mix(in srgb, var(--signup-line) 45%, transparent); border-radius: 12px; background: color-mix(in srgb, var(--signup-field) 70%, transparent); }
-#subscribe label { display: block; margin-bottom: -2px; color: var(--signup-ink); font-weight: 600; }
-#subscribe input { display: block; width: 100%; box-sizing: border-box; padding: 9px 12px; border: 1px solid var(--signup-line); border-radius: 8px; background: var(--signup-field); color: var(--signup-ink); font: inherit; font-size: 16px; /* smaller makes iPhones zoom in */ }
-#subscribe input:focus-visible, #subscribe button:focus-visible { outline: 2px solid var(--signup-link); outline-offset: 2px; }
-#subscribe button { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; padding: 10px 12px; border: 0; border-radius: 8px; background: var(--signup-button); color: #fff; font: inherit; font-weight: 600; cursor: pointer; }
-#subscribe button:hover { filter: brightness(1.1); }
-#subscribe button:disabled { opacity: 0.75; cursor: default; filter: none; }
-#subscribe .signup-spinner { width: 16px; height: 16px; box-sizing: border-box; border: 2px solid rgba(255, 255, 255, 0.35); border-top-color: #fff; border-radius: 50%; animation: signup-spin 0.8s linear infinite; }
-@keyframes signup-spin { to { transform: rotate(360deg); } }
-@media (prefers-reduced-motion: reduce) { #subscribe .signup-spinner { animation-duration: 3s; } }
-#subscribe a { color: var(--signup-link); text-decoration: underline; }
-#subscribe p { margin: 12px 0 0; }
-#signup-form p { margin: 0; }
-/* The spam check takes up no room unless it shows its checkbox. */
-#signup-form { position: relative; }
-#subscribe .signup-check:not(.asking) { position: absolute; }
-#subscribe [role="status"]:empty { display: none; }
-#subscribe .signup-small { font-size: 14px; }
-#signup-form .signup-small { font-size: 13px; line-height: 1.5; }
-/* With room, the email box and the button share a row. */
-@media (min-width: 520px) {
-  #signup-form { grid-template-columns: minmax(0, 1fr) auto; }
-  #signup-form > * { grid-column: 1 / -1; }
-  #signup-form input { grid-area: 2 / 1; }
-  #signup-form button { grid-area: 2 / 2; padding: 10px 18px; }
-}
-#subscribe .signup-box { padding: 16px; border: 1px solid var(--signup-line); border-radius: 8px; }
-#subscribe .signup-box:focus { outline: none; }
-#subscribe .signup-box p:first-child { margin: 0; font-weight: 600; color: var(--signup-ink); }
-#subscribe .signup-box strong { color: var(--signup-ink); overflow-wrap: anywhere; }
-#subscribe iframe { display: block; width: 100%; height: 0; border: 0; }
+/* The Mailjet form has space of its own above and below; this makes up for it. */
+#backup { margin: 16px 0 24px; }
+#backup [hidden] { display: none; }
+#backup-form { display: grid; gap: 10px; }
+#backup label { display: block; margin-bottom: -2px; }
+#backup input { width: 100%; box-sizing: border-box; padding: 9px 12px; border: 1px solid var(--backup-line); border-radius: 8px; background: #fff; color: #1a2233; font: inherit; font-size: 16px; /* smaller makes iPhones zoom in */ }
+#backup input:focus-visible, #backup button:focus-visible { outline: 2px solid var(--backup-link); outline-offset: 2px; }
+#backup button { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; padding: 10px 12px; border: 0; border-radius: 8px; background: var(--backup-button); color: #fff; font: inherit; font-weight: 600; cursor: pointer; }
+#backup button:hover { filter: brightness(1.1); }
+#backup button:disabled { opacity: 0.75; cursor: default; filter: none; }
+#backup a { color: var(--backup-link); text-decoration: underline; }
+#backup p { margin: 0; }
+#backup [role="status"]:empty { display: none; }
+#backup .backup-small { font-size: 14px; }
+#backup strong, #backup [role="status"] { color: var(--backup-ink); }
+#backup strong { overflow-wrap: anywhere; }
+/* A field people don't see. Bots fill it in, and the signup service then ignores them. */
+#backup .backup-website { position: absolute; left: -9999px; }
+#backup-done, #backup-failed { padding: 16px; border: 1px solid var(--backup-line); border-radius: 8px; }
+#backup-failed { margin-top: 12px; }
+#backup-done { display: grid; gap: 8px; }
+#backup-done:focus { outline: none; }
+.backup-spinner { width: 16px; height: 16px; box-sizing: border-box; border: 2px solid rgba(255, 255, 255, 0.35); border-top-color: #fff; border-radius: 50%; animation: backup-spin 0.8s linear infinite; }
+@keyframes backup-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .backup-spinner { animation-duration: 3s; } }
