@@ -1,0 +1,25 @@
+/* The signup form (signup.js). Colours come from --signup-* below. */
+#subscribe {
+  --signup-line: #6d5a8a;
+  --signup-field: #251E31;
+  --signup-ink: #ebe5f2;
+  --signup-link: #C39BFF;
+  --signup-button: #7A3FC4;
+}
+#subscribe [hidden] { display: none; }
+#subscribe label { display: block; margin-bottom: 8px; }
+#subscribe input { display: block; width: 100%; box-sizing: border-box; padding: 8px 12px; border: 1px solid var(--signup-line); border-radius: 8px; background: var(--signup-field); color: var(--signup-ink); font: inherit; font-size: 16px; /* smaller makes iPhones zoom in */ }
+#subscribe input:focus-visible, #subscribe button:focus-visible { outline: 2px solid var(--signup-link); outline-offset: 2px; }
+#subscribe button { display: block; width: 100%; margin-top: 12px; padding: 9px 24px; border: 0; border-radius: 8px; background: var(--signup-button); color: #fff; font: inherit; font-weight: 600; cursor: pointer; }
+#subscribe button:hover { filter: brightness(1.1); }
+#subscribe button:disabled { opacity: 0.6; cursor: default; filter: none; }
+#subscribe a { color: var(--signup-link); text-decoration: underline; }
+#subscribe p { margin: 12px 0 0; }
+#subscribe .signup-check:not(:empty) { margin-top: 12px; }
+#subscribe [role="status"]:empty { display: none; }
+#subscribe .signup-small { font-size: 14px; }
+#subscribe .signup-box { padding: 16px; border: 1px solid var(--signup-line); border-radius: 8px; }
+#subscribe .signup-box:focus { outline: none; }
+#subscribe .signup-box p:first-child { margin: 0; font-weight: 600; color: var(--signup-ink); }
+#subscribe .signup-box strong { color: var(--signup-ink); overflow-wrap: anywhere; }
+#subscribe iframe { display: block; width: 100%; height: 0; border: 0; }

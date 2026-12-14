@@ -15,6 +15,7 @@
     <link rel="manifest" href="/site.webmanifest" />
     <link href="/styles/output.css" rel="stylesheet" />
     <link href="/styles/custom.css" rel="stylesheet" />
+    <link href="/styles/signup.css" rel="stylesheet" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="GOG Free Games Mail" />
     <meta property="og:locale" content="en_US" />
@@ -61,45 +62,51 @@
           </p>
           <p class="mt-1">No spam, we only email when there's a free game, at most once a day.</p>
         </div>
-        <!-- The Mailjet form has its own space inside its frame; the negative margins cancel it
-             so the gap above and below matches the other sections. -->
-        <div id="subscribe" class="-mt-4 -mb-6 w-full scroll-mt-6 md:max-w-md">
-          <iframe
-            title="Sign up for GOG Free Games Mail"
-            data-w-type="embedded"
-            frameborder="0"
-            scrolling="no"
-            marginheight="0"
-            marginwidth="0"
-            src="https://smh62.mjt.lu/wgt/smh62/s11r/form?c=e3f51673"
-            width="100%"
-            style="height: 0"></iframe>
-          <script type="text/javascript" src="https://app.mailjet.com/pas-nc-embedded-v2.js"></script>
-          <!-- Shown only if the Mailjet form doesn't appear (ad blocker, Pi-hole, slow network). -->
-          <div id="form-fallback" hidden style="border:1px solid rgba(255,255,255,.15);border-radius:8px;padding:16px;margin-top:8px">
-            <p style="margin:0 0 8px;font-weight:600;color:#ebe5f2">The signup form didn't load.</p>
-            <p style="margin:0">
-              An ad blocker or Pi-hole is probably blocking it (it's loaded from Mailjet). Try turning it off for this
-              site and reloading, or
-              <a href="mailto:hello@erindhoxha.dev?subject=Subscribe%20to%20GOG%20Free%20Games%20Mail" style="color:#C39BFF;text-decoration:underline">email me</a>
-              and I'll add you.
+        <div id="subscribe" class="w-full scroll-mt-6 md:max-w-md">
+          <form
+            id="signup-form"
+            action="https://freegamesmail-signup.erindhoxha.workers.dev/subscribe"
+            method="post"
+            aria-label="Sign up for GOG Free Games Mail"
+            data-store="gog"
+            data-sitekey="0x4AAAAAAGt6dxliX4mhqfJC">
+            <label for="email">Email address</label>
+            <input id="email" name="email" type="email" autocomplete="email" maxlength="254" placeholder="john@doe.com" required />
+            <div class="signup-check"></div>
+            <button>Sign up</button>
+            <p role="status"></p>
+            <p class="signup-small">
+              I agree to receive emails, with the understanding that I may easily opt-out of these communications at any
+              time after signing up.
+              <a href="/privacy-policy">Privacy policy</a>
+            </p>
+            <noscript>
+              <p>
+                The form needs JavaScript. You can also
+                <a href="mailto:hello@erindhoxha.dev?subject=Subscribe%20to%20GOG%20Free%20Games%20Mail">email me</a>
+                and I'll add you.
+              </p>
+            </noscript>
+          </form>
+          <div id="signup-done" class="signup-box" tabindex="-1" hidden>
+            <p>Thanks for signing up!</p>
+            <p>A welcome email is on its way to <strong></strong>. It can take about 10 minutes.</p>
+            <p class="signup-small">
+              Nothing there? Check your spam folder. If you were already signed up, you won't get another one.
             </p>
           </div>
-          <script>
-            (function () {
-              var frame = document.querySelector('iframe[data-w-type="embedded"]');
-              var fallback = document.getElementById("form-fallback");
-              if (!frame || !fallback) return;
-              var started = Date.now();
-              // Mailjet's script sizes the iframe once the form loads. Check for a while,
-              // and hide the message again if the form shows up late.
-              var timer = setInterval(function () {
-                var loaded = frame.getBoundingClientRect().height > 20;
-                fallback.hidden = loaded || Date.now() - started < 5000;
-                if (loaded || Date.now() - started > 30000) clearInterval(timer);
-              }, 500);
-            })();
-          </script>
+          <!-- The old Mailjet form. signup.js loads it only if the form above can't work. -->
+          <div id="signup-mailjet" data-src="https://smh62.mjt.lu/wgt/smh62/s11r/form?c=e3f51673" hidden>
+            <div class="signup-box" data-blocked hidden>
+              <p>The signup form didn't load.</p>
+              <p>
+                An ad blocker or Pi-hole is probably blocking it. Try turning it off for this site and reloading, or
+                <a href="mailto:hello@erindhoxha.dev?subject=Subscribe%20to%20GOG%20Free%20Games%20Mail">email me</a>
+                and I'll add you.
+              </p>
+            </div>
+          </div>
+          <script src="/signup.js" defer></script>
         </div>
         <!-- free-now:start (generated by server/site.js, don't edit by hand) -->
         <div>
