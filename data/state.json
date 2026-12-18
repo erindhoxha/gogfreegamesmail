@@ -1,5 +1,19 @@
 {
-  "pending": [],
+  "pending": [
+    {
+      "kind": "keep",
+      "productId": "1625340469",
+      "title": "Circle Empires",
+      "image": "https://images.gog-statics.com/669488b4dde28b7b866ba292b61a28b4c87bc8e65f26fcfcc251da26cde68b4a_product_card_v2_mobile_slider_639.jpg",
+      "description": "The Circle Empires universe is made of interconnected circles, each containing loot to plunder and foes to defeat. You are the god-like leader of your tiny kingdom, hungry for power. Use your skills to hunt down increasingly powerful enemies and expand your empire. The game world changes every time you play - no two games are the same. And... you can grow pumpkins! Originally released as a small d",
+      "url": "https://www.gog.com/en/game/circle_empires",
+      "price": "$8.99",
+      "note": "Free to keep until 21 December at 14:00 UTC",
+      "endsAt": 1797861659000,
+      "source": "giveaway",
+      "foundAt": "2026-12-18T14:13:25.551Z"
+    }
+  ],
   "seen": {},
   "lastDraftDay": ""
 }
