@@ -81,9 +81,8 @@ const truncate = (text, max = 170) => {
 };
 
 // Every GOG find is free to keep (GOG has no free weekends).
-// Subjects leave out the word "free", in case spam filters mind it.
 function buildSubject(games) {
-  return games.length === 1 ? `Claim on GOG: ${games[0].title}` : `Claim ${games.length} GOG games`;
+  return games.length === 1 ? `Free on GOG: ${games[0].title}` : `${games.length} free GOG games to claim`;
 }
 
 const p = (html, { cls = "txt", size = 15, color = C.text, margin = "0 0 12px", extra = "" } = {}) =>
