@@ -10,3 +10,6 @@
     -moz-osx-font-smoothing: grayscale;
   }
 }
+
+/* The faint pattern behind every page. */
+body { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96'%3E%3Cpath fill='none' stroke='%23fff' stroke-opacity='0.022' d='M72 24L96 48L72 72L48 48L72 24M72 72L72 96M72 0L72 24M96 48L96 72L72 96M0 48L0 72M72 0L48 24L48 48M0 96L24 72L48 96M0 0L24 24L48 0M24 24L24 72M0 0L0 24L48 72L48 96M96 0L96 24'/%3E%3C/svg%3E"); }

@@ -14,7 +14,7 @@
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
     <link rel="manifest" href="/site.webmanifest" />
-    <link href="/styles/output.css?v=3c5bf0e9" rel="stylesheet" />
+    <link href="/styles/output.css?v=c4900f1d" rel="stylesheet" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="GOG Free Games Mail" />
     <meta property="og:locale" content="en_US" />
@@ -31,10 +31,44 @@
     <meta name="twitter:image" content="https://gogfreegamesmail.com/img/og-image.jpg?v=2" />
     <meta name="twitter:image:alt" content="GOG Free Games Mail: email alerts for free GOG games" />
     <style>
-      summary::-webkit-details-marker { display: none; }
-      summary::before { content: "+"; width: 16px; color: #9a8fab; font-weight: 400; }
-      details[open] > summary::before { content: "\2212"; }
-      summary > span:first-child { flex: 1; }
+      /* Years: one row of tabs, with the older ones in a menu. */
+      .years { display: flex; margin-top: 24px; border-bottom: 1px solid #3b2f4d; font-size: 15px; font-weight: 600; }
+      .years a, .years summary { color: #9a8fab; text-decoration: none; white-space: nowrap; cursor: pointer; transition: color 0.15s, background-color 0.15s; }
+      .years > a, .years summary { margin-bottom: -1px; padding: 10px 14px; border-bottom: 2px solid transparent; }
+      .years > a:first-child { padding-left: 2px; }
+      .years a:hover, .years summary:hover, .years [open] summary { color: #efe9f7; }
+      .years > a[aria-current], .years summary.current { border-color: #c39bff; color: #efe9f7; }
+      .years details { position: relative; margin-left: auto; }
+      .years summary { display: flex; align-items: center; gap: 8px; padding-right: 4px; list-style: none; }
+      .years summary::-webkit-details-marker { display: none; }
+      .years summary::after { content: ""; width: 6px; height: 6px; border: solid currentColor; border-width: 0 2px 2px 0; transform: translateY(-2px) rotate(45deg); }
+      .years details > div { position: absolute; z-index: 20; top: calc(100% + 8px); right: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; width: 232px; padding: 8px; border: 1px solid #3b2f4d; border-radius: 10px; background: #251e31; box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35); }
+      .years details a { padding: 8px 0; border-radius: 6px; text-align: center; }
+      .years details a:hover, .years details a[aria-current] { background: #382e49; color: #efe9f7; }
+      .years a:focus-visible, .years summary:focus-visible { outline: 2px solid #c39bff; outline-offset: -2px; border-radius: 4px; }
+      @media (max-width: 480px) { .years > a, .years summary { padding-left: 9px; padding-right: 9px; } .years > a:first-child { padding-left: 2px; } .years summary { padding-right: 4px; } }
+      @media (max-width: 360px) { .years { font-size: 14px; } .years > a, .years summary { padding-left: 5px; padding-right: 5px; } }
+      /* How many games: a pill. */
+      .count { flex: none; align-self: center; min-width: 24px; padding: 2px 9px; border-radius: 99px; background: rgba(195, 155, 255, 0.13); color: #cfc5dd; font-size: 12px; font-weight: 600; line-height: 18px; text-align: center; }
+      /* Each month is one panel. Its arrow turns and its games slide open (browsers without
+         ::details-content just open it). */
+      .month { interpolate-size: allow-keywords; }
+      .month summary { list-style: none; cursor: pointer; transition: background-color 0.15s; }
+      .month summary::-webkit-details-marker { display: none; }
+      .month summary:hover { background: #382e49; }
+      .month summary > span:first-child { flex: 1; }
+      .month summary::after { content: ""; flex: none; align-self: center; width: 8px; height: 8px; margin: 0 4px 0 6px; border: solid #9a8fab; border-width: 0 2px 2px 0; transform: translateY(-2px) rotate(45deg); transition: transform 0.2s, border-color 0.15s; }
+      .month[open] summary::after { transform: translateY(2px) rotate(-135deg); }
+      .month summary:hover::after { border-color: #c39bff; }
+      .month::details-content { block-size: 0; overflow: clip; transition: block-size 0.25s ease, content-visibility 0.25s allow-discrete; }
+      .month[open]::details-content { block-size: auto; }
+      .month li + li { border-top: 1px solid rgba(255, 255, 255, 0.06); }
+      .month summary:focus-visible, .month a:focus-visible { outline: 2px solid #c39bff; outline-offset: -2px; }
+      .month a, .month .name, .month .go { transition: background-color 0.15s, color 0.15s, transform 0.15s; }
+      .month a:hover { background: #2d263b; }
+      .month a:hover .name, .month a:hover .go { color: #c39bff; }
+      .month a:hover .go { transform: translateX(3px); }
+      @media (prefers-reduced-motion: reduce) { .month *, .month::details-content, .month summary::after { transition: none; } }
     </style>
     <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"CollectionPage","@id":"https://gogfreegamesmail.com/free-gog-games-2023","url":"https://gogfreegamesmail.com/free-gog-games-2023","name":"Free GOG Games 2023: List of Past Giveaways by Month","description":"32 games we know of that were free on GOG in 2023, month by month, with the dates of each giveaway.","inLanguage":"en","isPartOf":{"@id":"https://gogfreegamesmail.com/#website"},"breadcrumb":{"@id":"https://gogfreegamesmail.com/free-gog-games-2023#breadcrumb"}},{"@type":"BreadcrumbList","@id":"https://gogfreegamesmail.com/free-gog-games-2023#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://gogfreegamesmail.com/"},{"@type":"ListItem","position":2,"name":"Free games","item":"https://gogfreegamesmail.com/free-games"},{"@type":"ListItem","position":3,"name":"2023","item":"https://gogfreegamesmail.com/free-gog-games-2023"}]}]}</script>
   </head>
@@ -55,443 +89,435 @@
         Paid GOG games that were free to keep, through a giveaway or a 100% discount.
         32 games in 2023, month by month.
       </p>
-      <p class="mt-2 text-sm text-gog-muted">Updated December 17, 2026</p>
-      <nav class="mt-4 flex flex-wrap gap-1.5" aria-label="Free games by year">
-        <a href="/free-games" class="rounded-md border px-2.5 py-1 text-sm border-gog-panel bg-gog-header/60 hover:border-gog-link hover:text-gog-ink">Latest</a>
-        <a href="/free-gog-games-2026" class="rounded-md border px-2.5 py-1 text-sm border-gog-panel bg-gog-header/60 hover:border-gog-link hover:text-gog-ink">2026</a>
-        <a href="/free-gog-games-2025" class="rounded-md border px-2.5 py-1 text-sm border-gog-panel bg-gog-header/60 hover:border-gog-link hover:text-gog-ink">2025</a>
-        <a href="/free-gog-games-2024" class="rounded-md border px-2.5 py-1 text-sm border-gog-panel bg-gog-header/60 hover:border-gog-link hover:text-gog-ink">2024</a>
-        <a href="/free-gog-games-2023" aria-current="page" class="rounded-md border px-2.5 py-1 text-sm border-gog-link font-semibold text-gog-ink">2023</a>
-        <a href="/free-gog-games-2022" class="rounded-md border px-2.5 py-1 text-sm border-gog-panel bg-gog-header/60 hover:border-gog-link hover:text-gog-ink">2022</a>
-        <a href="/free-gog-games-2021" class="rounded-md border px-2.5 py-1 text-sm border-gog-panel bg-gog-header/60 hover:border-gog-link hover:text-gog-ink">2021</a>
-        <a href="/free-gog-games-2020" class="rounded-md border px-2.5 py-1 text-sm border-gog-panel bg-gog-header/60 hover:border-gog-link hover:text-gog-ink">2020</a>
-        <a href="/free-gog-games-2019" class="rounded-md border px-2.5 py-1 text-sm border-gog-panel bg-gog-header/60 hover:border-gog-link hover:text-gog-ink">2019</a>
-        <a href="/free-gog-games-2018" class="rounded-md border px-2.5 py-1 text-sm border-gog-panel bg-gog-header/60 hover:border-gog-link hover:text-gog-ink">2018</a>
-        <a href="/free-gog-games-2017" class="rounded-md border px-2.5 py-1 text-sm border-gog-panel bg-gog-header/60 hover:border-gog-link hover:text-gog-ink">2017</a>
-        <a href="/free-gog-games-2016" class="rounded-md border px-2.5 py-1 text-sm border-gog-panel bg-gog-header/60 hover:border-gog-link hover:text-gog-ink">2016</a>
-        <a href="/free-gog-games-2015" class="rounded-md border px-2.5 py-1 text-sm border-gog-panel bg-gog-header/60 hover:border-gog-link hover:text-gog-ink">2015</a>
-        <a href="/free-gog-games-2014" class="rounded-md border px-2.5 py-1 text-sm border-gog-panel bg-gog-header/60 hover:border-gog-link hover:text-gog-ink">2014</a>
+      <p class="mt-2 text-sm text-gog-muted">Updated December 18, 2026</p>
+      <nav class="years" aria-label="Free games by year">
+        <a href="/free-games">Latest</a>
+        <a href="/free-gog-games-2026">2026</a>
+        <a href="/free-gog-games-2025">2025</a>
+        <a href="/free-gog-games-2024">2024</a>
+        <a href="/free-gog-games-2023" aria-current="page">2023</a>
+        <details><summary>Older</summary><div><a href="/free-gog-games-2022">2022</a><a href="/free-gog-games-2021">2021</a><a href="/free-gog-games-2020">2020</a><a href="/free-gog-games-2019">2019</a><a href="/free-gog-games-2018">2018</a><a href="/free-gog-games-2017">2017</a><a href="/free-gog-games-2016">2016</a><a href="/free-gog-games-2015">2015</a><a href="/free-gog-games-2014">2014</a></div></details>
       </nav>
 
-      <div class="sticky top-0 z-10 -mx-4 mb-2 mt-7 border-b border-gog-panel bg-gog-bg px-4 py-3">
+      <div class="sticky top-0 z-10 -mx-4 mb-2 mt-3 border-b border-gog-panel bg-gog-bg px-4 py-3">
         <input id="q" type="search" placeholder="Search all 165 games" aria-label="Search games from every year"
           class="h-10 w-full rounded-lg border border-gog-panel bg-gog-header/60 px-3 text-gog-ink placeholder:text-gog-muted focus:border-gog-link focus:outline-none" />
       </div>
       <p id="empty" class="text-gog-muted" role="status" hidden></p>
       <ul id="results" hidden></ul>
       <div id="list">
-        <details class="month border-b border-gog-panel" open>
-          <summary class="-mx-2 my-1 flex cursor-pointer list-none items-baseline justify-between gap-3 rounded-lg p-3 text-lg font-bold text-gog-ink hover:bg-gog-panel/50">
+        <details class="month mt-4 overflow-hidden rounded-xl border border-gog-panel bg-[#251e31]" open>
+          <summary class="flex items-baseline gap-3 bg-[#2d253c] px-4 py-3 text-[15px] font-bold text-gog-ink">
             <span>December 2023</span>
-            <span class="text-sm font-normal text-gog-muted">5 games</span>
+            <span class="count">5 games</span>
           </summary>
-          <ul class="mb-3">
+          <ul>
             <li data-name="south of the circle">
-              <a class="flex items-center gap-4 rounded-lg p-2 hover:bg-gog-panel/50" href="https://www.gog.com/en/game/south_of_the_circle" target="_blank" rel="noopener">
+              <a class="flex items-center gap-4 px-4 py-2.5" href="https://www.gog.com/en/game/south_of_the_circle" target="_blank" rel="noopener">
                 <span class="relative flex h-[45px] w-[96px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-gog-panel font-bold text-gog-muted" aria-hidden="true">S<img src="https://images.gog-statics.com/d3df28b2c184355b3dfd838225ab8eff89b4006d7ae90ac79e7160aa2e5c8b53_product_tile_256.webp" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" /></span>
                 <span class="min-w-0 flex-1">
-                  <span class="block font-semibold text-gog-ink">South of the Circle</span>
+                  <span class="name block font-semibold text-gog-ink">South of the Circle</span>
                   <span class="block text-sm text-gog-muted">Free to keep · Dec 30, 2023 – Jan 14, 2024</span>
                 </span>
-                <span class="text-gog-muted" aria-hidden="true">&rarr;</span>
+                <span class="go text-gog-muted" aria-hidden="true">&rarr;</span>
               </a>
             </li>
             <li data-name="lacuna – a sci-fi noir adventure">
-              <a class="flex items-center gap-4 rounded-lg p-2 hover:bg-gog-panel/50" href="https://www.gog.com/en/game/lacuna_a_scifi_noir_adventure" target="_blank" rel="noopener">
+              <a class="flex items-center gap-4 px-4 py-2.5" href="https://www.gog.com/en/game/lacuna_a_scifi_noir_adventure" target="_blank" rel="noopener">
                 <span class="relative flex h-[45px] w-[96px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-gog-panel font-bold text-gog-muted" aria-hidden="true">L<img src="https://images.gog-statics.com/2d11a18cae6d1b130c9af66b5f83baab54f198be694e8d05976543c21d54d487_product_tile_256.webp" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" /></span>
                 <span class="min-w-0 flex-1">
-                  <span class="block font-semibold text-gog-ink">Lacuna – A Sci-Fi Noir Adventure</span>
+                  <span class="name block font-semibold text-gog-ink">Lacuna – A Sci-Fi Noir Adventure</span>
                   <span class="block text-sm text-gog-muted">Free to keep · Dec 26, 2023 – Jan 4, 2024</span>
                 </span>
-                <span class="text-gog-muted" aria-hidden="true">&rarr;</span>
+                <span class="go text-gog-muted" aria-hidden="true">&rarr;</span>
               </a>
             </li>
             <li data-name="caveblazers">
-              <a class="flex items-center gap-4 rounded-lg p-2 hover:bg-gog-panel/50" href="https://www.gog.com/en/game/caveblazers" target="_blank" rel="noopener">
+              <a class="flex items-center gap-4 px-4 py-2.5" href="https://www.gog.com/en/game/caveblazers" target="_blank" rel="noopener">
                 <span class="relative flex h-[45px] w-[96px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-gog-panel font-bold text-gog-muted" aria-hidden="true">C<img src="https://images.gog-statics.com/ee37e0bb054cc9a65bc3a8f62efd4336b08aac05e8bbaafebc2f39499a015333_product_tile_256.webp" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" /></span>
                 <span class="min-w-0 flex-1">
-                  <span class="block font-semibold text-gog-ink">Caveblazers</span>
+                  <span class="name block font-semibold text-gog-ink">Caveblazers</span>
                   <span class="block text-sm text-gog-muted">Free to keep · Dec 22 – Dec 25, 2023</span>
                 </span>
-                <span class="text-gog-muted" aria-hidden="true">&rarr;</span>
+                <span class="go text-gog-muted" aria-hidden="true">&rarr;</span>
               </a>
             </li>
             <li data-name="lost ruins">
-              <a class="flex items-center gap-4 rounded-lg p-2 hover:bg-gog-panel/50" href="https://www.gog.com/en/game/lost_ruins" target="_blank" rel="noopener">
+              <a class="flex items-center gap-4 px-4 py-2.5" href="https://www.gog.com/en/game/lost_ruins" target="_blank" rel="noopener">
                 <span class="relative flex h-[45px] w-[96px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-gog-panel font-bold text-gog-muted" aria-hidden="true">L<img src="https://images.gog-statics.com/1cd6b7cec9cb3fed89e0b59c585ce6f6550af601d844bbf45d8d765aa2c7ae2a_product_tile_256.webp" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" /></span>
                 <span class="min-w-0 flex-1">
-                  <span class="block font-semibold text-gog-ink">Lost Ruins</span>
+                  <span class="name block font-semibold text-gog-ink">Lost Ruins</span>
                   <span class="block text-sm text-gog-muted">Free to keep · Dec 18 – Dec 21, 2023</span>
                 </span>
-                <span class="text-gog-muted" aria-hidden="true">&rarr;</span>
+                <span class="go text-gog-muted" aria-hidden="true">&rarr;</span>
               </a>
             </li>
             <li data-name="legend of keepers: career of a dungeon manager">
-              <a class="flex items-center gap-4 rounded-lg p-2 hover:bg-gog-panel/50" href="https://www.gog.com/en/game/legend_of_keepers_career_of_a_dungeon_master" target="_blank" rel="noopener">
+              <a class="flex items-center gap-4 px-4 py-2.5" href="https://www.gog.com/en/game/legend_of_keepers_career_of_a_dungeon_master" target="_blank" rel="noopener">
                 <span class="relative flex h-[45px] w-[96px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-gog-panel font-bold text-gog-muted" aria-hidden="true">L<img src="https://images.gog-statics.com/1dd0787114be3b04a5a04f1eeead76cdbfd2ee032799730c09160add8b903293_product_tile_256.webp" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" /></span>
                 <span class="min-w-0 flex-1">
-                  <span class="block font-semibold text-gog-ink">Legend of Keepers: Career of a Dungeon Manager</span>
+                  <span class="name block font-semibold text-gog-ink">Legend of Keepers: Career of a Dungeon Manager</span>
                   <span class="block text-sm text-gog-muted">Free to keep · Dec 13 – Dec 16, 2023</span>
                 </span>
-                <span class="text-gog-muted" aria-hidden="true">&rarr;</span>
+                <span class="go text-gog-muted" aria-hidden="true">&rarr;</span>
               </a>
             </li>
           </ul>
         </details>
-        <details class="month border-b border-gog-panel" open>
-          <summary class="-mx-2 my-1 flex cursor-pointer list-none items-baseline justify-between gap-3 rounded-lg p-3 text-lg font-bold text-gog-ink hover:bg-gog-panel/50">
+        <details class="month mt-4 overflow-hidden rounded-xl border border-gog-panel bg-[#251e31]" open>
+          <summary class="flex items-baseline gap-3 bg-[#2d253c] px-4 py-3 text-[15px] font-bold text-gog-ink">
             <span>November 2023</span>
-            <span class="text-sm font-normal text-gog-muted">1 game</span>
+            <span class="count">1 game</span>
           </summary>
-          <ul class="mb-3">
+          <ul>
             <li data-name="styx: shards of darkness">
-              <a class="flex items-center gap-4 rounded-lg p-2 hover:bg-gog-panel/50" href="https://www.gog.com/en/game/styx_shards_of_darkness" target="_blank" rel="noopener">
+              <a class="flex items-center gap-4 px-4 py-2.5" href="https://www.gog.com/en/game/styx_shards_of_darkness" target="_blank" rel="noopener">
                 <span class="relative flex h-[45px] w-[96px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-gog-panel font-bold text-gog-muted" aria-hidden="true">S<img src="https://images.gog-statics.com/11b4528bbb6454703c0a0ac95e711acce476f0b98cccd71d1fa744d9a4c671f3_product_tile_256.webp" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" /></span>
                 <span class="min-w-0 flex-1">
-                  <span class="block font-semibold text-gog-ink">Styx: Shards of Darkness</span>
+                  <span class="name block font-semibold text-gog-ink">Styx: Shards of Darkness</span>
                   <span class="block text-sm text-gog-muted">Free to keep · Nov 22 – Nov 25, 2023</span>
                 </span>
-                <span class="text-gog-muted" aria-hidden="true">&rarr;</span>
+                <span class="go text-gog-muted" aria-hidden="true">&rarr;</span>
               </a>
             </li>
           </ul>
         </details>
-        <details class="month border-b border-gog-panel" open>
-          <summary class="-mx-2 my-1 flex cursor-pointer list-none items-baseline justify-between gap-3 rounded-lg p-3 text-lg font-bold text-gog-ink hover:bg-gog-panel/50">
+        <details class="month mt-4 overflow-hidden rounded-xl border border-gog-panel bg-[#251e31]" open>
+          <summary class="flex items-baseline gap-3 bg-[#2d253c] px-4 py-3 text-[15px] font-bold text-gog-ink">
             <span>October 2023</span>
-            <span class="text-sm font-normal text-gog-muted">2 games</span>
+            <span class="count">2 games</span>
           </summary>
-          <ul class="mb-3">
+          <ul>
             <li data-name="the whisperer">
-              <a class="flex items-center gap-4 rounded-lg p-2 hover:bg-gog-panel/50" href="https://www.gog.com/en/game/the_whisperer" target="_blank" rel="noopener">
+              <a class="flex items-center gap-4 px-4 py-2.5" href="https://www.gog.com/en/game/the_whisperer" target="_blank" rel="noopener">
                 <span class="relative flex h-[45px] w-[96px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-gog-panel font-bold text-gog-muted" aria-hidden="true">T<img src="https://images.gog-statics.com/15331c001fcb518c3a145e1828223ea8196aa25ba6dbc2b1834fc74aed8f42c8_product_tile_256.webp" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" /></span>
                 <span class="min-w-0 flex-1">
-                  <span class="block font-semibold text-gog-ink">The Whisperer</span>
+                  <span class="name block font-semibold text-gog-ink">The Whisperer</span>
                   <span class="block text-sm text-gog-muted">Free to keep · Oct 30 – Nov 1, 2023</span>
                 </span>
-                <span class="text-gog-muted" aria-hidden="true">&rarr;</span>
+                <span class="go text-gog-muted" aria-hidden="true">&rarr;</span>
               </a>
             </li>
             <li data-name="blacksad: under the skin">
-              <a class="flex items-center gap-4 rounded-lg p-2 hover:bg-gog-panel/50" href="https://www.gog.com/en/game/blacksad_under_the_skin" target="_blank" rel="noopener">
+              <a class="flex items-center gap-4 px-4 py-2.5" href="https://www.gog.com/en/game/blacksad_under_the_skin" target="_blank" rel="noopener">
                 <span class="relative flex h-[45px] w-[96px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-gog-panel font-bold text-gog-muted" aria-hidden="true">B<img src="https://images.gog-statics.com/83c1654046d7d854e068ee0100bceae63ff319f6f34f12fc13dba0ef660f7ef6_product_tile_256.webp" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" /></span>
                 <span class="min-w-0 flex-1">
-                  <span class="block font-semibold text-gog-ink">Blacksad: Under the Skin</span>
+                  <span class="name block font-semibold text-gog-ink">Blacksad: Under the Skin</span>
                   <span class="block text-sm text-gog-muted">Free to keep · Oct 27 – Oct 30, 2023</span>
                 </span>
-                <span class="text-gog-muted" aria-hidden="true">&rarr;</span>
+                <span class="go text-gog-muted" aria-hidden="true">&rarr;</span>
               </a>
             </li>
           </ul>
         </details>
-        <details class="month border-b border-gog-panel" open>
-          <summary class="-mx-2 my-1 flex cursor-pointer list-none items-baseline justify-between gap-3 rounded-lg p-3 text-lg font-bold text-gog-ink hover:bg-gog-panel/50">
+        <details class="month mt-4 overflow-hidden rounded-xl border border-gog-panel bg-[#251e31]" open>
+          <summary class="flex items-baseline gap-3 bg-[#2d253c] px-4 py-3 text-[15px] font-bold text-gog-ink">
             <span>September 2023</span>
-            <span class="text-sm font-normal text-gog-muted">4 games</span>
+            <span class="count">4 games</span>
           </summary>
-          <ul class="mb-3">
+          <ul>
             <li data-name="trüberbrook">
-              <a class="flex items-center gap-4 rounded-lg p-2 hover:bg-gog-panel/50" href="https://www.gog.com/en/game/truberbrook" target="_blank" rel="noopener">
+              <a class="flex items-center gap-4 px-4 py-2.5" href="https://www.gog.com/en/game/truberbrook" target="_blank" rel="noopener">
                 <span class="relative flex h-[45px] w-[96px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-gog-panel font-bold text-gog-muted" aria-hidden="true">T<img src="https://images.gog-statics.com/903e3abd1f5b7e521ee732a5c7c6d35390ffbe9d17f22e059276693bc608fdb9_product_tile_256.webp" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" /></span>
                 <span class="min-w-0 flex-1">
-                  <span class="block font-semibold text-gog-ink">Trüberbrook</span>
+                  <span class="name block font-semibold text-gog-ink">Trüberbrook</span>
                   <span class="block text-sm text-gog-muted">Free to keep · Sep 30 – Oct 3, 2023</span>
                 </span>
-                <span class="text-gog-muted" aria-hidden="true">&rarr;</span>
+                <span class="go text-gog-muted" aria-hidden="true">&rarr;</span>
               </a>
             </li>
             <li data-name="the night of the rabbit">
-              <a class="flex items-center gap-4 rounded-lg p-2 hover:bg-gog-panel/50" href="https://www.gog.com/en/game/the_night_of_the_rabbit" target="_blank" rel="noopener">
+              <a class="flex items-center gap-4 px-4 py-2.5" href="https://www.gog.com/en/game/the_night_of_the_rabbit" target="_blank" rel="noopener">
                 <span class="relative flex h-[45px] w-[96px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-gog-panel font-bold text-gog-muted" aria-hidden="true">T<img src="https://images.gog-statics.com/f56d3261eac9291076d63afea4f246957f23a80c8d257813d2b17bb0e6fcf286_product_tile_256.webp" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" /></span>
                 <span class="min-w-0 flex-1">
-                  <span class="block font-semibold text-gog-ink">The Night of the Rabbit</span>
+                  <span class="name block font-semibold text-gog-ink">The Night of the Rabbit</span>
                   <span class="block text-sm text-gog-muted">Free to keep · Sep 23 – Sep 29, 2023</span>
                 </span>
-                <span class="text-gog-muted" aria-hidden="true">&rarr;</span>
+                <span class="go text-gog-muted" aria-hidden="true">&rarr;</span>
               </a>
             </li>
             <li data-name="ghost master">
-              <a class="flex items-center gap-4 rounded-lg p-2 hover:bg-gog-panel/50" href="https://www.gog.com/en/game/ghost_master" target="_blank" rel="noopener">
+              <a class="flex items-center gap-4 px-4 py-2.5" href="https://www.gog.com/en/game/ghost_master" target="_blank" rel="noopener">
                 <span class="relative flex h-[45px] w-[96px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-gog-panel font-bold text-gog-muted" aria-hidden="true">G<img src="https://images.gog-statics.com/65b84154cbdf62ea4ea42c8cabd0ce021bc67977e6bee9203244dba9a1f1d3d1_product_tile_256.webp" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" /></span>
                 <span class="min-w-0 flex-1">
-                  <span class="block font-semibold text-gog-ink">Ghost Master</span>
+                  <span class="name block font-semibold text-gog-ink">Ghost Master</span>
                   <span class="block text-sm text-gog-muted">Free to keep · Sep 4 – Sep 7, 2023</span>
                 </span>
-                <span class="text-gog-muted" aria-hidden="true">&rarr;</span>
+                <span class="go text-gog-muted" aria-hidden="true">&rarr;</span>
               </a>
             </li>
             <li data-name="king&#39;s bounty: the legend">
-              <a class="flex items-center gap-4 rounded-lg p-2 hover:bg-gog-panel/50" href="https://www.gog.com/en/game/kings_bounty_the_legend" target="_blank" rel="noopener">
+              <a class="flex items-center gap-4 px-4 py-2.5" href="https://www.gog.com/en/game/kings_bounty_the_legend" target="_blank" rel="noopener">
                 <span class="relative flex h-[45px] w-[96px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-gog-panel font-bold text-gog-muted" aria-hidden="true">K<img src="https://images.gog-statics.com/f43343ed27913f5749f5d517db907638bc0ff3461cffbb52ce8c1b910342e697_product_tile_256.webp" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" /></span>
                 <span class="min-w-0 flex-1">
-                  <span class="block font-semibold text-gog-ink">King&#39;s Bounty: The Legend</span>
+                  <span class="name block font-semibold text-gog-ink">King&#39;s Bounty: The Legend</span>
                   <span class="block text-sm text-gog-muted">Free to keep · Sep 2 – Sep 4, 2023</span>
                 </span>
-                <span class="text-gog-muted" aria-hidden="true">&rarr;</span>
+                <span class="go text-gog-muted" aria-hidden="true">&rarr;</span>
               </a>
             </li>
           </ul>
         </details>
-        <details class="month border-b border-gog-panel" open>
-          <summary class="-mx-2 my-1 flex cursor-pointer list-none items-baseline justify-between gap-3 rounded-lg p-3 text-lg font-bold text-gog-ink hover:bg-gog-panel/50">
+        <details class="month mt-4 overflow-hidden rounded-xl border border-gog-panel bg-[#251e31]" open>
+          <summary class="flex items-baseline gap-3 bg-[#2d253c] px-4 py-3 text-[15px] font-bold text-gog-ink">
             <span>August 2023</span>
-            <span class="text-sm font-normal text-gog-muted">1 game</span>
+            <span class="count">1 game</span>
           </summary>
-          <ul class="mb-3">
+          <ul>
             <li data-name="hero of the kingdom ii">
-              <a class="flex items-center gap-4 rounded-lg p-2 hover:bg-gog-panel/50" href="https://www.gog.com/en/game/hero_of_the_kingdom_ii" target="_blank" rel="noopener">
+              <a class="flex items-center gap-4 px-4 py-2.5" href="https://www.gog.com/en/game/hero_of_the_kingdom_ii" target="_blank" rel="noopener">
                 <span class="relative flex h-[45px] w-[96px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-gog-panel font-bold text-gog-muted" aria-hidden="true">H<img src="https://images.gog-statics.com/961a6f6832b80f6db89c149336335e824da6f0a50981920915755c8109151c1e_product_tile_256.webp" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" /></span>
                 <span class="min-w-0 flex-1">
-                  <span class="block font-semibold text-gog-ink">Hero of the Kingdom II</span>
+                  <span class="name block font-semibold text-gog-ink">Hero of the Kingdom II</span>
                   <span class="block text-sm text-gog-muted">Free to keep · Aug 29 – Sep 12, 2023</span>
                 </span>
-                <span class="text-gog-muted" aria-hidden="true">&rarr;</span>
+                <span class="go text-gog-muted" aria-hidden="true">&rarr;</span>
               </a>
             </li>
           </ul>
         </details>
-        <details class="month border-b border-gog-panel" open>
-          <summary class="-mx-2 my-1 flex cursor-pointer list-none items-baseline justify-between gap-3 rounded-lg p-3 text-lg font-bold text-gog-ink hover:bg-gog-panel/50">
+        <details class="month mt-4 overflow-hidden rounded-xl border border-gog-panel bg-[#251e31]" open>
+          <summary class="flex items-baseline gap-3 bg-[#2d253c] px-4 py-3 text-[15px] font-bold text-gog-ink">
             <span>July 2023</span>
-            <span class="text-sm font-normal text-gog-muted">2 games</span>
+            <span class="count">2 games</span>
           </summary>
-          <ul class="mb-3">
+          <ul>
             <li data-name="the whisperer">
-              <a class="flex items-center gap-4 rounded-lg p-2 hover:bg-gog-panel/50" href="https://www.gog.com/en/game/the_whisperer" target="_blank" rel="noopener">
+              <a class="flex items-center gap-4 px-4 py-2.5" href="https://www.gog.com/en/game/the_whisperer" target="_blank" rel="noopener">
                 <span class="relative flex h-[45px] w-[96px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-gog-panel font-bold text-gog-muted" aria-hidden="true">T<img src="https://images.gog-statics.com/15331c001fcb518c3a145e1828223ea8196aa25ba6dbc2b1834fc74aed8f42c8_product_tile_256.webp" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" /></span>
                 <span class="min-w-0 flex-1">
-                  <span class="block font-semibold text-gog-ink">The Whisperer</span>
+                  <span class="name block font-semibold text-gog-ink">The Whisperer</span>
                   <span class="block text-sm text-gog-muted">Free to keep · Jul 15 – Jul 17, 2023</span>
                 </span>
-                <span class="text-gog-muted" aria-hidden="true">&rarr;</span>
+                <span class="go text-gog-muted" aria-hidden="true">&rarr;</span>
               </a>
             </li>
             <li data-name="betrayer">
-              <a class="flex items-center gap-4 rounded-lg p-2 hover:bg-gog-panel/50" href="https://www.gog.com/en/game/betrayer" target="_blank" rel="noopener">
+              <a class="flex items-center gap-4 px-4 py-2.5" href="https://www.gog.com/en/game/betrayer" target="_blank" rel="noopener">
                 <span class="relative flex h-[45px] w-[96px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-gog-panel font-bold text-gog-muted" aria-hidden="true">B<img src="https://images.gog-statics.com/798b87f729fa965e96455dff61c7983d54eb86a450675e05de2583b78b134973_product_tile_256.webp" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" /></span>
                 <span class="min-w-0 flex-1">
-                  <span class="block font-semibold text-gog-ink">Betrayer</span>
+                  <span class="name block font-semibold text-gog-ink">Betrayer</span>
                   <span class="block text-sm text-gog-muted">Free to keep · Jul 10 – Aug 8, 2023</span>
                 </span>
-                <span class="text-gog-muted" aria-hidden="true">&rarr;</span>
+                <span class="go text-gog-muted" aria-hidden="true">&rarr;</span>
               </a>
             </li>
           </ul>
         </details>
-        <details class="month border-b border-gog-panel" open>
-          <summary class="-mx-2 my-1 flex cursor-pointer list-none items-baseline justify-between gap-3 rounded-lg p-3 text-lg font-bold text-gog-ink hover:bg-gog-panel/50">
+        <details class="month mt-4 overflow-hidden rounded-xl border border-gog-panel bg-[#251e31]" open>
+          <summary class="flex items-baseline gap-3 bg-[#2d253c] px-4 py-3 text-[15px] font-bold text-gog-ink">
             <span>June 2023</span>
-            <span class="text-sm font-normal text-gog-muted">8 games</span>
+            <span class="count">8 games</span>
           </summary>
-          <ul class="mb-3">
+          <ul>
             <li data-name="beholder 2">
-              <a class="flex items-center gap-4 rounded-lg p-2 hover:bg-gog-panel/50" href="https://www.gog.com/en/game/beholder_2" target="_blank" rel="noopener">
+              <a class="flex items-center gap-4 px-4 py-2.5" href="https://www.gog.com/en/game/beholder_2" target="_blank" rel="noopener">
                 <span class="relative flex h-[45px] w-[96px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-gog-panel font-bold text-gog-muted" aria-hidden="true">B<img src="https://images.gog-statics.com/d2b1530325d7853986a1869829303ea38eb3879edd24053450fb43c719028573_product_tile_256.webp" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" /></span>
                 <span class="min-w-0 flex-1">
-                  <span class="block font-semibold text-gog-ink">Beholder 2</span>
+                  <span class="name block font-semibold text-gog-ink">Beholder 2</span>
                   <span class="block text-sm text-gog-muted">Free to keep · Jun 30 – Jul 3, 2023</span>
                 </span>
-                <span class="text-gog-muted" aria-hidden="true">&rarr;</span>
+                <span class="go text-gog-muted" aria-hidden="true">&rarr;</span>
               </a>
             </li>
             <li data-name="ancient enemy">
-              <a class="flex items-center gap-4 rounded-lg p-2 hover:bg-gog-panel/50" href="https://www.gog.com/en/game/ancient_enemy" target="_blank" rel="noopener">
+              <a class="flex items-center gap-4 px-4 py-2.5" href="https://www.gog.com/en/game/ancient_enemy" target="_blank" rel="noopener">
                 <span class="relative flex h-[45px] w-[96px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-gog-panel font-bold text-gog-muted" aria-hidden="true">A<img src="https://images.gog-statics.com/1165e0d391121888bbbd7e9f6986bf067c412c46a8b63d7a8501bb8be56330eb_product_tile_256.webp" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" /></span>
                 <span class="min-w-0 flex-1">
-                  <span class="block font-semibold text-gog-ink">Ancient Enemy</span>
+                  <span class="name block font-semibold text-gog-ink">Ancient Enemy</span>
                   <span class="block text-sm text-gog-muted">Free to keep · Jun 26 – Jun 29, 2023</span>
                 </span>
-                <span class="text-gog-muted" aria-hidden="true">&rarr;</span>
+                <span class="go text-gog-muted" aria-hidden="true">&rarr;</span>
               </a>
             </li>
             <li data-name="hell division">
-              <a class="flex items-center gap-4 rounded-lg p-2 hover:bg-gog-panel/50" href="https://www.gog.com/en/game/hell_division" target="_blank" rel="noopener">
+              <a class="flex items-center gap-4 px-4 py-2.5" href="https://www.gog.com/en/game/hell_division" target="_blank" rel="noopener">
                 <span class="relative flex h-[45px] w-[96px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-gog-panel font-bold text-gog-muted" aria-hidden="true">H<img src="https://images.gog-statics.com/6d18c97f714710995d79d7dd187b0342dd1c680e260a31fa075f0c4fd9466094_product_tile_256.webp" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" /></span>
                 <span class="min-w-0 flex-1">
-                  <span class="block font-semibold text-gog-ink">Hell Division</span>
+                  <span class="name block font-semibold text-gog-ink">Hell Division</span>
                   <span class="block text-sm text-gog-muted">Free to keep · Jun 22 – Jun 23, 2023</span>
                 </span>
-                <span class="text-gog-muted" aria-hidden="true">&rarr;</span>
+                <span class="go text-gog-muted" aria-hidden="true">&rarr;</span>
               </a>
             </li>
             <li data-name="eschalon: book ii">
-              <a class="flex items-center gap-4 rounded-lg p-2 hover:bg-gog-panel/50" href="https://www.gog.com/en/game/eschalon_book_ii" target="_blank" rel="noopener">
+              <a class="flex items-center gap-4 px-4 py-2.5" href="https://www.gog.com/en/game/eschalon_book_ii" target="_blank" rel="noopener">
                 <span class="relative flex h-[45px] w-[96px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-gog-panel font-bold text-gog-muted" aria-hidden="true">E<img src="https://images.gog-statics.com/c4d402bc5f708fd713a69ab3e536a87212b11d9bebbf4346557a60755935c5e2_product_tile_256.webp" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" /></span>
                 <span class="min-w-0 flex-1">
-                  <span class="block font-semibold text-gog-ink">Eschalon: Book II</span>
+                  <span class="name block font-semibold text-gog-ink">Eschalon: Book II</span>
                   <span class="block text-sm text-gog-muted">Free to keep · Jun 19 – Jun 21, 2023</span>
                 </span>
-                <span class="text-gog-muted" aria-hidden="true">&rarr;</span>
+                <span class="go text-gog-muted" aria-hidden="true">&rarr;</span>
               </a>
             </li>
             <li data-name="sigma theory: global cold war">
-              <a class="flex items-center gap-4 rounded-lg p-2 hover:bg-gog-panel/50" href="https://www.gog.com/en/game/sigma_theory_global_cold_war" target="_blank" rel="noopener">
+              <a class="flex items-center gap-4 px-4 py-2.5" href="https://www.gog.com/en/game/sigma_theory_global_cold_war" target="_blank" rel="noopener">
                 <span class="relative flex h-[45px] w-[96px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-gog-panel font-bold text-gog-muted" aria-hidden="true">S<img src="https://images.gog-statics.com/21283146b993f480f8fc73dc1e84dc612b1fb945c276c9d474b6763c5b670949_product_tile_256.webp" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" /></span>
                 <span class="min-w-0 flex-1">
-                  <span class="block font-semibold text-gog-ink">Sigma Theory: Global Cold War</span>
+                  <span class="name block font-semibold text-gog-ink">Sigma Theory: Global Cold War</span>
                   <span class="block text-sm text-gog-muted">Free to keep · Jun 16 – Jun 19, 2023</span>
                 </span>
-                <span class="text-gog-muted" aria-hidden="true">&rarr;</span>
+                <span class="go text-gog-muted" aria-hidden="true">&rarr;</span>
               </a>
             </li>
             <li data-name="crusader kings ii">
-              <a class="flex items-center gap-4 rounded-lg p-2 hover:bg-gog-panel/50" href="https://www.gog.com/en/game/crusader_kings_ii" target="_blank" rel="noopener">
+              <a class="flex items-center gap-4 px-4 py-2.5" href="https://www.gog.com/en/game/crusader_kings_ii" target="_blank" rel="noopener">
                 <span class="relative flex h-[45px] w-[96px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-gog-panel font-bold text-gog-muted" aria-hidden="true">C<img src="https://images.gog-statics.com/213d787841d1878be7e0c3bbf8cfb953ceace118e19c2b6861bbfe09f9fab779_product_tile_256.webp" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" /></span>
                 <span class="min-w-0 flex-1">
-                  <span class="block font-semibold text-gog-ink">Crusader Kings II</span>
+                  <span class="name block font-semibold text-gog-ink">Crusader Kings II</span>
                   <span class="block text-sm text-gog-muted">Free to keep · Jun 14, 2023</span>
                 </span>
-                <span class="text-gog-muted" aria-hidden="true">&rarr;</span>
+                <span class="go text-gog-muted" aria-hidden="true">&rarr;</span>
               </a>
             </li>
             <li data-name="sunblaze">
-              <a class="flex items-center gap-4 rounded-lg p-2 hover:bg-gog-panel/50" href="https://www.gog.com/en/game/sunblaze" target="_blank" rel="noopener">
+              <a class="flex items-center gap-4 px-4 py-2.5" href="https://www.gog.com/en/game/sunblaze" target="_blank" rel="noopener">
                 <span class="relative flex h-[45px] w-[96px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-gog-panel font-bold text-gog-muted" aria-hidden="true">S<img src="https://images.gog-statics.com/8f051819c5056dd6aec90cd7d28290605609504c66622daf36fa361057a6a589_product_tile_256.webp" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" /></span>
                 <span class="min-w-0 flex-1">
-                  <span class="block font-semibold text-gog-ink">Sunblaze</span>
+                  <span class="name block font-semibold text-gog-ink">Sunblaze</span>
                   <span class="block text-sm text-gog-muted">Free to keep · Jun 12, 2023</span>
                 </span>
-                <span class="text-gog-muted" aria-hidden="true">&rarr;</span>
+                <span class="go text-gog-muted" aria-hidden="true">&rarr;</span>
               </a>
             </li>
             <li data-name="amnesia: a machine for pigs">
-              <a class="flex items-center gap-4 rounded-lg p-2 hover:bg-gog-panel/50" href="https://www.gog.com/en/game/amnesia_a_machine_for_pigs" target="_blank" rel="noopener">
+              <a class="flex items-center gap-4 px-4 py-2.5" href="https://www.gog.com/en/game/amnesia_a_machine_for_pigs" target="_blank" rel="noopener">
                 <span class="relative flex h-[45px] w-[96px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-gog-panel font-bold text-gog-muted" aria-hidden="true">A<img src="https://images.gog-statics.com/b6a69dfb11bb12ba5f9c75d9c3be6f3801c2ba3a4beefeab58fefb3b32f51996_product_tile_256.webp" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" /></span>
                 <span class="min-w-0 flex-1">
-                  <span class="block font-semibold text-gog-ink">Amnesia: A Machine For Pigs</span>
+                  <span class="name block font-semibold text-gog-ink">Amnesia: A Machine For Pigs</span>
                   <span class="block text-sm text-gog-muted">Free to keep · Jun 6 – Jun 12, 2023</span>
                 </span>
-                <span class="text-gog-muted" aria-hidden="true">&rarr;</span>
+                <span class="go text-gog-muted" aria-hidden="true">&rarr;</span>
               </a>
             </li>
           </ul>
         </details>
-        <details class="month border-b border-gog-panel" open>
-          <summary class="-mx-2 my-1 flex cursor-pointer list-none items-baseline justify-between gap-3 rounded-lg p-3 text-lg font-bold text-gog-ink hover:bg-gog-panel/50">
+        <details class="month mt-4 overflow-hidden rounded-xl border border-gog-panel bg-[#251e31]" open>
+          <summary class="flex items-baseline gap-3 bg-[#2d253c] px-4 py-3 text-[15px] font-bold text-gog-ink">
             <span>May 2023</span>
-            <span class="text-sm font-normal text-gog-muted">1 game</span>
+            <span class="count">1 game</span>
           </summary>
-          <ul class="mb-3">
+          <ul>
             <li data-name="fiendish freddy&#39;s big top o&#39; fun">
-              <a class="flex items-center gap-4 rounded-lg p-2 hover:bg-gog-panel/50" href="https://www.gog.com/en/game/fiendish_freddys_big_top_o_fun" target="_blank" rel="noopener">
+              <a class="flex items-center gap-4 px-4 py-2.5" href="https://www.gog.com/en/game/fiendish_freddys_big_top_o_fun" target="_blank" rel="noopener">
                 <span class="relative flex h-[45px] w-[96px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-gog-panel font-bold text-gog-muted" aria-hidden="true">F<img src="https://images.gog-statics.com/56cab01491201c7401c02fe9816fc4f6157f4f190fd3fcba5e6d0c1dbb3021af_product_tile_256.webp" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" /></span>
                 <span class="min-w-0 flex-1">
-                  <span class="block font-semibold text-gog-ink">Fiendish Freddy&#39;s Big Top o&#39; Fun</span>
+                  <span class="name block font-semibold text-gog-ink">Fiendish Freddy&#39;s Big Top o&#39; Fun</span>
                   <span class="block text-sm text-gog-muted">Free to keep · May 18 – May 22, 2023</span>
                 </span>
-                <span class="text-gog-muted" aria-hidden="true">&rarr;</span>
+                <span class="go text-gog-muted" aria-hidden="true">&rarr;</span>
               </a>
             </li>
           </ul>
         </details>
-        <details class="month border-b border-gog-panel" open>
-          <summary class="-mx-2 my-1 flex cursor-pointer list-none items-baseline justify-between gap-3 rounded-lg p-3 text-lg font-bold text-gog-ink hover:bg-gog-panel/50">
+        <details class="month mt-4 overflow-hidden rounded-xl border border-gog-panel bg-[#251e31]" open>
+          <summary class="flex items-baseline gap-3 bg-[#2d253c] px-4 py-3 text-[15px] font-bold text-gog-ink">
             <span>April 2023</span>
-            <span class="text-sm font-normal text-gog-muted">2 games</span>
+            <span class="count">2 games</span>
           </summary>
-          <ul class="mb-3">
+          <ul>
             <li data-name="under the moon">
-              <a class="flex items-center gap-4 rounded-lg p-2 hover:bg-gog-panel/50" href="https://www.gog.com/en/game/under_the_moon" target="_blank" rel="noopener">
+              <a class="flex items-center gap-4 px-4 py-2.5" href="https://www.gog.com/en/game/under_the_moon" target="_blank" rel="noopener">
                 <span class="relative flex h-[45px] w-[96px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-gog-panel font-bold text-gog-muted" aria-hidden="true">U<img src="https://images.gog-statics.com/776d4de419cc2db73b92050204686ba76855ee3dd1259fecca62c3b14dba11d3_product_tile_256.webp" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" /></span>
                 <span class="min-w-0 flex-1">
-                  <span class="block font-semibold text-gog-ink">Under The Moon</span>
+                  <span class="name block font-semibold text-gog-ink">Under The Moon</span>
                   <span class="block text-sm text-gog-muted">Free to keep · Apr 28 – May 1, 2023</span>
                 </span>
-                <span class="text-gog-muted" aria-hidden="true">&rarr;</span>
+                <span class="go text-gog-muted" aria-hidden="true">&rarr;</span>
               </a>
             </li>
             <li data-name="deep sky derelicts">
-              <a class="flex items-center gap-4 rounded-lg p-2 hover:bg-gog-panel/50" href="https://www.gog.com/en/game/deep_sky_derelicts" target="_blank" rel="noopener">
+              <a class="flex items-center gap-4 px-4 py-2.5" href="https://www.gog.com/en/game/deep_sky_derelicts" target="_blank" rel="noopener">
                 <span class="relative flex h-[45px] w-[96px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-gog-panel font-bold text-gog-muted" aria-hidden="true">D<img src="https://images.gog-statics.com/460e4b7f2d73d6dbe4c3993e76a28b1dc3401a2e028966e9f99c41b810b83eb3_product_tile_256.webp" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" /></span>
                 <span class="min-w-0 flex-1">
-                  <span class="block font-semibold text-gog-ink">Deep Sky Derelicts</span>
+                  <span class="name block font-semibold text-gog-ink">Deep Sky Derelicts</span>
                   <span class="block text-sm text-gog-muted">Free to keep · Apr 1 – Apr 3, 2023</span>
                 </span>
-                <span class="text-gog-muted" aria-hidden="true">&rarr;</span>
+                <span class="go text-gog-muted" aria-hidden="true">&rarr;</span>
               </a>
             </li>
           </ul>
         </details>
-        <details class="month border-b border-gog-panel" open>
-          <summary class="-mx-2 my-1 flex cursor-pointer list-none items-baseline justify-between gap-3 rounded-lg p-3 text-lg font-bold text-gog-ink hover:bg-gog-panel/50">
+        <details class="month mt-4 overflow-hidden rounded-xl border border-gog-panel bg-[#251e31]" open>
+          <summary class="flex items-baseline gap-3 bg-[#2d253c] px-4 py-3 text-[15px] font-bold text-gog-ink">
             <span>March 2023</span>
-            <span class="text-sm font-normal text-gog-muted">4 games</span>
+            <span class="count">4 games</span>
           </summary>
-          <ul class="mb-3">
+          <ul>
             <li data-name="alwa&#39;s awakening">
-              <a class="flex items-center gap-4 rounded-lg p-2 hover:bg-gog-panel/50" href="https://www.gog.com/en/game/alwas_awakening" target="_blank" rel="noopener">
+              <a class="flex items-center gap-4 px-4 py-2.5" href="https://www.gog.com/en/game/alwas_awakening" target="_blank" rel="noopener">
                 <span class="relative flex h-[45px] w-[96px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-gog-panel font-bold text-gog-muted" aria-hidden="true">A<img src="https://images.gog-statics.com/6c5a7589529bafd7a51b77a4874687a166a09fa53c90a05dfe4d052df3013b5a_product_tile_256.webp" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" /></span>
                 <span class="min-w-0 flex-1">
-                  <span class="block font-semibold text-gog-ink">Alwa&#39;s Awakening</span>
+                  <span class="name block font-semibold text-gog-ink">Alwa&#39;s Awakening</span>
                   <span class="block text-sm text-gog-muted">Free to keep · Mar 28 – Mar 30, 2023</span>
                 </span>
-                <span class="text-gog-muted" aria-hidden="true">&rarr;</span>
+                <span class="go text-gog-muted" aria-hidden="true">&rarr;</span>
               </a>
             </li>
             <li data-name="neurodeck: psychological deckbuilder">
-              <a class="flex items-center gap-4 rounded-lg p-2 hover:bg-gog-panel/50" href="https://www.gog.com/en/game/neurodeck_psychological_deckbuilder" target="_blank" rel="noopener">
+              <a class="flex items-center gap-4 px-4 py-2.5" href="https://www.gog.com/en/game/neurodeck_psychological_deckbuilder" target="_blank" rel="noopener">
                 <span class="relative flex h-[45px] w-[96px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-gog-panel font-bold text-gog-muted" aria-hidden="true">N<img src="https://images.gog-statics.com/5f8058ce032742ef9f10f3208e42cc58a2b3717ac6e6b6bad9b79bf1d812e9de_product_tile_256.webp" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" /></span>
                 <span class="min-w-0 flex-1">
-                  <span class="block font-semibold text-gog-ink">Neurodeck: Psychological Deckbuilder</span>
+                  <span class="name block font-semibold text-gog-ink">Neurodeck: Psychological Deckbuilder</span>
                   <span class="block text-sm text-gog-muted">Free to keep · Mar 24 – Mar 27, 2023</span>
                 </span>
-                <span class="text-gog-muted" aria-hidden="true">&rarr;</span>
+                <span class="go text-gog-muted" aria-hidden="true">&rarr;</span>
               </a>
             </li>
             <li data-name="lorelai">
-              <a class="flex items-center gap-4 rounded-lg p-2 hover:bg-gog-panel/50" href="https://www.gog.com/en/game/lorelai" target="_blank" rel="noopener">
+              <a class="flex items-center gap-4 px-4 py-2.5" href="https://www.gog.com/en/game/lorelai" target="_blank" rel="noopener">
                 <span class="relative flex h-[45px] w-[96px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-gog-panel font-bold text-gog-muted" aria-hidden="true">L<img src="https://images.gog-statics.com/7617a137a072c7596d06f2bbf31a7744050be0e32735e7e7b25c31bdf1dd4434_product_tile_256.webp" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" /></span>
                 <span class="min-w-0 flex-1">
-                  <span class="block font-semibold text-gog-ink">Lorelai</span>
+                  <span class="name block font-semibold text-gog-ink">Lorelai</span>
                   <span class="block text-sm text-gog-muted">Free to keep · Mar 20 – Mar 22, 2023</span>
                 </span>
-                <span class="text-gog-muted" aria-hidden="true">&rarr;</span>
+                <span class="go text-gog-muted" aria-hidden="true">&rarr;</span>
               </a>
             </li>
             <li data-name="figment">
-              <a class="flex items-center gap-4 rounded-lg p-2 hover:bg-gog-panel/50" href="https://www.gog.com/en/game/figment" target="_blank" rel="noopener">
+              <a class="flex items-center gap-4 px-4 py-2.5" href="https://www.gog.com/en/game/figment" target="_blank" rel="noopener">
                 <span class="relative flex h-[45px] w-[96px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-gog-panel font-bold text-gog-muted" aria-hidden="true">F<img src="https://images.gog-statics.com/c8d0c9882d6d6da599d0a423d1e660269b9c63503a60d6eb6d33f87488b2ade8_product_tile_256.webp" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" /></span>
                 <span class="min-w-0 flex-1">
-                  <span class="block font-semibold text-gog-ink">Figment</span>
+                  <span class="name block font-semibold text-gog-ink">Figment</span>
                   <span class="block text-sm text-gog-muted">Free to keep · Mar 7 – Mar 9, 2023</span>
                 </span>
-                <span class="text-gog-muted" aria-hidden="true">&rarr;</span>
+                <span class="go text-gog-muted" aria-hidden="true">&rarr;</span>
               </a>
             </li>
           </ul>
         </details>
-        <details class="month border-b border-gog-panel" open>
-          <summary class="-mx-2 my-1 flex cursor-pointer list-none items-baseline justify-between gap-3 rounded-lg p-3 text-lg font-bold text-gog-ink hover:bg-gog-panel/50">
+        <details class="month mt-4 overflow-hidden rounded-xl border border-gog-panel bg-[#251e31]" open>
+          <summary class="flex items-baseline gap-3 bg-[#2d253c] px-4 py-3 text-[15px] font-bold text-gog-ink">
             <span>February 2023</span>
-            <span class="text-sm font-normal text-gog-muted">1 game</span>
+            <span class="count">1 game</span>
           </summary>
-          <ul class="mb-3">
+          <ul>
             <li data-name="alien breed trilogy">
-              <a class="flex items-center gap-4 rounded-lg p-2 hover:bg-gog-panel/50" href="https://www.gog.com/en/game/alien_breed_trilogy" target="_blank" rel="noopener">
+              <a class="flex items-center gap-4 px-4 py-2.5" href="https://www.gog.com/en/game/alien_breed_trilogy" target="_blank" rel="noopener">
                 <span class="relative flex h-[45px] w-[96px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-gog-panel font-bold text-gog-muted" aria-hidden="true">A<img src="https://images.gog-statics.com/7afa8bdeb6b3df9be397fd48af4444e110b973a6b602c628a6b3a8b8a206f77f_product_tile_256.webp" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" /></span>
                 <span class="min-w-0 flex-1">
-                  <span class="block font-semibold text-gog-ink">Alien Breed Trilogy</span>
+                  <span class="name block font-semibold text-gog-ink">Alien Breed Trilogy</span>
                   <span class="block text-sm text-gog-muted">Free to keep · Feb 16 – Feb 17, 2023</span>
                 </span>
-                <span class="text-gog-muted" aria-hidden="true">&rarr;</span>
+                <span class="go text-gog-muted" aria-hidden="true">&rarr;</span>
               </a>
             </li>
           </ul>
         </details>
-        <details class="month border-b border-gog-panel" open>
-          <summary class="-mx-2 my-1 flex cursor-pointer list-none items-baseline justify-between gap-3 rounded-lg p-3 text-lg font-bold text-gog-ink hover:bg-gog-panel/50">
+        <details class="month mt-4 overflow-hidden rounded-xl border border-gog-panel bg-[#251e31]" open>
+          <summary class="flex items-baseline gap-3 bg-[#2d253c] px-4 py-3 text-[15px] font-bold text-gog-ink">
             <span>January 2023</span>
-            <span class="text-sm font-normal text-gog-muted">1 game</span>
+            <span class="count">1 game</span>
           </summary>
-          <ul class="mb-3">
+          <ul>
             <li data-name="haven park">
-              <a class="flex items-center gap-4 rounded-lg p-2 hover:bg-gog-panel/50" href="https://www.gog.com/en/game/haven_park" target="_blank" rel="noopener">
+              <a class="flex items-center gap-4 px-4 py-2.5" href="https://www.gog.com/en/game/haven_park" target="_blank" rel="noopener">
                 <span class="relative flex h-[45px] w-[96px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-gog-panel font-bold text-gog-muted" aria-hidden="true">H<img src="https://images.gog-statics.com/0c9dc9e333dc626b528af27505690a879439a1c729d1e7a69a53c57ccb8366a6_product_tile_256.webp" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" /></span>
                 <span class="min-w-0 flex-1">
-                  <span class="block font-semibold text-gog-ink">Haven Park</span>
+                  <span class="name block font-semibold text-gog-ink">Haven Park</span>
                   <span class="block text-sm text-gog-muted">Free to keep · Jan 22 – Jan 23, 2023</span>
                 </span>
-                <span class="text-gog-muted" aria-hidden="true">&rarr;</span>
+                <span class="go text-gog-muted" aria-hidden="true">&rarr;</span>
               </a>
             </li>
           </ul>
@@ -506,6 +532,12 @@
       <p class="mt-8 text-sm text-gog-muted">Not affiliated with GOG or CD PROJEKT. Images from GOG.</p>
     </main>
     <script>
+      // The menu of older years closes on a click elsewhere or Escape.
+      var older = document.querySelector(".years details");
+      if (older) {
+        document.addEventListener("click", function (e) { if (!older.contains(e.target)) older.open = false; });
+        document.addEventListener("keydown", function (e) { if (e.key === "Escape") older.open = false; });
+      }
       // Search covers every year. The list of names is fetched once, on the first search.
       var q = document.getElementById("q");
       var empty = document.getElementById("empty");
