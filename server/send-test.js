@@ -38,7 +38,7 @@ async function main() {
       {
         From: { Email: requireEnv("MJ_FROM_EMAIL"), Name: process.env.MJ_FROM_NAME || "GOG Free Games Mail" },
         To: [{ Email: to }],
-        Subject: `[TEST] Free on GOG: ${game.title}`,
+        Subject: `[TEST] Claim on GOG: ${game.title}`,
         HTMLPart: buildHtml([game]),
         TextPart: buildText([game]),
       },
