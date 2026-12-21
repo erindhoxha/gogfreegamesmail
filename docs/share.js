@@ -1,7 +1,7 @@
-// The Share button. Same file in the Epic, Steam, GOG and freegamesmail repos: change all four together.
+// The Share button on each free game. Same file in the Epic, Steam, GOG and freegamesmail repos: change all four together.
 // Phones open their own share menu, with the apps people have (WhatsApp, Instagram, Messenger, Viber...).
 // Computers, and browsers inside other apps that have no share menu, get a small window with those four.
-// <button data-share="The message" data-url="https://..." hidden>Share</button>
+// <button data-share="The message" data-url="https://..." aria-label="Share ..." hidden></button>, in a box with position: relative
 (function () {
   var buttons = Array.from(document.querySelectorAll("[data-share]"));
   if (!buttons.length) return;
@@ -26,10 +26,12 @@
   // Borders and backgrounds are see-through white, so they fit each site's own colours.
   var style = document.createElement("style");
   style.textContent = [
-    ".share-button{display:inline-flex;align-items:center;gap:6px;padding:5px 12px 5px 10px;border:1px solid rgba(255,255,255,.16);border-radius:8px;background:none;color:inherit;font:inherit;font-size:14px;font-weight:600;line-height:20px;cursor:pointer}",
+    // In the top right corner of the game, on top of its link.
+    ".share-button{position:absolute;z-index:1;top:6px;right:6px;display:grid;place-items:center;width:28px;height:28px;padding:0;border:0;border-radius:8px;background:none;color:inherit;opacity:.75;cursor:pointer}",
     ".share-button[hidden]{display:none}",
-    ".share-button:hover{border-color:rgba(255,255,255,.35);background:rgba(255,255,255,.06)}",
-    ".share-button svg{width:16px;height:16px}",
+    ".share-button::after{content:'';position:absolute;inset:-6px}", // easier to tap
+    ".share-button:hover{background:rgba(255,255,255,.1);opacity:1}",
+    ".share-button svg{width:18px;height:18px}",
     ".share-dialog{box-sizing:border-box;width:min(400px,calc(100vw - 32px));margin:auto;padding:20px;border:1px solid rgba(255,255,255,.14);border-radius:14px;box-shadow:0 20px 50px rgba(0,0,0,.5);font-size:14px;line-height:1.5}",
     ".share-dialog::backdrop{background:rgba(0,0,0,.6)}",
     ".share-dialog svg{display:block}",
