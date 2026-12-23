@@ -3,7 +3,7 @@ name: Tests
 # Checks the signup form (test/signup.test.js) whenever the site's pages change. Sends nothing.
 on:
   push:
-    paths: ["docs/index.html", "docs/confirm.html", "docs/signup.js", "docs/styles/signup.css", "test/**", "package.json", ".github/workflows/tests.yml"]
+    paths: ["docs/index.html", "docs/confirm.html", "docs/signup.js", "docs/styles/signup.css", "test/**", "server/catch-up.js", "server/email.js", "package.json", ".github/workflows/tests.yml"]
   pull_request:
   workflow_dispatch:
 

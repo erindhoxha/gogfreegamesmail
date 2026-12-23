@@ -1,0 +1,51 @@
+name: Catch-up email
+
+# Sends the current campaign to people who joined the GOG list after it went out and didn't get
+# it (server/catch-up.js), once each. Off until the repository variable CATCH_UP is "on"
+# (Settings > Secrets and variables > Actions > Variables); delete it to switch it off again.
+# Unsubscribe clicks in these emails are applied either way.
+# GitHub's schedule often runs hours late, so cron-job.org should start this too, every 15 minutes.
+on:
+  schedule:
+    - cron: "7,22,37,52 * * * *"
+  workflow_dispatch:
+    inputs:
+      test:
+        description: "Only send a test copy to TEST_RECIPIENT"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+# One run at a time, so nobody gets it twice.
+concurrency:
+  group: catch-up-email
+  cancel-in-progress: false
+
+jobs:
+  catch-up:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      MJ_APIKEY_PUBLIC: ${{ secrets.MJ_APIKEY_PUBLIC }}
+      MJ_APIKEY_PRIVATE: ${{ secrets.MJ_APIKEY_PRIVATE }}
+      MJ_CONTACT_LIST_ID: ${{ vars.MJ_CONTACT_LIST_ID }}
+      MJ_FROM_EMAIL: ${{ vars.MJ_FROM_EMAIL }}
+      MJ_FROM_NAME: ${{ vars.MJ_FROM_NAME }}
+      TEST_RECIPIENT: ${{ vars.TEST_RECIPIENT }}
+      CATCH_UP: ${{ vars.CATCH_UP }}
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Send the campaign to new subscribers who missed it
+        run: node server/catch-up.js ${{ inputs.test && '--test' || '--send' }}
