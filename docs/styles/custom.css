@@ -81,3 +81,8 @@ body {
     max-width: calc(50vw - 220px);
   }
 }
+
+/* Links to #subscribe: keep the name above the signup form in view, and don't let the browser scroll
+   past the form when it loads (it grows from nothing, and Chrome would hold the text below in place). */
+#subscribe { scroll-margin-top: 240px; }
+html:has(#subscribe:target) { overflow-anchor: none; }
