@@ -7,6 +7,7 @@ const { buildHtml } = require("../server/email");
 
 const sent = { ID: 2, ListID: 123, NewsLetterID: 20, SendStartAt: "2026-12-18T20:29:37Z", SendEndAt: "2026-12-18T20:29:38Z" };
 const now = Date.parse("2026-12-18T22:00:00Z");
+const sentAt = Date.parse(sent.SendStartAt);
 const HOUR = 3600000;
 const game = (id, endsAt = null) => ({ kind: "keep", appId: id, title: `Game ${id}`, note: "Free to keep", url: `https://www.gog.com/en/game/${id}`, endsAt });
 
@@ -30,14 +31,23 @@ test("only subscribed people who joined after the send are considered", () => {
 
 test("the email is current only while all its games are free, with 2 hours left", () => {
   const html = buildHtml([game("11"), game("22")], null);
-  assert.equal(isCurrent(html, [game("11"), game("22", now + 3 * HOUR), game("33")], now), true);
-  assert.equal(isCurrent(html, [game("11"), game("22", now + HOUR)], now), false);
-  assert.equal(isCurrent(html, [game("11")], now), false);
-  assert.equal(isCurrent(html, [], now), false);
+  assert.equal(isCurrent(html, [game("11"), game("22", now + 3 * HOUR), game("33")], sentAt, now), true);
+  assert.equal(isCurrent(html, [game("11"), game("22", now + HOUR)], sentAt, now), false);
+  assert.equal(isCurrent(html, [game("11")], sentAt, now), false);
+  assert.equal(isCurrent(html, [], sentAt, now), false);
 });
 
 test("an ad isn't taken for one of the games", () => {
   const ad = { title: "Ad", url: "https://www.gog.com/en/game/99?utm_campaign=sponsor-ad" };
-  assert.equal(isCurrent(buildHtml([game("11")], ad), [game("11")], now), true);
-  assert.equal(isCurrent(buildHtml([], ad), [game("11")], now), false);
+  assert.equal(isCurrent(buildHtml([game("11")], ad), [game("11")], sentAt, now), true);
+  assert.equal(isCurrent(buildHtml([], ad), [game("11")], sentAt, now), false);
+});
+
+test("an end time given in the email counts, even if the store still shows the game as free", () => {
+  const html = buildHtml([{ ...game("11"), note: "Free to keep until 21 December at 14:00 UTC" }], null);
+  assert.equal(isCurrent(html, [game("11")], sentAt, Date.parse("2026-12-21T11:00:00Z")), true);
+  assert.equal(isCurrent(html, [game("11")], sentAt, Date.parse("2026-12-21T13:00:00Z")), false);
+  assert.equal(isCurrent(html, [game("11")], sentAt, Date.parse("2026-12-22T09:00:00Z")), false);
+  const january = buildHtml([{ ...game("11"), note: "Free to keep until 2 January at 14:00 UTC" }], null);
+  assert.equal(isCurrent(january, [game("11")], sentAt, Date.parse("2026-12-31T09:00:00Z")), true);
 });

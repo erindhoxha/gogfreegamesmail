@@ -54,14 +54,26 @@ const isSettled = (campaign, now = Date.now()) => {
 const joinedAfter = (members, campaign) =>
   members.filter((m) => m.IsActive && !m.IsUnsubscribed && Date.parse(m.SubscribedAt) > Date.parse(campaign.SendStartAt));
 
-// Every game in the email must be free right now, with time left to claim it if the store says
-// when it ends. With several games, one ending is enough to stop.
-function isCurrent(html, free, now = Date.now()) {
-  const live = new Map(free.map((g) => [g.url, g]));
-  const urls = new Set([...html.matchAll(GAME_LINK)].map((m) => m[1]));
+// The games in the email. On GOG they're all free to keep.
+const gamesIn = (html) => [...new Set([...html.matchAll(GAME_LINK)].map((m) => m[1]))].map((url) => ({ url, kind: "keep" }));
+
+// The end times the email itself gives ("until 21 December at 14:00 UTC"; it leaves out the year).
+function deadlinesIn(html, sentAt) {
+  return [...html.matchAll(/until (\d{1,2} [A-Z][a-z]+) at (\d{2}:\d{2}) UTC/g)].map(([, day, time]) => {
+    const inYear = (year) => Date.parse(`${day} ${year} ${time} UTC`);
+    const year = new Date(sentAt).getUTCFullYear();
+    return inYear(year) < sentAt - 30 * 24 * HOUR ? inYear(year + 1) : inYear(year);
+  });
+}
+
+// Every game in the email must be free right now, in the way the email says, and no end time, the
+// store's or the email's, may be past or near. With several games, one ending is enough to stop.
+function isCurrent(html, free, sentAt, now = Date.now()) {
+  const games = gamesIn(html);
   return (
-    urls.size > 0 &&
-    [...urls].every((url) => live.has(url) && (!live.get(url).endsAt || live.get(url).endsAt - now >= MIN_LEFT))
+    games.length > 0 &&
+    deadlinesIn(html, sentAt).every((end) => end - now >= MIN_LEFT) &&
+    games.every(({ url, kind }) => free.some((g) => g.url === url && g.kind === kind && (!g.endsAt || g.endsAt - now >= MIN_LEFT)))
   );
 }
 
@@ -191,7 +203,7 @@ async function main() {
   if (!joined.length) return console.log("nobody joined since");
 
   const email = await contentOf(mailjet, campaign);
-  const current = isCurrent(email.html, await fetchFree());
+  const current = isCurrent(email.html, await fetchFree(), Date.parse(campaign.SendStartAt));
   if (!current) {
     console.log("its games are over, or nearly; new people wait for the next campaign");
     if (send) return;
@@ -237,4 +249,4 @@ if (require.main === module)
     process.exit(1);
   });
 
-module.exports = { latestCampaign, isSettled, joinedAfter, isCurrent };
+module.exports = { latestCampaign, isSettled, joinedAfter, gamesIn, isCurrent };
