@@ -88,10 +88,9 @@ function homeRow(g) {
             ${thumb(g, "h-[52px] w-[112px]")}
             <span class="min-w-0 flex-1">
               <span class="block truncate font-bold text-gog-ink" style="padding-right: 28px">${esc(g.title)}</span>
-              <span class="block text-sm text-gog-muted">${LABEL[g.kind] || "Free"} · ${detail}</span>
-              ${g.kind === "keep" && g.price ? `<span class="block text-sm"><span class="text-gog-muted line-through">${esc(g.price)}</span>&nbsp; <strong class="text-gog-ink">Free</strong></span>` : ""}
+              <span class="block text-sm text-gog-muted">${detail}</span>
+              <span class="flex text-sm"><span>${g.kind === "keep" && g.price ? `<span class="text-gog-muted line-through">${esc(g.price)}</span>&nbsp; ` : ""}<strong class="text-gog-ink">${LABEL[g.kind] || "Free"}</strong></span><span class="hidden shrink-0 font-semibold text-gog-link group-hover:underline sm:inline" style="margin-left: auto">Claim &rarr;</span></span>
             </span>
-            <span class="hidden shrink-0 pr-2 text-sm font-semibold text-gog-link group-hover:underline sm:inline" style="align-self: flex-end">Claim &rarr;</span>
           </a>
           ${shareButton(g)}
           </div>`;
