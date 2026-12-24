@@ -4,6 +4,8 @@
 // GOG emails go out whenever a game turns free, not on a fixed day, so a sponsor books a
 // date range instead of one send: their card is in every email drafted from `from` to
 // `until` (YYYY-MM-DD, both included, UTC). Outside every range the email has no ad.
+// With `once: true` the card is only in the first draft made in the range: the draft records it
+// in data/state.json (sponsorsUsed) and later emails skip it.
 //
 // Example:
 //   {
@@ -17,10 +19,11 @@
 //     cta: "Get it on GOG",               // button text, optional (default "Learn more")
 //   },
 const SPONSORS = [
-  // A free extra run for the Epic sponsor, in whichever emails go out before Jan 7.
+  // A free extra run for the Epic sponsor, in the first email that goes out before Jan 7.
   {
     from: "2026-12-24",
     until: "2027-01-06",
+    once: true,
     name: "Valor MMO",
     title: "Valor MMO — Face the Ice Colossus",
     description:
@@ -30,6 +33,8 @@ const SPONSORS = [
     cta: "Play the free pre-alpha",
   },
 ];
+
+const { readState } = require("./state");
 
 const slug = (text) =>
   String(text)
@@ -46,15 +51,18 @@ function withUtm(url, sponsor) {
   return u.toString();
 }
 
-// The sponsor whose range includes `now`, or null.
-function sponsorFor(now = new Date()) {
+// Names a booking in data/state.json once a `once` sponsor has been in a draft.
+const sponsorKey = (s) => `${slug(s.name || s.title)}-${s.from}`;
+
+// The sponsor whose range includes `now` (and, for `once`, that no draft has used yet), or null.
+function sponsorFor(now = new Date(), used = readState().sponsorsUsed) {
   const today = new Date(now).toISOString().slice(0, 10);
-  const entry = SPONSORS.find((s) => s.from <= today && today <= s.until);
+  const entry = SPONSORS.find((s) => s.from <= today && today <= s.until && !(s.once && used.includes(sponsorKey(s))));
   if (!entry) return null;
   for (const field of ["from", "until", "title", "url"]) {
     if (!entry[field]) throw new Error(`Sponsor starting ${entry.from || "?"} is missing "${field}"`);
   }
-  return { ...entry, url: withUtm(entry.url, entry) };
+  return { ...entry, key: sponsorKey(entry), url: withUtm(entry.url, entry) };
 }
 
 module.exports = { sponsorFor, SPONSORS };

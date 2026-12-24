@@ -8,9 +8,14 @@ const gameKey = (game) => `${game.kind}:${game.productId}`;
 function readState() {
   try {
     const state = JSON.parse(fs.readFileSync(STATE_FILE, "utf8"));
-    return { pending: state.pending || [], seen: state.seen || {}, lastDraftDay: state.lastDraftDay || "" };
+    return {
+      pending: state.pending || [],
+      seen: state.seen || {},
+      lastDraftDay: state.lastDraftDay || "",
+      sponsorsUsed: state.sponsorsUsed || [],
+    };
   } catch {
-    return { pending: [], seen: {} };
+    return { pending: [], seen: {}, sponsorsUsed: [] };
   }
 }
 

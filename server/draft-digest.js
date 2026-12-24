@@ -12,6 +12,7 @@ const path = require("path");
 const Mailjet = require("node-mailjet");
 const { readState, writeState, gameKey } = require("./state");
 const { buildSubject, buildHtml, buildText } = require("./email");
+const { sponsorFor } = require("./sponsor");
 const { buildSite } = require("./site");
 const { drawCard } = require("./card");
 
@@ -178,8 +179,9 @@ async function main() {
 
   const games = pending;
   const subject = buildSubject(games);
-  const html = buildHtml(games);
-  const text = buildText(games);
+  const sponsor = sponsorFor(new Date(), state.sponsorsUsed);
+  const html = buildHtml(games, sponsor);
+  const text = buildText(games, sponsor);
 
   if (preview) {
     const file = path.join(__dirname, "..", "preview.html");
@@ -205,6 +207,7 @@ async function main() {
   for (const game of games) state.seen[gameKey(game)] = draftedAt;
   state.pending = [];
   state.lastDraftDay = today;
+  if (sponsor?.once) state.sponsorsUsed.push(sponsor.key);
   writeState(state);
 
   // Then the website: the list and home section (the checker already keeps these current, this
