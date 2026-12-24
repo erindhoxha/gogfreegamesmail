@@ -16,7 +16,20 @@
 //     url: "https://www.gog.com/en/game/starfall_tactics",
 //     cta: "Get it on GOG",               // button text, optional (default "Learn more")
 //   },
-const SPONSORS = [];
+const SPONSORS = [
+  // A free extra run for the Epic sponsor, in whichever emails go out before Jan 7.
+  {
+    from: "2026-12-24",
+    until: "2027-01-06",
+    name: "Valor MMO",
+    title: "Valor MMO — Face the Ice Colossus",
+    description:
+      "Team up to fight the Ice Colossus, race boats or build a home in a shared medieval world. Play the free pre-alpha on Windows and Linux.",
+    image: "https://epicfreegamesmail.com/img/sponsors/valor-mmo.jpg",
+    url: "https://www.valormmo.com/?utm_content=epic-free-games-mail#download",
+    cta: "Play the free pre-alpha",
+  },
+];
 
 const slug = (text) =>
   String(text)
