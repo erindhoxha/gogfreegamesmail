@@ -1,22 +1,9 @@
 {
-  "pending": [
-    {
-      "kind": "keep",
-      "productId": "1207659803",
-      "title": "Memoria",
-      "image": "https://images-4.gog-statics.com/bddbe2dee183acf12a4f6486ed912107d4984ff404b18b54aac9bc507ef66f09_product_card_v2_mobile_slider_639.jpg",
-      "description": "Two stories, two main characters, one epic experience: in Memoria, players travel through different time periods, while following two distinct protagonists: Sadja, a southern princess who wants to be a war hero, and Geron, a bird catcher who wants to lift a curse from his girlfriend. The game combines point & click gameplay with unique magic skills. Sadja, a Southern princess, has an unstoppable d",
-      "url": "https://www.gog.com/game/memoria",
-      "price": "",
-      "note": "Free to keep until 28 December at 14:00 UTC",
-      "endsAt": 1798466459000,
-      "source": "giveaway",
-      "foundAt": "2026-12-25T14:43:30.813Z"
-    }
-  ],
+  "pending": [],
   "seen": {
-    "keep:1625340469": 1797610651837
+    "keep:1625340469": 1797610651837,
+    "keep:1207659803": 1798215449980
   },
-  "lastDraftDay": "2026-12-18",
+  "lastDraftDay": "2026-12-25",
   "sponsorsUsed": []
 }
