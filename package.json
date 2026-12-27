@@ -10,7 +10,7 @@
     "preview": "PREVIEW=true node server/draft-digest.js",
     "site:css": "npx -y tailwindcss@3.4.1 -i docs/styles/input.css -o docs/styles/output.css --minify",
     "site:dev": "npx -y serve@14.2.4 docs -l 8765",
-    "test": "node --test test/"
+    "test": "node --test test/*.test.js"
   },
   "license": "ISC",
   "dependencies": {
