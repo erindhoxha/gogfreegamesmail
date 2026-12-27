@@ -38,6 +38,32 @@ const status = (err) => err.statusCode || err.response?.status;
 // Only the status: Mailjet's error messages can quote the address.
 const reason = (err) => (status(err) ? `Mailjet ${status(err)}` : err.code || "no response");
 
+// Mailjet now and then drops the connection ("socket hang up") or answers with a server error.
+// Those requests are tried twice more, but never a send: it may have gone out, and getting an
+// email twice is worse than getting it on the next run.
+const TRIES = 3;
+const isBlip = (err) => !status(err) || status(err) >= 500 || status(err) === 429;
+async function withRetries(request) {
+  for (let tries = 1; ; tries++) {
+    try {
+      return await request();
+    } catch (err) {
+      if (tries >= TRIES || !isBlip(err)) throw err;
+      await new Promise((resolve) => setTimeout(resolve, tries * 2000));
+    }
+  }
+}
+const retrying = (mailjet) => {
+  const wrap = (method) => (resource, options) => {
+    const req = mailjet[method](resource, options);
+    if (resource === "send") return req;
+    const request = req.request.bind(req);
+    req.request = (...args) => withRetries(() => request(...args));
+    return req;
+  };
+  return { get: wrap("get"), put: wrap("put"), post: wrap("post") };
+};
+
 // ---- Who and what (no network; tested in test/catch-up.test.js)
 
 // The last campaign sent to the list. One-off emails, like this script's own, have no NewsLetterID.
@@ -175,7 +201,7 @@ async function main() {
   const { MJ_APIKEY_PUBLIC, MJ_APIKEY_PRIVATE, CATCH_UP } = process.env;
   if (!MJ_APIKEY_PUBLIC || !MJ_APIKEY_PRIVATE) throw new Error("MJ_APIKEY_PUBLIC / MJ_APIKEY_PRIVATE missing");
   if (!CONTACT_LIST_ID || !FROM.Email) throw new Error("MJ_CONTACT_LIST_ID / MJ_FROM_EMAIL missing");
-  const mailjet = Mailjet.apiConnect(MJ_APIKEY_PUBLIC, MJ_APIKEY_PRIVATE);
+  const mailjet = retrying(Mailjet.apiConnect(MJ_APIKEY_PUBLIC, MJ_APIKEY_PRIVATE));
   const args = process.argv.slice(2);
 
   if (args.includes("--test")) {
