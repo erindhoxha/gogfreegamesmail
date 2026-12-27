@@ -86,3 +86,10 @@ body {
    past the form when it loads (it grows from nothing, and Chrome would hold the text below in place). */
 #subscribe { scroll-margin-top: 240px; }
 html:has(#subscribe:target) { overflow-anchor: none; }
+
+/* The Mailjet form's frame starts at height 0 and grows once its script runs, which pushed the
+   rest of the page down (a layout shift). Its box keeps the form's usual height free up front
+   instead, without touching the form: taller on narrow screens, where its text wraps. */
+#subscribe { min-height: 248px; }
+@media (min-width: 440px) { #subscribe { min-height: 191px; } }
+@media (min-width: 768px) { #subscribe { min-height: 210px; } }
