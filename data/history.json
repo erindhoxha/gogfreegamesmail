@@ -1,6 +1,17 @@
 [
   {
     "kind": "keep",
+    "productId": "1434460532",
+    "title": "Anna's Quest",
+    "image": "https://images.gog-statics.com/248fcfe9a1e4070de8ea98353f10330d9e6037fa915c775455ee2e53f276f4b2_product_card_v2_mobile_slider_639.jpg",
+    "url": "https://www.gog.com/en/game/annas_quest",
+    "price": "$19.99",
+    "endsAt": 1798898459000,
+    "firstSeen": "2026-12-30",
+    "lastSeen": "2026-12-30"
+  },
+  {
+    "kind": "keep",
     "productId": "1207659803",
     "title": "Memoria",
     "image": "https://images-4.gog-statics.com/bddbe2dee183acf12a4f6486ed912107d4984ff404b18b54aac9bc507ef66f09_product_card_v2_mobile_slider_639.jpg",

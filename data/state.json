@@ -1,5 +1,19 @@
 {
-  "pending": [],
+  "pending": [
+    {
+      "kind": "keep",
+      "productId": "1434460532",
+      "title": "Anna's Quest",
+      "image": "https://images.gog-statics.com/248fcfe9a1e4070de8ea98353f10330d9e6037fa915c775455ee2e53f276f4b2_product_card_v2_mobile_slider_639.jpg",
+      "description": "Dragons, witches, trolls... No one can stop Anna. With her telekinesis, unorthodox use of torture instruments, a knack for improvisation and the help of a shady fox she just makes her way. She communes with the dead, shuts off the local taverns beer supply and gets old ladies behind bars... The world of author Dane Krams' debut on the game development stage isn't as cuddly as it may seem. Anna how",
+      "url": "https://www.gog.com/en/game/annas_quest",
+      "price": "$19.99",
+      "note": "Free to keep until 2 January at 14:00 UTC",
+      "endsAt": 1798898459000,
+      "source": "giveaway",
+      "foundAt": "2026-12-30T14:13:26.604Z"
+    }
+  ],
   "seen": {
     "keep:1625340469": 1797610651837,
     "keep:1207659803": 1798217363968
