@@ -19,10 +19,12 @@
     }
   }
 
-  // ---- The home page
+  // ---- The home page. The home pages in other languages have no Mailjet form (it's in English),
+  // so there this form is the only one and shows at once.
   var backup = document.getElementById("backup");
   var frame = document.querySelector('iframe[data-w-type="embedded"]');
-  if (backup && frame) {
+  if (backup && !frame) backup.hidden = false;
+  if (backup) {
     var form = document.getElementById("backup-form");
     var email = form.elements.email;
     var button = form.querySelector("button");
@@ -32,7 +34,7 @@
     // Mailjet's script gives the frame its height once the form has loaded. If that script is
     // blocked it never will, so don't wait. A form that shows up late replaces this one, unless
     // someone has started using it.
-    var timer = setInterval(function () {
+    var timer = frame && setInterval(function () {
       var used = email.value || document.activeElement === email || form.hidden;
       var loaded = frame.getBoundingClientRect().height > 20;
       if (!used) backup.hidden = loaded || !(window.mailjetBlocked || Date.now() - started > 7000);
@@ -47,7 +49,7 @@
       spinner.className = "backup-spinner";
       spinner.setAttribute("aria-hidden", "true");
       button.disabled = true;
-      button.textContent = "Sending...";
+      button.textContent = button.dataset.sending || "Sending...";
       button.insertBefore(spinner, button.firstChild);
       status.textContent = "";
 

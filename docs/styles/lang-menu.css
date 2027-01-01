@@ -1,0 +1,30 @@
+/* Language menu (server/i18n.js switcher), in every page's nav: a globe and the current language's
+   code, opening a list of every language. A <details>, so it works with a keyboard and without
+   JavaScript. The same as on the Epic and Steam sites, in GOG's colours. */
+.lang-menu { position: relative; }
+.lang-menu summary {
+  display: flex; align-items: center; gap: 6px; padding: 6px 8px; border-radius: 6px;
+  color: #9a8fab; font-size: 14px; font-weight: 600; cursor: pointer; list-style: none; white-space: nowrap;
+}
+.lang-menu summary::-webkit-details-marker { display: none; }
+.lang-menu summary:hover, .lang-menu[open] summary { background: #3b2f4d; color: #ebe5f2; }
+.lang-menu summary:focus-visible { outline: 2px solid #c39bff; outline-offset: 2px; }
+.lang-menu svg { flex: none; width: 18px; height: 18px; }
+.lang-menu ul {
+  position: absolute; z-index: 30; top: calc(100% + 8px); right: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 2px;
+  width: 300px; max-width: calc(100vw - 24px); margin: 0; padding: 6px; list-style: none;
+  border: 1px solid #3b2f4d; border-radius: 10px; background: #2a2238; box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+}
+.lang-menu li a { display: block; padding: 8px 10px; border-radius: 6px; color: #d4cbe0; font-size: 14px; font-weight: 500; text-decoration: none; }
+.lang-menu li a:hover { background: #3a2f4c; color: #fff; }
+.lang-menu li a[aria-current] { background: #3a2f4c; color: #fff; font-weight: 700; }
+.lang-menu li a:focus-visible { outline: 2px solid #c39bff; outline-offset: -2px; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+[dir="rtl"] .lang-menu ul { right: auto; left: 0; }
+/* Phones: the menu only shows the code, and Advertise (for sponsors) gives its space to it. */
+@media (max-width: 560px) {
+  .site-nav-advertise { display: none; }
+  .lang-menu summary { padding: 6px; }
+  .lang-menu ul { position: fixed; top: 60px; right: 12px; left: 12px; width: auto; max-width: none; }
+  [dir="rtl"] .lang-menu ul { right: 12px; left: 12px; }
+}

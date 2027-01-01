@@ -18,9 +18,17 @@
     return names.filter(function (name) { return /^[A-Z]{2,5}$/.test(name); })[0] || names[0].replace(/^(GMT|UTC)\+0$/, "GMT");
   }
 
+  // Pages in another language (<html lang="de"> and so on) show it that language's way instead,
+  // with the zone as the browser names it there ("MEZ", "GMT+3").
+  var lang = document.documentElement.lang;
   [].forEach.call(document.querySelectorAll("time[data-local]"), function (el) {
     try {
       var date = new Date(el.dateTime);
+      if (lang && !/^en\b/.test(lang)) {
+        var options = el.dataset.local === "day" ? { month: "short", day: "numeric" } : { month: "short", day: "numeric", hour: "numeric", minute: "2-digit", timeZoneName: "short" };
+        el.textContent = new Intl.DateTimeFormat(lang, options).format(date);
+        return;
+      }
       var p = format(date, "en-US", { month: "short", day: "numeric", hour: "numeric", minute: "2-digit", hour12: true });
       el.textContent = p.month + " " + p.day;
       if (el.dataset.local !== "day") el.textContent += ", " + p.hour + (p.minute === "00" ? "" : ":" + p.minute) + "\u00a0" + p.dayPeriod + "\u00a0" + zone(date);

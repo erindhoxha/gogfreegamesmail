@@ -396,21 +396,23 @@ function render(page, pages, now, info, years) {
 
 // ---- The home page ------------------------------------------------------------------------
 
-const listOf = (names) => (names.length > 1 ? `${names.slice(0, -1).join(", ")} and ${names[names.length - 1]}` : names[0] || "");
-const DEFAULT_DESCRIPTION = "See which GOG games are free right now, and get an email when a paid GOG game is free to keep. Giveaways usually last only a few days.";
+const i18n = require("./i18n");
 
 // The home page's description names what's free now, so search results show it, and structured
 // data tells search engines each game is free (a $0 offer) until when. structuredData is "" when
 // nothing is free.
-function homeHead(live) {
+function homeHead(live, lang = "en") {
   const { ends } = site();
-  if (!live.length) return { description: DEFAULT_DESCRIPTION, structuredData: "" };
+  const t = i18n.LANGS[lang];
+  if (!live.length) return { description: t.defaultDescription, structuredData: "" };
   const until = live.find((g) => g.endsAt)?.endsAt;
-  const description = `Free to keep on GOG right now: ${listOf(live.map((g) => clean(g.title)))}${until ? `, until ${ends(until).split(",")[0]}` : ""}. Get an email when a paid GOG game is free to keep.`;
+  const day = (ms) => (lang === "en" ? ends(ms).split(",")[0] : i18n.dayIn(lang, ms));
+  const gap = ["zh", "ja"].includes(lang) ? "" : " "; // no spaces between sentences in Chinese and Japanese
+  const description = `${t.keepNow(i18n.and(live.map((g) => clean(g.title)), t.and), until ? day(until) : "")}${gap}${t.tail}`;
   const data = {
     "@context": "https://schema.org",
     "@type": "ItemList",
-    name: "Free to keep on GOG right now",
+    name: t.listName,
     numberOfItems: live.length,
     itemListElement: live.map((g, i) => ({
       "@type": "ListItem",
@@ -440,8 +442,9 @@ function homeHead(live) {
 // pages so search engines reach them from there. The same panel as "Latest free games" (site.js),
 // so no new CSS classes.
 const TOP = 8;
-function repeatLinks(games, info = readInfo()) {
+function repeatLinks(games, info = readInfo(), lang = "en") {
   const { esc } = site();
+  const t = i18n.LANGS[lang];
   const price = (p) => dollars(info[p.key]?.price) || Math.max(...p.giveaways.map((g) => dollars(g.price)));
   const top = [...gamePages(games, info).values()]
     .sort((a, b) => b.giveaways.length - a.giveaways.length || price(b) - price(a))
@@ -449,14 +452,14 @@ function repeatLinks(games, info = readInfo()) {
   if (!top.length) return "";
   return `
           <div class="mt-6 w-full md:max-w-md">
-            <h3 class="font-bold text-gog-ink">Past GOG giveaways</h3>
-            <p class="text-sm text-gog-muted">Given away more than once, or worth the most.</p>
+            <h3 class="font-bold text-gog-ink">${esc(t.repeatsTitle)}</h3>
+            <p class="text-sm text-gog-muted">${esc(t.repeatsText)}</p>
             <ul class="mt-3 divide-y divide-white/5 overflow-hidden rounded-xl border border-gog-panel bg-[#251e31]">${top
               .map((p) => `
               <li><a href="${p.path}" class="group flex items-center gap-4 px-3 py-2.5 transition-colors hover:bg-[#2d263b]">
                 <span class="min-w-0 flex-1">
                   <span class="block truncate font-semibold text-gog-ink transition-colors group-hover:text-gog-link">${esc(clean(p.title))}</span>
-                  <span class="block truncate text-sm text-gog-muted">${p.giveaways.length > 1 ? `Free ${times(p.giveaways.length)}` : `Free once${price(p) ? `, normally $${price(p).toFixed(2)}` : ""}`}</span>
+                  <span class="block truncate text-sm text-gog-muted">${esc(p.giveaways.length > 1 ? t.freeTimes(p.giveaways.length) : t.freeOnce(price(p) ? i18n.priceIn(lang, `$${price(p).toFixed(2)}`) : ""))}</span>
                 </span>
               </a></li>`)
               .join("")}
