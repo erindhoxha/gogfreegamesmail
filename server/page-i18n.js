@@ -101,9 +101,19 @@ function translate(html, lookup, fixTag = (tag) => tag, names = []) {
     run = [];
   };
   let skip = 0; // inside <svg>, <select>... nothing to translate
+  let keep = null; // inside an element marked translate="no" (a game's name): its name and depth
   for (const tok of html.split(TOKEN)) {
     if (!tok) continue;
     const name = isTag(tok) ? tagName(tok) : null;
+    if (keep) {
+      if (name === keep.name && !VOID.has(name)) keep.depth += tok.startsWith("</") ? -1 : 1;
+      out.push(isTag(tok) ? fixTag(tok) : tok);
+      if (!keep.depth) keep = null;
+      continue;
+    }
+    if (name && !tok.startsWith("</") && / translate="no"/.test(tok) && !VOID.has(name)) {
+      flush(); keep = { name, depth: 1 }; out.push(fixTag(tok)); continue;
+    }
     if (name === "svg") { flush(); skip += tok.startsWith("</") ? -1 : tok.endsWith("/>") ? 0 : 1; out.push(tok); continue; }
     if (skip) { out.push(tok); continue; }
     if (!isTag(tok) || (name && INLINE.has(name))) { run.push(tok.startsWith("<") ? attr(tok) : tok); continue; }
@@ -173,4 +183,4 @@ function localize(html, path, lang, opts) {
 
 const readDict = (file) => (fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, "utf8")) : {});
 
-module.exports = { page, localize, texts, keyOf, readDict };
+module.exports = { page, localize, translate, texts, keyOf, readDict };
