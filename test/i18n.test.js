@@ -25,3 +25,15 @@ test("the game pages have every string in every language", () => {
   const { GG } = require("../server/game-i18n");
   for (const code of CODES) assert.deepEqual(Object.keys(GG[code]).sort(), Object.keys(GG.en).sort(), code);
 });
+
+test("the advertise, privacy and terms pages have every text in every language", () => {
+  const pageI18n = require("../server/page-i18n");
+  const dict = pageI18n.readDict(path.join(__dirname, "..", "server", "pages-i18n.json"));
+  const names = [["GOG Free Games Mail", "{site}"], ["GOGFreeGamesMail", "{siteId}"], ["gogfreegamesmail.com", "{domain}"]];
+  for (const page of ["advertise", "privacy-policy", "terms-and-conditions"]) {
+    const html = fs.readFileSync(path.join(__dirname, "..", "docs", `${page}.html`), "utf8").replace(/<!-- lang-menu:start -->[\s\S]*?<!-- lang-menu:end -->/, "");
+    for (const key of pageI18n.texts(html, names).filter((k) => /\p{L}/u.test(k.replace(/<\/?\d+\/?>|\{\w+\}/g, "")))) {
+      for (const code of CODES.filter((c) => c !== "en")) assert.ok(dict[key]?.[code], `${page} (${code}): ${key.slice(0, 60)}`);
+    }
+  }
+});

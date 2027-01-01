@@ -377,7 +377,7 @@ function render(page, pages, now, info, years, lang = "en") {
         <a href="${t.prefix}/" class="flex items-center gap-2 whitespace-nowrap rounded-md font-bold text-gog-ink outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gog-link"><img src="/favicon.svg" alt="" width="24" height="24" class="h-6 w-6 flex-none" /><span class="max-[560px]:sr-only">GOG Free Games Mail</span></a>
         <div class="flex items-center gap-1 max-[360px]:gap-0">
           <a href="${t.prefix}/free-games" class="rounded-md px-2.5 py-1.5 whitespace-nowrap outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gog-link max-[560px]:px-2 max-[360px]:px-1.5 hover:bg-gog-panel hover:text-gog-ink">${esc(t.navAll)}</a>
-          <a href="/advertise"${lang === "en" ? "" : ' hreflang="en"'} class="site-nav-advertise rounded-md px-2.5 py-1.5 whitespace-nowrap outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gog-link max-[560px]:px-2 max-[360px]:px-1.5 hover:bg-gog-panel hover:text-gog-ink">${esc(t.navAdvertise)}</a>
+          <a href="${t.prefix}/advertise" class="site-nav-advertise rounded-md px-2.5 py-1.5 whitespace-nowrap outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gog-link max-[560px]:px-2 max-[360px]:px-1.5 hover:bg-gog-panel hover:text-gog-ink">${esc(t.navAdvertise)}</a>
           <a href="${t.prefix}/#subscribe" class="rounded-md px-2.5 py-1.5 whitespace-nowrap outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gog-link max-[560px]:px-2 max-[360px]:px-1.5 ml-1 bg-gog-buy text-white hover:bg-[#8a4fd4]">${esc(t.navSubscribe)}</a>
           ${i18n.switcher(page.path, lang)}
         </div>
@@ -411,7 +411,7 @@ function render(page, pages, now, info, years, lang = "en") {
       <p class="mt-4"><a href="${t.prefix}/free-games">${esc(w.seeEvery)}</a></p>
 
       <footer class="mt-8 text-sm text-gog-muted">
-        ${esc(w.footer)} <a href="/privacy-policy"${lang === "en" ? "" : ' hreflang="en"'}>Privacy Policy</a>
+        ${esc(w.footer)} <a href="${t.prefix}/privacy-policy">${esc(lang === "en" ? "Privacy Policy" : require("./pages-i18n.json")["Privacy Policy"][lang])}</a>
       </footer>
     </main>
     <script src="/times.js" defer></script>

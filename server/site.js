@@ -16,6 +16,7 @@ const { readHistory, dayOf } = require("./history");
 const { buildWelcomeHtml, buildWelcomeText } = require("./email");
 const gamePages = require("./game-pages");
 const i18n = require("./i18n");
+const pageI18n = require("./page-i18n");
 
 const DOCS = path.join(__dirname, "..", "docs");
 const SITE = "https://gogfreegamesmail.com";
@@ -389,7 +390,7 @@ function renderList(games, now, year, lang = "en") {
         <a href="${t.prefix}/" class="flex items-center gap-2 whitespace-nowrap rounded-md font-bold text-gog-ink outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gog-link"><img src="/favicon.svg" alt="" width="24" height="24" class="h-6 w-6 flex-none" /><span class="max-[560px]:sr-only">GOG Free Games Mail</span></a>
         <div class="flex items-center gap-1 max-[360px]:gap-0">
           <a href="${t.prefix}/free-games"${year ? "" : ' aria-current="page"'} class="rounded-md px-2.5 py-1.5 whitespace-nowrap outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gog-link max-[560px]:px-2 max-[360px]:px-1.5 bg-gog-panel text-gog-ink">${esc(t.navAll)}</a>
-          <a href="/advertise" class="site-nav-advertise rounded-md px-2.5 py-1.5 whitespace-nowrap outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gog-link max-[560px]:px-2 max-[360px]:px-1.5 hover:bg-gog-panel hover:text-gog-ink">${esc(t.navAdvertise)}</a>
+          <a href="${t.prefix}/advertise" class="site-nav-advertise rounded-md px-2.5 py-1.5 whitespace-nowrap outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gog-link max-[560px]:px-2 max-[360px]:px-1.5 hover:bg-gog-panel hover:text-gog-ink">${esc(t.navAdvertise)}</a>
           <a href="${t.prefix}/#subscribe" class="rounded-md px-2.5 py-1.5 whitespace-nowrap outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gog-link max-[560px]:px-2 max-[360px]:px-1.5 ml-1 bg-gog-buy text-white hover:bg-[#8a4fd4]">${esc(t.navSubscribe)}</a>
           ${i18n.switcher(path, lang)}
         </div>
@@ -537,6 +538,7 @@ function buildSite(now = Date.now()) {
   const index = games.map((g) => ({ title: g.title, url: g.url, info: `${LABEL[g.kind] || "Free"} · ${seen(g)}` }));
   writeIfChanged(path.join(DOCS, "games-index.json"), `${JSON.stringify(index)}\n`);
   Object.assign(pages, writeGamePages(games, now));
+  Object.assign(pages, writeOtherPages());
 
   const indexFile = path.join(DOCS, "index.html");
   const home = fs.readFileSync(indexFile, "utf8");
@@ -609,6 +611,34 @@ function localHome(html, history, now, games, lang) {
 // language's (i18n.js), its language, address and links set, our own signup form (signup.js,
 // translated) instead of Mailjet's English one, and the free games section in that language.
 // A text that's missing is left in English and reported, so the build still works.
+// The other pages the nav and footers link to, hand-written in English (docs/advertise.html...)
+// and translated with server/pages-i18n.json into docs/<prefix>/advertise.html and so on
+// (page-i18n.js, the same as on the Epic site). The confirm and welcome pages stay in English,
+// like the emails that link to them. Returns the pages for the sitemap.
+const OTHER_PAGES = [{ path: "/advertise" }, { path: "/privacy-policy", legal: true }, { path: "/terms-and-conditions", legal: true }];
+const PAGE_NAMES = [["GOG Free Games Mail", "{site}"], ["GOGFreeGamesMail", "{siteId}"], ["gogfreegamesmail.com", "{domain}"]];
+function writeOtherPages() {
+  const opts = {
+    SITE, LANGS: i18n.LANGS, CODES: i18n.CODES, switcher: i18n.switcher, names: PAGE_NAMES,
+    dict: pageI18n.readDict(path.join(__dirname, "pages-i18n.json")), missing: new Set(),
+    translated: (p) => !/^\/(confirm|welcome|admin)/.test(p) && !/\.\w+$/.test(p),
+    navEnd: /<\/div>(?=\s*<\/div>\s*<\/nav>)/, legalClass: "mt-2 text-sm text-gog-muted",
+  };
+  const changed = {};
+  for (const { path: p, legal } of OTHER_PAGES) {
+    const file = path.join(DOCS, `${p.slice(1)}.html`);
+    let english = pageI18n.localize(fs.readFileSync(file, "utf8"), p, "en", opts);
+    if (!english.includes("lang-menu.css")) english = english.replace("</head>", '  <link href="/styles/lang-menu.css" rel="stylesheet" />\n  </head>');
+    changed[p] = writeIfChanged(file, english);
+    for (const code of i18n.CODES.filter((c) => c !== "en")) {
+      const { prefix } = i18n.LANGS[code];
+      changed[`${prefix}${p}`] = writeIfChanged(path.join(DOCS, prefix.slice(1), `${p.slice(1)}.html`), pageI18n.page(english, p, code, { ...opts, legal }));
+    }
+  }
+  if (opts.missing.size) console.warn(`::warning::translate in server/pages-i18n.json: ${[...opts.missing].join(" | ")}`);
+  return changed;
+}
+
 function translatedHome(english, history, now, games, lang) {
   const t = i18n.LANGS[lang];
   const url = `${SITE}${t.prefix}/`;
@@ -622,7 +652,7 @@ function translatedHome(english, history, now, games, lang) {
     .replace('content="en_US"', `content="${t.og}"`)
     .replace(/(<link rel="canonical" href=")[^"]*"/, `$1${url}"`)
     .replace(/(property="og:url" content=")[^"]*"/, `$1${url}"`)
-    .replace(/href="\/free-games"/g, `href="${t.prefix}/free-games"`)
+    .replace(/href="\/(free-games|advertise|privacy-policy|terms-and-conditions)"/g, `href="${t.prefix}/$1"`)
     .replace(/href="\/#subscribe"/g, `href="${t.prefix}/#subscribe"`)
     .replace('<a href="/" aria-current="page"', `<a href="${t.prefix}/" aria-current="page"`)
     .replace(/"@id": "https:\/\/gogfreegamesmail\.com\/#faq",(\s*)"url": "https:\/\/gogfreegamesmail\.com\/"/, `"@id": "${url}#faq",$1"url": "${url}",$1"inLanguage": "${t.hreflang}"`);
