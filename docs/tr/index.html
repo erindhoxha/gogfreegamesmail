@@ -63,7 +63,7 @@
           <script>
             (function () {
               var menu = document.currentScript.previousElementSibling;
-              document.addEventListener("click", function (e) { if (!menu.contains(e.target)) menu.open = false; });
+              document.addEventListener("pointerdown", function (e) { if (!menu.contains(e.target)) menu.open = false; }); // not "click": iPhones send none for a tap on the page itself
               document.addEventListener("keydown", function (e) { if (e.key === "Escape" && menu.open) { menu.open = false; menu.querySelector("summary").focus(); } });
             })();
           </script><!-- lang-menu:end -->
@@ -90,7 +90,7 @@
         </div>
         <!-- The Mailjet form has its own space inside its frame; the negative margins cancel it
              so the gap above and below matches the other sections. -->
-        <div id="subscribe" class="w-full scroll-mt-6 md:max-w-md">
+        <div id="subscribe" class="-mt-4 -mb-6 w-full scroll-mt-6 md:max-w-md">
           <!-- Shown only if the Mailjet form doesn't appear (ad blocker, Pi-hole, slow network). See signup.js. -->
           <div id="backup">
             <form id="backup-form" aria-label="GOG Free Games Mail'e abone ol">
@@ -194,49 +194,49 @@
             <h3 class="font-bold text-gog-ink">Geçmiş GOG dağıtımları</h3>
             <p class="text-sm text-gog-muted">Birden fazla kez verilenler ya da en değerliler.</p>
             <ul class="mt-3 divide-y divide-white/5 overflow-hidden rounded-xl border border-gog-panel bg-[#251e31]">
-              <li><a href="/game/warhammer-40000-gladius-relics-of-war" class="group flex items-center gap-4 px-3 py-2.5 transition-colors hover:bg-[#2d263b]">
+              <li><a href="/tr/game/warhammer-40000-gladius-relics-of-war" class="group flex items-center gap-4 px-3 py-2.5 transition-colors hover:bg-[#2d263b]">
                 <span class="min-w-0 flex-1">
                   <span class="block truncate font-semibold text-gog-ink transition-colors group-hover:text-gog-link">Warhammer 40,000: Gladius - Relics of War</span>
                   <span class="block truncate text-sm text-gog-muted">2 kez ücretsiz</span>
                 </span>
               </a></li>
-              <li><a href="/game/syberia" class="group flex items-center gap-4 px-3 py-2.5 transition-colors hover:bg-[#2d263b]">
+              <li><a href="/tr/game/syberia" class="group flex items-center gap-4 px-3 py-2.5 transition-colors hover:bg-[#2d263b]">
                 <span class="min-w-0 flex-1">
                   <span class="block truncate font-semibold text-gog-ink transition-colors group-hover:text-gog-link">Syberia</span>
                   <span class="block truncate text-sm text-gog-muted">2 kez ücretsiz</span>
                 </span>
               </a></li>
-              <li><a href="/game/mount-and-blade" class="group flex items-center gap-4 px-3 py-2.5 transition-colors hover:bg-[#2d263b]">
+              <li><a href="/tr/game/mount-and-blade" class="group flex items-center gap-4 px-3 py-2.5 transition-colors hover:bg-[#2d263b]">
                 <span class="min-w-0 flex-1">
                   <span class="block truncate font-semibold text-gog-ink transition-colors group-hover:text-gog-link">Mount &amp; Blade</span>
                   <span class="block truncate text-sm text-gog-muted">2 kez ücretsiz</span>
                 </span>
               </a></li>
-              <li><a href="/game/warhammer-40000-rites-of-war" class="group flex items-center gap-4 px-3 py-2.5 transition-colors hover:bg-[#2d263b]">
+              <li><a href="/tr/game/warhammer-40000-rites-of-war" class="group flex items-center gap-4 px-3 py-2.5 transition-colors hover:bg-[#2d263b]">
                 <span class="min-w-0 flex-1">
                   <span class="block truncate font-semibold text-gog-ink transition-colors group-hover:text-gog-link">Warhammer 40,000: Rites of War</span>
                   <span class="block truncate text-sm text-gog-muted">2 kez ücretsiz</span>
                 </span>
               </a></li>
-              <li><a href="/game/the-whisperer" class="group flex items-center gap-4 px-3 py-2.5 transition-colors hover:bg-[#2d263b]">
+              <li><a href="/tr/game/the-whisperer" class="group flex items-center gap-4 px-3 py-2.5 transition-colors hover:bg-[#2d263b]">
                 <span class="min-w-0 flex-1">
                   <span class="block truncate font-semibold text-gog-ink transition-colors group-hover:text-gog-link">The Whisperer</span>
                   <span class="block truncate text-sm text-gog-muted">2 kez ücretsiz</span>
                 </span>
               </a></li>
-              <li><a href="/game/stasis" class="group flex items-center gap-4 px-3 py-2.5 transition-colors hover:bg-[#2d263b]">
+              <li><a href="/tr/game/stasis" class="group flex items-center gap-4 px-3 py-2.5 transition-colors hover:bg-[#2d263b]">
                 <span class="min-w-0 flex-1">
                   <span class="block truncate font-semibold text-gog-ink transition-colors group-hover:text-gog-link">STASIS</span>
                   <span class="block truncate text-sm text-gog-muted">2 kez ücretsiz</span>
                 </span>
               </a></li>
-              <li><a href="/game/shadowrun-trilogy" class="group flex items-center gap-4 px-3 py-2.5 transition-colors hover:bg-[#2d263b]">
+              <li><a href="/tr/game/shadowrun-trilogy" class="group flex items-center gap-4 px-3 py-2.5 transition-colors hover:bg-[#2d263b]">
                 <span class="min-w-0 flex-1">
                   <span class="block truncate font-semibold text-gog-ink transition-colors group-hover:text-gog-link">Shadowrun Trilogy</span>
                   <span class="block truncate text-sm text-gog-muted">Bir kez ücretsiz, normalde $55,95</span>
                 </span>
               </a></li>
-              <li><a href="/game/shadow-tactics-blades-of-the-shogun" class="group flex items-center gap-4 px-3 py-2.5 transition-colors hover:bg-[#2d263b]">
+              <li><a href="/tr/game/shadow-tactics-blades-of-the-shogun" class="group flex items-center gap-4 px-3 py-2.5 transition-colors hover:bg-[#2d263b]">
                 <span class="min-w-0 flex-1">
                   <span class="block truncate font-semibold text-gog-ink transition-colors group-hover:text-gog-link">Shadow Tactics: Blades of the Shogun</span>
                   <span class="block truncate text-sm text-gog-muted">Bir kez ücretsiz, normalde $39,99</span>

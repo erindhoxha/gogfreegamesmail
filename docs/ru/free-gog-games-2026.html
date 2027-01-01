@@ -109,7 +109,7 @@
           <script>
             (function () {
               var menu = document.currentScript.previousElementSibling;
-              document.addEventListener("click", function (e) { if (!menu.contains(e.target)) menu.open = false; });
+              document.addEventListener("pointerdown", function (e) { if (!menu.contains(e.target)) menu.open = false; }); // not "click": iPhones send none for a tap on the page itself
               document.addEventListener("keydown", function (e) { if (e.key === "Escape" && menu.open) { menu.open = false; menu.querySelector("summary").focus(); } });
             })();
           </script>
@@ -156,7 +156,7 @@
               </a>
             </li>
             <li data-name="memoria">
-              <a class="flex items-center gap-4 px-4 py-2.5" href="/game/memoria">
+              <a class="flex items-center gap-4 px-4 py-2.5" href="/ru/game/memoria">
                 <span class="relative flex h-[45px] w-[96px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-gog-panel font-bold text-gog-muted" aria-hidden="true">M<img src="https://images-4.gog-statics.com/bddbe2dee183acf12a4f6486ed912107d4984ff404b18b54aac9bc507ef66f09_product_tile_256.webp" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" /></span>
                 <span class="min-w-0 flex-1">
                   <span class="name block font-semibold text-gog-ink">Memoria</span>
@@ -186,7 +186,7 @@
               </a>
             </li>
             <li data-name="overclocked: a history of violence">
-              <a class="flex items-center gap-4 px-4 py-2.5" href="/game/overclocked-a-history-of-violence">
+              <a class="flex items-center gap-4 px-4 py-2.5" href="/ru/game/overclocked-a-history-of-violence">
                 <span class="relative flex h-[45px] w-[96px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-gog-panel font-bold text-gog-muted" aria-hidden="true">O<img src="https://images.gog-statics.com/fb019256dc5372861f1a97ade5637c6b894418f9f8bc5edcee22400d5ee55d24_product_tile_256.webp" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" /></span>
                 <span class="min-w-0 flex-1">
                   <span class="name block font-semibold text-gog-ink">Overclocked: A History of Violence</span>
@@ -204,7 +204,7 @@
           </summary>
           <ul>
             <li data-name="dead age 2">
-              <a class="flex items-center gap-4 px-4 py-2.5" href="/game/dead-age-2">
+              <a class="flex items-center gap-4 px-4 py-2.5" href="/ru/game/dead-age-2">
                 <span class="relative flex h-[45px] w-[96px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-gog-panel font-bold text-gog-muted" aria-hidden="true">D<img src="https://images.gog-statics.com/11df9d69f6815d8fdd74ab99f316ea31a3c9cb86e7d564eee661db1ce9a591e1_product_tile_256.webp" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" /></span>
                 <span class="min-w-0 flex-1">
                   <span class="name block font-semibold text-gog-ink">Dead Age 2</span>
@@ -250,7 +250,7 @@
           </summary>
           <ul>
             <li data-name="state of mind">
-              <a class="flex items-center gap-4 px-4 py-2.5" href="/game/state-of-mind">
+              <a class="flex items-center gap-4 px-4 py-2.5" href="/ru/game/state-of-mind">
                 <span class="relative flex h-[45px] w-[96px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-gog-panel font-bold text-gog-muted" aria-hidden="true">S<img src="https://images.gog-statics.com/948360d0e110622fdbdab367732dc1a3004fd51bad991bada0e95a1f9acb8ccf_product_tile_256.webp" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" /></span>
                 <span class="min-w-0 flex-1">
                   <span class="name block font-semibold text-gog-ink">State of Mind</span>
@@ -268,7 +268,7 @@
           </summary>
           <ul>
             <li data-name="silence">
-              <a class="flex items-center gap-4 px-4 py-2.5" href="/game/silence">
+              <a class="flex items-center gap-4 px-4 py-2.5" href="/ru/game/silence">
                 <span class="relative flex h-[45px] w-[96px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-gog-panel font-bold text-gog-muted" aria-hidden="true">S<img src="https://images.gog-statics.com/d52232cd694349166ac529cd8527d95b1e245d440bfcb47e222d46668b7a3338_product_tile_256.webp" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" /></span>
                 <span class="min-w-0 flex-1">
                   <span class="name block font-semibold text-gog-ink">Silence</span>
@@ -296,7 +296,7 @@
           </summary>
           <ul>
             <li data-name="remothered: broken porcelain">
-              <a class="flex items-center gap-4 px-4 py-2.5" href="/game/remothered-broken-porcelain">
+              <a class="flex items-center gap-4 px-4 py-2.5" href="/ru/game/remothered-broken-porcelain">
                 <span class="relative flex h-[45px] w-[96px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-gog-panel font-bold text-gog-muted" aria-hidden="true">R<img src="https://images.gog-statics.com/c44e00de456253ab2fc18f19e8f460b8518677977dea497a7e3e25c2352ffb47_product_tile_256.webp" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" /></span>
                 <span class="min-w-0 flex-1">
                   <span class="name block font-semibold text-gog-ink">Remothered: Broken Porcelain</span>
@@ -362,7 +362,7 @@
           </summary>
           <ul>
             <li data-name="the whispering valley">
-              <a class="flex items-center gap-4 px-4 py-2.5" href="/game/the-whispering-valley">
+              <a class="flex items-center gap-4 px-4 py-2.5" href="/ru/game/the-whispering-valley">
                 <span class="relative flex h-[45px] w-[96px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-gog-panel font-bold text-gog-muted" aria-hidden="true">T<img src="https://images.gog-statics.com/48f2bb098a78fbd7ef6f3bd30ae9f8fcd30692acb40d2fff1a462185e2fe3d23_product_tile_256.webp" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" /></span>
                 <span class="min-w-0 flex-1">
                   <span class="name block font-semibold text-gog-ink">The Whispering Valley</span>
@@ -405,7 +405,7 @@
       // The menu of older years closes on a click elsewhere or Escape.
       var older = document.querySelector(".years details");
       if (older) {
-        document.addEventListener("click", function (e) { if (!older.contains(e.target)) older.open = false; });
+        document.addEventListener("pointerdown", function (e) { if (!older.contains(e.target)) older.open = false; }); // not "click": iPhones send none for a tap on the page itself
         document.addEventListener("keydown", function (e) { if (e.key === "Escape") older.open = false; });
       }
       // Search covers every year. The list of names is fetched once, on the first search.

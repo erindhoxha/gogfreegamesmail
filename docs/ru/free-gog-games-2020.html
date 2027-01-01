@@ -109,7 +109,7 @@
           <script>
             (function () {
               var menu = document.currentScript.previousElementSibling;
-              document.addEventListener("click", function (e) { if (!menu.contains(e.target)) menu.open = false; });
+              document.addEventListener("pointerdown", function (e) { if (!menu.contains(e.target)) menu.open = false; }); // not "click": iPhones send none for a tap on the page itself
               document.addEventListener("keydown", function (e) { if (e.key === "Escape" && menu.open) { menu.open = false; menu.querySelector("summary").focus(); } });
             })();
           </script>
@@ -146,7 +146,7 @@
           </summary>
           <ul>
             <li data-name="metro last light redux">
-              <a class="flex items-center gap-4 px-4 py-2.5" href="/game/metro-last-light-redux">
+              <a class="flex items-center gap-4 px-4 py-2.5" href="/ru/game/metro-last-light-redux">
                 <span class="relative flex h-[45px] w-[96px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-gog-panel font-bold text-gog-muted" aria-hidden="true">M<img src="https://images.gog-statics.com/278c4ae8d21c5a975fedabcfadc739ed46ca308d6dfb7ea56484d2b82aa22612_product_tile_256.webp" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" /></span>
                 <span class="min-w-0 flex-1">
                   <span class="name block font-semibold text-gog-ink">METRO Last Light Redux</span>
@@ -156,7 +156,7 @@
               </a>
             </li>
             <li data-name="brigador: up-armored deluxe">
-              <a class="flex items-center gap-4 px-4 py-2.5" href="/game/brigador-up-armored-deluxe">
+              <a class="flex items-center gap-4 px-4 py-2.5" href="/ru/game/brigador-up-armored-deluxe">
                 <span class="relative flex h-[45px] w-[96px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-gog-panel font-bold text-gog-muted" aria-hidden="true">B<img src="https://images.gog-statics.com/6817080e9eedd71bae3618bfb16c3145946a38cf6378519c7e1bfc8ad48fd54f_product_tile_256.webp" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" /></span>
                 <span class="min-w-0 flex-1">
                   <span class="name block font-semibold text-gog-ink">Brigador: Up-Armored Deluxe</span>
@@ -166,7 +166,7 @@
               </a>
             </li>
             <li data-name="prison architect">
-              <a class="flex items-center gap-4 px-4 py-2.5" href="/game/prison-architect">
+              <a class="flex items-center gap-4 px-4 py-2.5" href="/ru/game/prison-architect">
                 <span class="relative flex h-[45px] w-[96px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-gog-panel font-bold text-gog-muted" aria-hidden="true">P<img src="https://images.gog-statics.com/2ae8cb9552e10e98abf02c7f136d113cf01dfe8f5eccd7342ff4d4fb98f64d95_product_tile_256.webp" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" /></span>
                 <span class="min-w-0 flex-1">
                   <span class="name block font-semibold text-gog-ink">Prison Architect</span>
@@ -194,7 +194,7 @@
               </a>
             </li>
             <li data-name="teleglitch: die more edition">
-              <a class="flex items-center gap-4 px-4 py-2.5" href="/game/teleglitch-die-more-edition">
+              <a class="flex items-center gap-4 px-4 py-2.5" href="/ru/game/teleglitch-die-more-edition">
                 <span class="relative flex h-[45px] w-[96px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-gog-panel font-bold text-gog-muted" aria-hidden="true">T<img src="https://images.gog-statics.com/cd0fbc0a19cdf0272a5aa4519093b7bb40ad86db851aa6cf3b95e4242ba0f7b5_product_tile_256.webp" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" /></span>
                 <span class="min-w-0 flex-1">
                   <span class="name block font-semibold text-gog-ink">Teleglitch: Die More Edition</span>
@@ -248,7 +248,7 @@
           </summary>
           <ul>
             <li data-name="warhammer 40,000: rites of war">
-              <a class="flex items-center gap-4 px-4 py-2.5" href="/game/warhammer-40000-rites-of-war">
+              <a class="flex items-center gap-4 px-4 py-2.5" href="/ru/game/warhammer-40000-rites-of-war">
                 <span class="relative flex h-[45px] w-[96px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-gog-panel font-bold text-gog-muted" aria-hidden="true">W<img src="https://images.gog-statics.com/958a1e4668c50f72d2daffb9875bfa4437055f1b7507f16263654d96ceb29a60_product_tile_256.webp" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" /></span>
                 <span class="min-w-0 flex-1">
                   <span class="name block font-semibold text-gog-ink">Warhammer 40,000: Rites of War</span>
@@ -276,7 +276,7 @@
               </a>
             </li>
             <li data-name="hitman: absolution">
-              <a class="flex items-center gap-4 px-4 py-2.5" href="/game/hitman-absolution">
+              <a class="flex items-center gap-4 px-4 py-2.5" href="/ru/game/hitman-absolution">
                 <span class="relative flex h-[45px] w-[96px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-gog-panel font-bold text-gog-muted" aria-hidden="true">H<img src="https://images.gog-statics.com/6f11f7a9ddfa5aca0cdbdeaaa4200e691f2560432d6e9ab555007d0125ac8e77_product_tile_256.webp" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" /></span>
                 <span class="min-w-0 flex-1">
                   <span class="name block font-semibold text-gog-ink">Hitman: Absolution</span>
@@ -304,7 +304,7 @@
           </summary>
           <ul>
             <li data-name="symmetry">
-              <a class="flex items-center gap-4 px-4 py-2.5" href="/game/symmetry">
+              <a class="flex items-center gap-4 px-4 py-2.5" href="/ru/game/symmetry">
                 <span class="relative flex h-[45px] w-[96px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-gog-panel font-bold text-gog-muted" aria-hidden="true">S<img src="https://images.gog-statics.com/003a6de64649367ad41794d8de3d969a472636a92aba5a1ce90cc7db32bdbba3_product_tile_256.webp" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" /></span>
                 <span class="min-w-0 flex-1">
                   <span class="name block font-semibold text-gog-ink">SYMMETRY</span>
@@ -322,7 +322,7 @@
           </summary>
           <ul>
             <li data-name="mable &amp; the wood">
-              <a class="flex items-center gap-4 px-4 py-2.5" href="/game/mable-and-the-wood">
+              <a class="flex items-center gap-4 px-4 py-2.5" href="/ru/game/mable-and-the-wood">
                 <span class="relative flex h-[45px] w-[96px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-gog-panel font-bold text-gog-muted" aria-hidden="true">M<img src="https://images.gog-statics.com/35b43506fcfde8261914dc39702dc2313d4895e09fe8dc6716bda1f8ec64e1a2_product_tile_256.webp" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" /></span>
                 <span class="min-w-0 flex-1">
                   <span class="name block font-semibold text-gog-ink">Mable &amp; The Wood</span>
@@ -347,7 +347,7 @@
       // The menu of older years closes on a click elsewhere or Escape.
       var older = document.querySelector(".years details");
       if (older) {
-        document.addEventListener("click", function (e) { if (!older.contains(e.target)) older.open = false; });
+        document.addEventListener("pointerdown", function (e) { if (!older.contains(e.target)) older.open = false; }); // not "click": iPhones send none for a tap on the page itself
         document.addEventListener("keydown", function (e) { if (e.key === "Escape") older.open = false; });
       }
       // Search covers every year. The list of names is fetched once, on the first search.

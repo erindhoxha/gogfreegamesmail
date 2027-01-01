@@ -86,6 +86,17 @@ function short(s) {
   return out.length > 320 ? `${out.slice(0, out.lastIndexOf(" ", 300))}…` : out.trim();
 }
 
+// GOG's names for the site's languages (i18n.js). Where GOG has no translation it gives the
+// English text (for Chinese, behind a notice), so that counts as none.
+const GOG_LOCALE = { es: "es-ES", "pt-br": "pt-BR", de: "de-DE", tr: "tr-TR", pl: "pl-PL", ru: "ru-RU", ar: "ar", zh: "zh-Hans", ja: "ja-JP" };
+const TRANSLATIONS_PER_RUN = 60;
+const pause = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+async function fetchDescription(productId, locale) {
+  const res = await axios.get(`https://api.gog.com/v2/games/${productId}`, { params: { locale }, timeout: 10000 });
+  return res.data?.description ? short(res.data.description) : "";
+}
+
 async function fetchInfo(productId) {
   const res = await axios.get(`https://api.gog.com/v2/games/${productId}`, { params: { locale: "en-US" }, timeout: 10000 });
   const data = res.data;
@@ -111,10 +122,30 @@ const readInfo = () => (fs.existsSync(INFO_FILE) ? JSON.parse(fs.readFileSync(IN
 async function updateInfo(games, now = Date.now()) {
   const info = readInfo();
   let changed = false;
+  let translations = 0;
+  const withPage = new Set(gamePages(games, info).keys());
   for (const [key, giveaways] of byGame(games)) {
     if (!giveaways[0].productId) continue;
     const saved = info[key];
-    if (saved?.description) continue;
+    if (saved?.description) {
+      if (!withPage.has(key)) continue;
+      // The description in each other language (saved.t), looked up once: "" when GOG has none.
+      saved.t ||= {};
+      const english = saved.description.slice(0, 60);
+      for (const [lang, locale] of Object.entries(GOG_LOCALE)) {
+        if (lang in saved.t || translations >= TRANSLATIONS_PER_RUN) continue;
+        translations++;
+        try {
+          await pause(500);
+          const text = await fetchDescription(giveaways[0].productId, locale);
+          saved.t[lang] = text && !text.includes(english) ? text : "";
+          changed = true;
+        } catch {
+          // try again on the next run
+        }
+      }
+      continue;
+    }
     if (saved && now - new Date(saved.checked).getTime() < RETRY_DAYS * DAY_MS) continue;
     let found = null;
     try {
@@ -134,47 +165,52 @@ async function updateInfo(games, now = Date.now()) {
 
 // ---- The page ----------------------------------------------------------------------------
 
-const times = (n) => (n === 1 ? "once" : n === 2 ? "twice" : `${n} times`);
+const { GG } = require("./game-i18n");
+const times = (n) => GG.en.times(n);
 const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
+const seenIn = (g, lang) => (lang === "en" ? site().seen(g) : i18n.seenIn(lang, g));
+function describe(entry, lang) {
+  const local = lang !== "en" && entry?.t?.[lang];
+  return { text: local || entry?.description || "", english: lang !== "en" && !local };
+}
 
 // "2 giveaways"
 const tally = (list) => plural(list.length, "giveaway", "giveaways");
 
 // The longest wait between two of its free dates ("" if under a month).
-function longestGap(list) {
+function longestGap(list, lang = "en") {
   let longest = 0;
   for (let i = 1; i < list.length; i++) longest = Math.max(longest, new Date(list[i - 1].firstSeen) - new Date(list[i].lastSeen));
   const months = Math.floor(longest / (30.44 * DAY_MS));
-  if (months >= 24) return `over ${Math.floor(months / 12)} years`;
-  return months >= 1 ? plural(months, "month", "months") : "";
+  if (months >= 24) return GG[lang].years(Math.floor(months / 12));
+  return months >= 1 ? GG[lang].months(months) : "";
 }
 
 // Is it free now? A page only changes when the site is rebuilt, so a "yes" with a known end
 // also carries what to say once it's over (the script at the bottom swaps it in).
-function answer(page, now) {
-  const { esc, seen, isLive, localTime } = site();
+function answer(page, now, lang = "en") {
+  const { esc, isLive, localTime } = site();
+  const w = GG[lang];
   const name = esc(clean(page.title));
   const live = page.giveaways.find((g) => isLive(g, now));
   const past = page.giveaways.filter((g) => g !== live);
-  const notNow = (list) =>
-    list.length === 1
-      ? `<strong>Not right now.</strong> GOG gave ${name} away for free once, ${esc(seen(list[0]))}.`
-      : `<strong>Not right now.</strong> GOG has given ${name} away for free ${times(list.length)}. The last time was ${esc(seen(list[0]))}.`;
+  const notNow = (list) => (list.length === 1 ? w.notNowOnce(name, esc(seenIn(list[0], lang))) : w.notNowMany(name, list.length, esc(seenIn(list[0], lang))));
   if (!live) return `<p class="answer">${notNow(page.giveaways)}</p>`;
-  const until = live.endsAt ? `, until ${localTime(live.endsAt)}` : "";
-  const yes = `<strong>Yes, it's free to keep right now</strong>${until}. Add it to your GOG library before then and it's yours for good, DRM-free.`;
+  const time = live.endsAt && (lang === "en" ? localTime(live.endsAt) : `<time datetime="${new Date(live.endsAt).toISOString()}" data-local>${i18n.endsIn(lang, live.endsAt)}</time>`);
+  const yes = w.yes(time ? w.until(time) : "");
   return `<p class="answer"${live.endsAt ? ` data-until="${new Date(live.endsAt).toISOString()}"` : ""}>${yes}</p>${
     live.endsAt && past.length ? `
       <p class="answer" data-after hidden>${notNow([live, ...past])}</p>` : ""
   }`;
 }
 
-function dateRow(g, years) {
-  const { esc, seen, yearPath } = site();
+function dateRow(g, years, lang = "en") {
+  const { esc, yearPath } = site();
+  const t = i18n.LANGS[lang];
   const year = g.firstSeen.slice(0, 4);
-  const when = esc(seen(g));
-  const label = years.includes(year) ? `<a href="${yearPath(year)}">${when}</a>` : when;
-  const details = ["Free to keep", g.price && `normally ${g.price}`].filter(Boolean).join(" · ");
+  const when = esc(seenIn(g, lang));
+  const label = years.includes(year) ? `<a href="${t.prefix}${yearPath(year)}">${when}</a>` : when;
+  const details = [t.label.keep, g.price && t.normally(i18n.priceIn(lang, g.price))].filter(Boolean).join(" · ");
   return `
           <li><span class="name">${label}</span><span class="sub">${esc(details)}</span></li>`;
 }
@@ -182,29 +218,32 @@ function dateRow(g, years) {
 // GOG's pictures can be 2 MB; its image server also has a 639px-wide one of about 40 KB.
 const picture = (url = "") => url.replace(/(\/[0-9a-f]{64})(?:_[a-z0-9_]+)?\.(?:png|jpe?g|webp)$/, "$1_product_card_v2_mobile_slider_639.webp");
 
-const monthYear = (day) => new Date(`${day}T00:00:00Z`).toLocaleDateString("en-US", { month: "short", year: "numeric", timeZone: "UTC" });
+const monthYear = (day, lang = "en") => new Date(`${day}T00:00:00Z`).toLocaleDateString(i18n.LANGS[lang].locale, { month: "short", year: "numeric", timeZone: "UTC" });
 
-function card(p, info) {
-  const { esc, seen } = site();
+function card(p, info, lang = "en") {
+  const { esc } = site();
+  const w = GG[lang];
   const name = clean(p.title);
   const image = p.giveaways.find((g) => g.image)?.image;
   const letter = esc((name.match(/[A-Za-z0-9]/) || ["?"])[0].toUpperCase());
-  const blurb = info[p.key]?.description;
+  const blurb = describe(info[p.key], lang);
+  const when = monthYear(p.giveaways[0].lastSeen, lang);
   return `
-        <a class="card" href="${p.path}">
+        <a class="card" href="${i18n.LANGS[lang].prefix}${p.path}">
           <span class="pic" aria-hidden="true">${letter}${image ? `<img src="${esc(picture(image))}" alt="" loading="lazy" decoding="async" onerror="this.remove()">` : ""}</span>
           <span class="body">
-            <span class="title">${esc(name)}</span>${blurb ? `
-            <span class="blurb">${esc(blurb)}</span>` : ""}
-            <span class="when">${p.giveaways.length === 1 ? "Free once ·" : `Free ${times(p.giveaways.length)} · last`} ${esc(monthYear(p.giveaways[0].lastSeen))}</span>
+            <span class="title">${esc(name)}</span>${blurb.text ? `
+            <span class="blurb"${blurb.english ? ' lang="en"' : ""}>${esc(blurb.text)}</span>` : ""}
+            <span class="when">${esc(p.giveaways.length === 1 ? w.cardOnce(when) : w.cardMany(p.giveaways.length, when))}</span>
           </span>
         </a>`;
 }
 
 const storeUrl = (page) => page.giveaways.find((g) => g.url)?.url || "";
 
-function structuredData(page, url, title, description, about) {
+function structuredData(page, url, title, description, about, lang = "en") {
   const { SITE } = site();
+  const t = i18n.LANGS[lang];
   const data = {
     "@context": "https://schema.org",
     "@graph": [
@@ -214,7 +253,7 @@ function structuredData(page, url, title, description, about) {
         url,
         name: title,
         description,
-        inLanguage: "en",
+        inLanguage: t.hreflang,
         isPartOf: { "@id": `${SITE}/#website` },
         breadcrumb: { "@id": `${url}#breadcrumb` },
         about: {
@@ -230,8 +269,8 @@ function structuredData(page, url, title, description, about) {
         "@type": "BreadcrumbList",
         "@id": `${url}#breadcrumb`,
         itemListElement: [
-          { "@type": "ListItem", position: 1, name: "Home", item: `${SITE}/` },
-          { "@type": "ListItem", position: 2, name: "Free games", item: `${SITE}/free-games` },
+          { "@type": "ListItem", position: 1, name: t.homeCrumb, item: `${SITE}${t.prefix}/` },
+          { "@type": "ListItem", position: 2, name: t.freeGames, item: `${SITE}${t.prefix}/free-games` },
           { "@type": "ListItem", position: 3, name: clean(page.title), item: url },
         ],
       },
@@ -243,31 +282,26 @@ function structuredData(page, url, title, description, about) {
 // How many other games each page shows: 6 fills the grid on phones (2 across) and wider screens (3 across).
 const OTHERS = 6;
 
-function render(page, pages, now, info, years) {
-  const { esc, seen, SITE, cssVersion } = site();
+// In English or another language (game-i18n.js), at /<prefix>/game/<slug>.
+function render(page, pages, now, info, years, lang = "en") {
+  const { esc, SITE, cssVersion } = site();
+  const t = i18n.LANGS[lang];
+  const w = GG[lang];
   const name = clean(page.title);
-  const url = `${SITE}${page.path}`;
+  const url = `${SITE}${t.prefix}${page.path}`;
   const about = info[page.key]?.description ? info[page.key] : null;
   const price = about?.price || page.giveaways.find((g) => g.kind === "keep" && g.price)?.price || "";
   const image = page.giveaways.find((g) => g.image)?.image || "";
   const store = storeUrl(page);
-  const gap = longestGap(page.giveaways);
-  const by = about
-    ? [about.developer && `By ${about.developer}`, about.publisher && about.publisher !== about.developer && `published by ${about.publisher}`]
-        .filter(Boolean)
-        .join(", ")
-    : "";
+  const gap = longestGap(page.giveaways, lang);
+  const text = describe(about, lang);
+  const by = about ? w.by(about.developer, about.publisher !== about.developer && about.publisher) : "";
+  const arrow = t.dir === "rtl" ? "&larr;" : "&rarr;";
 
   const n = page.giveaways.length;
-  const title = n > 1 ? `Is ${name} Free on GOG? All ${n} Giveaway Dates` : `Is ${name} Free on GOG? When It Was Given Away`;
-  const description = `${name} has been free on GOG ${times(n)}: ${page.giveaways
-    .slice(0, 3)
-    .map((g) => seen(g))
-    .join("; ")}${page.giveaways.length > 3 ? " and more" : ""}. Whether it's free now, and every date it was free.`;
-  const again =
-    n > 1
-      ? `GOG doesn't announce its giveaways ahead. It has given ${name} away ${times(n)}${gap ? `, and the longest wait between two was ${gap}` : ""}.`
-      : `GOG doesn't announce its giveaways ahead, and it rarely gives the same game away twice, so the best way not to miss one is to be told when it starts.`;
+  const title = w.title(name, n);
+  const description = w.description(name, n, page.giveaways.slice(0, 3).map((g) => seenIn(g, lang)).join("; "), n > 3);
+  const again = n > 1 ? w.againMany(name, n, gap) : w.againOnce();
 
   const byNewest = [...pages.values()].sort((a, b) => b.giveaways[0].firstSeen.localeCompare(a.giveaways[0].firstSeen) || a.slug.localeCompare(b.slug));
   const at = byNewest.indexOf(page);
@@ -275,13 +309,14 @@ function render(page, pages, now, info, years) {
 
   return `<!DOCTYPE html>
 <!-- Generated by server/site.js and server/game-pages.js. Edit those, not this file. -->
-<html lang="en">
+<html lang="${t.hreflang}"${t.dir === "rtl" ? ' dir="rtl"' : ""}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>${esc(title)}</title>
     <meta name="description" content="${esc(description)}" />
     <link rel="canonical" href="${url}" />
+    ${i18n.alternates(SITE, page.path)}
     <meta name="robots" content="index, follow" />
     <meta name="theme-color" content="#17121f" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
@@ -292,9 +327,10 @@ function render(page, pages, now, info, years) {
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
     <link rel="manifest" href="/site.webmanifest" />
     <link href="/styles/output.css?v=${cssVersion()}" rel="stylesheet" />
+    <link href="/styles/lang-menu.css" rel="stylesheet" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="GOG Free Games Mail" />
-    <meta property="og:locale" content="en_US" />
+    <meta property="og:locale" content="${t.og}" />
     <meta property="og:url" content="${url}" />
     <meta property="og:title" content="${esc(title)}" />
     <meta property="og:description" content="${esc(description)}" />
@@ -333,49 +369,49 @@ function render(page, pages, now, info, years) {
       .signup { margin-top: 40px; padding: 20px; border: 1px solid #3b2f4d; border-radius: 8px; }
       .signup a, main > p a, footer a { color: #c39bff; text-decoration: underline; }
     </style>
-    ${structuredData(page, url, title, description, about)}
+    ${structuredData(page, url, title, description, about, lang)}
   </head>
   <body class="bg-gog-bg text-gog-text overflow-x-hidden">
     <nav class="border-b border-gog-panel/60 bg-gog-header/40 text-[15px] font-semibold max-[360px]:text-sm" aria-label="Main">
       <div class="mx-auto flex h-16 max-w-screen-sm items-center justify-between gap-3 px-4 max-[360px]:gap-2 max-[360px]:px-3">
-        <a href="/" class="flex items-center gap-2 whitespace-nowrap rounded-md font-bold text-gog-ink outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gog-link"><img src="/favicon.svg" alt="" width="24" height="24" class="h-6 w-6 flex-none" /><span class="max-[560px]:sr-only">GOG Free Games Mail</span></a>
+        <a href="${t.prefix}/" class="flex items-center gap-2 whitespace-nowrap rounded-md font-bold text-gog-ink outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gog-link"><img src="/favicon.svg" alt="" width="24" height="24" class="h-6 w-6 flex-none" /><span class="max-[560px]:sr-only">GOG Free Games Mail</span></a>
         <div class="flex items-center gap-1 max-[360px]:gap-0">
-          <a href="/free-games" class="rounded-md px-2.5 py-1.5 whitespace-nowrap outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gog-link max-[560px]:px-2 max-[360px]:px-1.5 hover:bg-gog-panel hover:text-gog-ink">All free games</a>
-          <a href="/advertise" class="rounded-md px-2.5 py-1.5 whitespace-nowrap outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gog-link max-[560px]:px-2 max-[360px]:px-1.5 hover:bg-gog-panel hover:text-gog-ink">Advertise</a>
-          <a href="/#subscribe" class="rounded-md px-2.5 py-1.5 whitespace-nowrap outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gog-link max-[560px]:px-2 max-[360px]:px-1.5 ml-1 bg-gog-buy text-white hover:bg-[#8a4fd4]">Subscribe</a>
+          <a href="${t.prefix}/free-games" class="rounded-md px-2.5 py-1.5 whitespace-nowrap outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gog-link max-[560px]:px-2 max-[360px]:px-1.5 hover:bg-gog-panel hover:text-gog-ink">${esc(t.navAll)}</a>
+          <a href="/advertise"${lang === "en" ? "" : ' hreflang="en"'} class="site-nav-advertise rounded-md px-2.5 py-1.5 whitespace-nowrap outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gog-link max-[560px]:px-2 max-[360px]:px-1.5 hover:bg-gog-panel hover:text-gog-ink">${esc(t.navAdvertise)}</a>
+          <a href="${t.prefix}/#subscribe" class="rounded-md px-2.5 py-1.5 whitespace-nowrap outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gog-link max-[560px]:px-2 max-[360px]:px-1.5 ml-1 bg-gog-buy text-white hover:bg-[#8a4fd4]">${esc(t.navSubscribe)}</a>
+          ${i18n.switcher(page.path, lang)}
         </div>
       </div>
     </nav>
     <main id="main" class="mx-auto w-full max-w-screen-sm px-4 pb-16 pt-8">
-      <h1 class="text-3xl font-bold text-gog-ink">Is ${esc(name)} free on GOG?</h1>
-      ${answer(page, now)}
+      <h1 class="text-3xl font-bold text-gog-ink">${esc(w.h1(name))}</h1>
+      ${answer(page, now, lang)}
       ${image ? `<img class="hero" src="${esc(picture(image))}" alt="${esc(name)}" decoding="async" onerror="this.remove()">` : ""}
-      ${about ? `<p class="about">${esc(about.description)}</p>
-      <p class="by">${by ? `${esc(by.replace(/\.$/, ""))}. ` : ""}Description from GOG.</p>` : ""}
-      ${price ? `<p>Normally ${esc(price)} on GOG.</p>` : ""}
-      ${store ? `<a class="store" href="${esc(store)}" target="_blank" rel="noopener">See ${esc(name)} on GOG <span aria-hidden="true">&rarr;</span></a>` : ""}
+      ${about ? `<p class="about"${text.english ? ' lang="en"' : ""}>${esc(text.text)}</p>
+      <p class="by">${by ? `${esc(by.replace(/\.$/, ""))}. ` : ""}${esc(w.from)}</p>` : ""}
+      ${price ? `<p>${esc(w.normallyOn(i18n.priceIn(lang, price)))}</p>` : ""}
+      ${store ? `<a class="store" href="${esc(store)}" target="_blank" rel="noopener">${esc(w.seeOn(name))} <span aria-hidden="true">${arrow}</span></a>` : ""}
 
-      <h2>${n > 1 ? `Every time ${esc(name)} was free on GOG` : `When ${esc(name)} was free on GOG`}</h2>
-      <ul class="dates">${page.giveaways.map((g) => dateRow(g, years)).join("")}
+      <h2>${esc(n > 1 ? w.everyTime(name) : w.whenFree(name))}</h2>
+      <ul class="dates">${page.giveaways.map((g) => dateRow(g, years, lang)).join("")}
       </ul>
 
-      <h2>Will it be free again?</h2>
+      <h2>${esc(w.againTitle)}</h2>
       <p>${esc(again)}</p>
 
       <div class="signup">
-        <p class="font-bold text-gog-ink">Want the next GOG giveaway in your inbox?</p>
-        <p class="mt-1">GOG Free Games Mail checks GOG every 30 minutes and emails you when a paid game is free to keep.</p>
-        <a href="/#subscribe" class="mt-2 inline-block">Sign up for free &rarr;</a>
+        <p class="font-bold text-gog-ink">${esc(w.signupTitle)}</p>
+        <p class="mt-1">${esc(w.signupText)}</p>
+        <a href="${t.prefix}/#subscribe" class="mt-2 inline-block">${esc(t.signupLink)} ${arrow}</a>
       </div>
 
-      <h2>More games GOG gave away</h2>
-      <div class="others">${others.map((p) => card(p, info)).join("")}
+      <h2>${esc(w.othersTitle)}</h2>
+      <div class="others">${others.map((p) => card(p, info, lang)).join("")}
       </div>
-      <p class="mt-4"><a href="/free-games">See every free GOG game</a></p>
+      <p class="mt-4"><a href="${t.prefix}/free-games">${esc(w.seeEvery)}</a></p>
 
       <footer class="mt-8 text-sm text-gog-muted">
-        Dates from our own checks of GOG and, before December 10, 2026, IsThereAnyDeal's giveaway archive. Images and descriptions from GOG.
-        Not affiliated with GOG or CD PROJEKT. <a href="/privacy-policy">Privacy Policy</a>
+        ${esc(w.footer)} <a href="/privacy-policy"${lang === "en" ? "" : ' hreflang="en"'}>Privacy Policy</a>
       </footer>
     </main>
     <script src="/times.js" defer></script>
@@ -456,7 +492,7 @@ function repeatLinks(games, info = readInfo(), lang = "en") {
             <p class="text-sm text-gog-muted">${esc(t.repeatsText)}</p>
             <ul class="mt-3 divide-y divide-white/5 overflow-hidden rounded-xl border border-gog-panel bg-[#251e31]">${top
               .map((p) => `
-              <li><a href="${p.path}" class="group flex items-center gap-4 px-3 py-2.5 transition-colors hover:bg-[#2d263b]">
+              <li><a href="${t.prefix}${p.path}" class="group flex items-center gap-4 px-3 py-2.5 transition-colors hover:bg-[#2d263b]">
                 <span class="min-w-0 flex-1">
                   <span class="block truncate font-semibold text-gog-ink transition-colors group-hover:text-gog-link">${esc(clean(p.title))}</span>
                   <span class="block truncate text-sm text-gog-muted">${esc(p.giveaways.length > 1 ? t.freeTimes(p.giveaways.length) : t.freeOnce(price(p) ? i18n.priceIn(lang, `$${price(p).toFixed(2)}`) : ""))}</span>

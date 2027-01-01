@@ -3,25 +3,69 @@
     "description": "Freespace 2 includes the FRED2 editor available in the installation directory of the game. The year is 2367, thirty two years after the Great War. Or at least what YOU thought was the Great War.",
     "developer": "Volition",
     "publisher": "Interplay",
-    "price": "$24.99"
+    "price": "$24.99",
+    "t": {
+      "es": "",
+      "pt-br": "",
+      "de": "",
+      "tr": "",
+      "pl": "",
+      "ru": "Внимание! В этой игре нет русской локализации. Год 2367, два года спустя Великой Войны. По крайней мере, для вас это воистину была Великая Война. Бесконечный поток шиванских крейсеров, бомбардировщиков и истребителей, созданных с использованием невероятных технологий, потрясал воображение.",
+      "ar": "",
+      "zh": "The year is 2367, thirty two years after the Great War. Or at least what YOU thought was the Great War. The seemingly endless tide of Shivan capital ships, bombers and fighters with super advanced technology was nearly overwhelming.",
+      "ja": ""
+    }
   },
   "6": {
     "description": "As vast alien mining cities suck the power and minerals from every major metropolis on Earth simultaneously, time is of the essence as millions of civilians are expiring by the second.",
     "developer": "Shiny Entertainment",
     "publisher": "Interplay",
-    "price": "$19.99"
+    "price": "$19.99",
+    "t": {
+      "es": "",
+      "pt-br": "",
+      "de": "",
+      "tr": "",
+      "pl": "",
+      "ru": "Внимание! В этой игре нет русской локализации. Когда огромные инопланетные корабли-добытчики высасывают энергию и получают минералы из всех крупных городов Земли разом, медлить нельзя: каждую секунду гибнут миллионы.",
+      "ar": "",
+      "zh": "",
+      "ja": ""
+    }
   },
   "1075740587": {
     "description": "The King of Shades has cursed the great city of Icenaire. Now cast under a permanent blight of frost fall, its former residents have returned from the dead as mad Wraiths. Survivors take refuge deep underground where they lead a desperate campaign against this unearthly power.",
     "developer": "Devespresso Games",
     "publisher": "Headup",
-    "price": "$24.99"
+    "price": "$24.99",
+    "t": {
+      "es": "",
+      "pt-br": "",
+      "de": "Der Schattenkönig hat die große Stadt Icenaire verflucht. Gefangen unter dem Dauerfrost, kehren die früheren Bewohner der Stadt, als verrückte Geister von den Toten zurück. Die Überlebenden suchen Zuflucht unter der Erde, wo sie eine verzweifelte Kampagne gegen diese unheimliche Macht führen.",
+      "tr": "",
+      "pl": "",
+      "ru": "Король Теней проклял славный город Ледовицу. Под действием проклятья вечной мерзлоты его бывшие жители восстали из мёртвых в образе безумных призраков. Выжившие спрятались глубоко под землёй, откуда ведут отчаянную борьбу против этой неземной силы.",
+      "ar": "",
+      "zh": "《圣铠：冰魂（Vambrace: Cold Soul）》是一款设定于冰冻世界中的Roguelike冒险游戏。在地下避难所策划探索行动，然后征召英雄组成队伍，探索地表被冰封的诅咒之城。活用独特的技能，回避致命的陷阱，应对诡异的遭遇，击败致命的敌人！ 欢迎加入《圣铠：冰魂（Vambrace: Cold Soul）》官方QQ交流群（699950468），这里有厂商的工作人员为您答疑解惑。也欢迎您在群内分享游戏体验，和与其他玩家一起交流！对于您的建议我们也会及时收集反馈给制作人，您的反馈对我们十分重要。 : -)…",
+      "ja": ""
+    }
   },
   "1090728382": {
     "description": "A musical action-adventure set in the recesses of the human mind... Welcome to the world of Figment. A strange and surreal world; a place filled with our deepest thoughts, urges and memories, populated by the many voices we hear in our heads. This mind has been quiet and calm for many years. But something has changed.",
     "developer": "Bedtime Digital Games",
     "publisher": "Bedtime Digital Games",
-    "price": "$19.99"
+    "price": "$19.99",
+    "t": {
+      "es": "",
+      "pt-br": "",
+      "de": "Figment 2: Creed Valley coming out March 9th! Ein musikalisches Action-Adventure in den Tiefen des menschlichen Geistes ... willkommen in der Welt von Figment.",
+      "tr": "",
+      "pl": "Figment 2: Creed Valley coming out March 9th! Muzyczna gra akcji i przygody, rozgrywająca się w zakątkach ludzkiego umysłu... Witaj w świecie gry Figment. To dziwne i surrealistyczne miejsce, wypełnione głębokimi myślami, pragnieniami i wspomnieniami, zamieszkałe przez głosy, które słyszymy w naszych głowach.",
+      "ru": "Figment 2: Creed Valley coming out March 9th! Герои этой яркой музыкальной головоломки приглашают вас в путешествие по задворкам сознания... Что ж, добро пожаловать в странный и сюрреалистический мир игры Figment.",
+      "ar": "",
+      "zh": "Figment 2: Creed Valley coming out March 9th!",
+      "ja": ""
+    }
   },
   "1090734724": {
     "description": "Betrayer is a first person action adventure game that takes you to the New World at the turn of the 17th century. The year is 1604. You sailed from England expecting to join a struggling colony on the coast of Virginia. Instead, you find only ghosts and mysteries.",
@@ -33,19 +77,52 @@
     "description": "A REVOLUTIONARY CROWD-BASED RETRO BRAWLER In a dystopia where wealthy capitalists control elections, media, and the lives of working people, we’re faced with two choices - accept it or fight for something better. Tonight We Riot doesn’t have just one hero.",
     "developer": "Pixel Pushers Union 512",
     "publisher": "Means Interactive",
-    "price": "$15.00"
+    "price": "$15.00",
+    "t": {
+      "es": "",
+      "pt-br": "",
+      "de": "EIN REVOLUTIONÄRES CROWD-BASIERTES RETRO-BEAT ‘EM UP In einer Welt, in der die wohlhabende Elite die Medien, die Wahlen und das Leben der Arbeiter kontrolliert, haben wir zwei Möglichkeiten -- es zu akzeptieren oder für etwas Besseres zu kämpfen. Tonight We Riot hat nicht nur einen Helden.",
+      "tr": "",
+      "pl": "",
+      "ru": "РЕВОЛЮЦИОННАЯ МАССОВАЯ ИГРА ИЗБЕЙ-ИХ-ВСЕХ В мире, где богатая элита контролирует СМИ, выборы и жизнь трудящихся, у нас только два выхода-принять это или бороться за что-то лучшее. Сегодня Mы Бунтуем имеет не только одного героя.",
+      "ar": "",
+      "zh": "",
+      "ja": ""
+    }
   },
   "1097498205": {
     "description": "Pumpkin Jack is a Spooky Scary 3D platformer in which you embody Jack, the Mythical Pumpkin Lord! Dive into an Epic Adventure through otherworldly landscapes and help the Evil annihilate the Good!",
     "developer": "Nicolas Meyssonnier",
     "publisher": "Headup",
-    "price": "$29.99"
+    "price": "$29.99",
+    "t": {
+      "es": "",
+      "pt-br": "",
+      "de": "",
+      "tr": "",
+      "pl": "",
+      "ru": "",
+      "ar": "",
+      "zh": "",
+      "ja": ""
+    }
   },
   "1105915912": {
     "description": "“Cannon shots echo on the seven seas as on the horizon the sun rises on a new dawn of pirates. Drop your moorings, unfold the sails and launch yourself into the heart of the storm shaping your empire. The murder of your father will not be forgiven.\"",
     "developer": "3DClouds",
     "publisher": "Team17 Digital LTD.",
-    "price": "$24.99"
+    "price": "$24.99",
+    "t": {
+      "es": "",
+      "pt-br": "",
+      "de": "“Kanonenschüsse hallen auf den sieben Weltmeeren wider, während am Horizont die Sonne über einer neuen Ära der Piraten aufgeht. Anker lichten, Segel setzen und stürze dich in das Herz des Sturms, der dein Imperium formt. Der Mord an deinem Vater wird nicht vergeben werden.\"",
+      "tr": "",
+      "pl": "",
+      "ru": "“Пушечные выстрелы эхом отражаются в семи морях, когда на горизонте восходит солнце нового рассвета пиратов. Оставьте свои причалы, разверните паруса и погрузитесь в сердце шторма, формирующего вашу империю. Убийство вашего отца не будет забыто.\"",
+      "ar": "",
+      "zh": "“随着地平线上太阳升起，海盗出现在新的曙光中，大炮的射击声回荡在七大海上。放下系泊设备，扬起风帆，并将自己置身于塑造您帝国的风暴中心。您父亲的谋杀将不被原谅。\" King of Seas（海洋之王）是一款动作角色扮演游戏，场景设定在一个致命的海盗世界中。在凶猛的情节中，您将努力夺回被夺走的一切，并在充满战斗，失落的岛屿与宝藏的奇妙世界中展开史诗般的冒险。一个充满着惊叹的角色和惊险任务的宇宙将会让您努力成为所有海盗之王。 主要机制 故事 : 一系列的任务将指导您的旅程，发现King of Seas（海洋之王）世界中的有趣的角色，这些角色将会引导您进入史诗般冒险的下一个阶段。 程序化生成 :…",
+      "ja": ""
+    }
   },
   "1128886553": {
     "description": "Lorelai will never forget that day. The little she had, it was taken away. Her whole world disintegrated. She never really had a chance, but Lorelai refused to give up. She will fight. And not even death will stop her from getting it all back. Lorelai , by Harvester Games, is the conclusive part of R.",
@@ -57,13 +134,35 @@
     "description": "X-Morph: Defense Complete Edition includes the the following DLC's: - X-Morph: Defense - European Assault - X-Morph: Defense - Survival Of The Fittest - X-Morph: Defense - Last Bastion - X-Morph: Defense - Soundtrack Unique fusion of a top down shooter and tower defense strategy.",
     "developer": "EXOR Studios",
     "publisher": "EXOR Studios",
-    "price": "$29.99"
+    "price": "$29.99",
+    "t": {
+      "es": "Unique fusion of a top down shooter and tower defense strategy. You are the X-Morph - an alien species that invades Earth to harvest its resources and terraform the surface. Strategize in the build mode by carefully selecting various types of alien towers or throw yourself right into heat of the battle.",
+      "pt-br": "",
+      "de": "",
+      "tr": "",
+      "pl": "X-Morph: Defense Complete Edition zawiera następujące DLC: - X-Morph: Defense - European Assault - X-Morph: Defense - Survival Of The Fittest - X-Morph: Defense - Last Bastion - X-Morph: Defense - Soundtrack Unikatowe połączenie strzelanki i strategii tower defense.",
+      "ru": "",
+      "ar": "",
+      "zh": "",
+      "ja": "Unique fusion of a top down shooter and tower defense strategy. You are the X-Morph - an alien species that invades Earth to harvest its resources and terraform the surface. Strategize in the build mode by carefully selecting various types of alien towers or throw yourself right into heat of the battle."
+    }
   },
   "1136126792": {
     "description": "Drifting: the Art Of Sliding Sideways. This is a driving experience like no other. Journey from apprentice to master drifter as you hone your skill in a gorgeous minimalist world. Push yourself to the limit on drifting tracks and wild mountain roads while you work to unlock trophies and elite events.",
     "developer": "Funselektor Labs Inc.",
     "publisher": "Funselektor Labs Inc.",
-    "price": "$14.99"
+    "price": "$14.99",
+    "t": {
+      "es": "Drifting: the Art Of Sliding Sideways. In Absolute Drift, you will master the art of drifting. Practice your skills in Free-Roam and compete in drift events such as Driftkhana and Mountain Drifting.",
+      "pt-br": "",
+      "de": "Drifting: the Art Of Sliding Sideways. In Absolute Drift, you will master the art of drifting. Practice your skills in Free-Roam and compete in drift events such as Driftkhana and Mountain Drifting.",
+      "tr": "",
+      "pl": "Drifting: the Art Of Sliding Sideways. In Absolute Drift, you will master the art of drifting. Practice your skills in Free-Roam and compete in drift events such as Driftkhana and Mountain Drifting.",
+      "ru": "Об игре Дрифт - искусство бокового скольжения.. В Absolute Drift ты овладеешь искусством дрифта. Оттачивай свои навыки в свободных заездах, участвуй в соревнованиях Driftkhana, а также демонстрируй свое мастерство в Mountain Drifting, на сложных трассах, расположенных в горах.",
+      "ar": "",
+      "zh": "Drifting: the Art Of Sliding Sideways. In Absolute Drift, you will master the art of drifting. Practice your skills in Free-Roam and compete in drift events such as Driftkhana and Mountain Drifting.",
+      "ja": "Drifting: the Art Of Sliding Sideways. In Absolute Drift, you will master the art of drifting. Practice your skills in Free-Roam and compete in drift events such as Driftkhana and Mountain Drifting."
+    }
   },
   "1137712636": {
     "description": "The Dark Ages might be drawing to a close, but Europe is still in turmoil. Petty lords vie against beleaguered kings who struggle to assert control over their fragmented realms.",
@@ -75,7 +174,18 @@
     "description": "The free demo version of Lacuna – A Sci-Fi Noir Adventure is available on GOG.COM. You can download it here Another cigarette tumbles into the abyss. The sun is slowly coming up, glistening in the sea of buildings below. I look up at the stars one last time before they disappear. They don't provide any guidance.",
     "developer": "DigiTales Interactive",
     "publisher": "Assemble Entertainment",
-    "price": "$15.99"
+    "price": "$15.99",
+    "t": {
+      "es": "",
+      "pt-br": "",
+      "de": "",
+      "tr": "",
+      "pl": "",
+      "ru": "",
+      "ar": "",
+      "zh": "",
+      "ja": ""
+    }
   },
   "1146738698": {
     "description": "Heads up! This game contains humour, strong language, and violence that some may find offensive. You may find it offensive in other ways, too. We do. Disclaimer! Stainless Games had no involvement in the development of Carmageddon: TDR 2000. So, you have been warned. Final Warning! So, hopefully that's clear now.",
@@ -87,13 +197,35 @@
     "description": "Lost Ruins is a 2D side-scrolling survival action game, where you play as a young girl that has awoken in a strange and foreign place without her memories. Explore a dark and dangerous world, battle hideous monsters, and topple incredible bosses.",
     "developer": "Altari Games",
     "publisher": "DANGEN Entertainment",
-    "price": "$19.99"
+    "price": "$19.99",
+    "t": {
+      "es": "",
+      "pt-br": "",
+      "de": "",
+      "tr": "",
+      "pl": "",
+      "ru": "Lost Ruins — это 2D сайд-скроллер в жанре экшен с элементами выживания. В нем вам предстоит играть за девочку, которая потеряла память и оказалась в незнакомом странном месте. Исследуйте мрачный и опасный мир, сражайтесь с жуткими монстрами и побеждайте невероятных боссов. Девочка просыпается в полумраке подземелья.",
+      "ar": "",
+      "zh": "《失落的遗迹》是一款2D横向卷轴生存动作游戏。你的身份是一名女学生，某天在一处陌生古怪的地方醒来，发现自己失去了所有记忆。你将在黑暗危险的地下世界展开冒险之旅，消灭可怕的怪物和头目，揭开隐藏在迷宫深处的秘密。 某天，一名女孩在昏暗的地下迷宫醒来，发现自己丧失了所有记忆。四周埋伏了无数凶残的怪物，对女孩虎视眈眈，幸有魔法师比亚特丽斯出手相救。在比亚特丽斯的帮助下，女孩踏上了艰险的征途。她决意找出答案，揭开《失落的遗迹》里所隐藏的秘密。 战斗 游戏采用实时战斗模式，你将和敌人展开节奏明快的对战，有条不紊的作战技巧是获胜关键-斩杀、烧焦，甚至是让敌人的炮弹改道，反过来对付他们。…",
+      "ja": ""
+    }
   },
   "1178372828": {
     "description": "Brigador: Up-Armored Deluxe includes the base game plus the following bonus content: - OST Volume I - OST Volume II - Uplink EP - Up-Armored EP - Audiobook Pilot a mech to hunt down and destroy the oppressive government of a cyberpunk autocracy.",
     "developer": "Stellar Jockeys, Gausswerks",
     "publisher": "Stellar Jockeys",
-    "price": "$32.94"
+    "price": "$32.94",
+    "t": {
+      "es": "",
+      "pt-br": "",
+      "de": "",
+      "tr": "",
+      "pl": "",
+      "ru": "",
+      "ar": "",
+      "zh": "",
+      "ja": ""
+    }
   },
   "1180040534": {
     "description": "THE GAME DISTRAINT is a 2D psychological horror adventure game for PC . You step into the shoes of an ambitious young man named Price. In order to secure a partnership in a famous company, Price seizes the property of an elderly woman. In that very moment, he finds out the price of his humanity.",
@@ -105,7 +237,18 @@
     "description": "The Gunk stars Rani, part of our duo of gritty space haulers, struggling to make a buck as they chance upon an untouched planet brimming with life. They came in search of valuable resources, and it looks like they’ve hit the jackpot…",
     "developer": "Image and Form",
     "publisher": "Thunderful Publishing",
-    "price": "$24.99"
+    "price": "$24.99",
+    "t": {
+      "es": "",
+      "pt-br": "",
+      "de": "In The Gunk spielt Rani die Hauptrolle. Sie gehört zu einem tapferen Duo, das auf Weltraumtransporte spezialisiert ist und versucht, auf einem unberührten Planeten voller Leben etwas Geld zu verdienen. Sie kamen auf der Suche nach wertvollen Ressourcen dorthin und haben offenbar das große Los gezogen …",
+      "tr": "",
+      "pl": "",
+      "ru": "The Gunk представляет: Рани, одна из пары отважных космических дальнобойщиц, которые в поисках случайных заработков натыкаются на нетронутую планету, полную жизни. Девушки начинают исследовать местность в поисках ценных ресурсов, и кажется, будто они нашли золотую жилу…",
+      "ar": "",
+      "zh": "《The Gunk》的主角Rani是勇敢的太空搬运工双人组之一，靠着辛勤工作勉强维持生计的两人偶然来到了一个生机勃勃的未开发星球。他们来此寻找有价值的资源，看起来这次是中了头彩……",
+      "ja": ""
+    }
   },
   "1207658687": {
     "description": "\"Exercise\" your demons. Put your poltergeists through their paces and get your ghosts in gear. Scare up some fun in this haunting world inspired by classic horror films like \"Hellraiser\" or \"Ghost Ship\". You become the Ghost Master in a unique witches brew of strategy, adventure, and ghoulish sim.",
@@ -147,19 +290,52 @@
     "description": "Discover the legacy and embark on the journey to Amerzone. Buy now! You are a journalist summoned by an aged explorer who has been \"branded\" with questionable credibility for over 50 years. The old explorer's tale tells of traveling to the mysterious Central American country, called Amerzone.",
     "developer": "Microids",
     "publisher": "Microids",
-    "price": "$12.99"
+    "price": "$12.99",
+    "t": {
+      "es": "",
+      "pt-br": "",
+      "de": "",
+      "tr": "",
+      "pl": "",
+      "ru": "",
+      "ar": "",
+      "zh": "",
+      "ja": ""
+    }
   },
   "1207658848": {
     "description": "If you enjoy the original Syberia, make sure to check out the Remaster – OUT NOW! Discover the legacy and embark on the journey to Amerzone. Buy now! All four Syberia Games are available in the Syberia Collection at a bargain price!",
     "developer": "Microids",
     "publisher": "Microids",
-    "price": "$12.99"
+    "price": "$12.99",
+    "t": {
+      "es": "",
+      "pt-br": "",
+      "de": "",
+      "tr": "",
+      "pl": "",
+      "ru": "",
+      "ar": "",
+      "zh": "",
+      "ja": ""
+    }
   },
   "1207658849": {
     "description": "Discover the legacy and embark on the journey to Amerzone. Buy now! All four Syberia Games are available in the Syberia Collection at a bargain price!",
     "developer": "Microids",
     "publisher": "Microids",
-    "price": "$12.99"
+    "price": "$12.99",
+    "t": {
+      "es": "",
+      "pt-br": "",
+      "de": "",
+      "tr": "",
+      "pl": "",
+      "ru": "",
+      "ar": "",
+      "zh": "",
+      "ja": ""
+    }
   },
   "1207658853": {
     "description": "Outcast 1.1 has been recompiled from the original source code and improved to run smoothly on today's computers.",
@@ -201,7 +377,18 @@
     "description": "The President of the United States of America has been assassinated and you're the world's prime suspect. The FBI, the CIA, and a gang of murderous killers are trying to hunt you down. Stricken with amnesia you remember nothing, not even who you are. You're on your own and there is no one you can trust.",
     "developer": "Ubisoft Paris Studios",
     "publisher": "Microids",
-    "price": "$12.99"
+    "price": "$12.99",
+    "t": {
+      "es": "",
+      "pt-br": "",
+      "de": "",
+      "tr": "",
+      "pl": "",
+      "ru": "Внимание! В этой игре нет русской локализации. Президент США убит, а вы главный подозреваемый. ФБР, ЦРУ и банда убийц ведут на вас охоту. Вы же потеряли память и даже не помните, кто вы на самом деле. Вы сами по себе, некому доверять. У вас есть лишь ключ от ячейки, загадочная татуировка и оружие.",
+      "ar": "",
+      "zh": "",
+      "ja": ""
+    }
   },
   "1207658923": {
     "description": "Includes Jack in the Dark bonus adventure A suspicious suicide. A chilling curse. A malevolent power. Finally, a wicked dark secret. This is Derceto, a legendary Louisiana mansion where, against your better judgment, you're drawn into a world of shadows to explore the darker side of Jeremy Hartwood's imagination.",
@@ -219,7 +406,18 @@
     "description": "When the fate of a world hangs in the balance, an unusual hero arises! The visually impressive adventure-epic The Whispered World is now available as a Special Edition for the first time. Let the Whispered World enchant you with its many animated details and fantastic characters.",
     "developer": "Daedalic Entertainment",
     "publisher": "Daedalic Entertainment",
-    "price": "$19.99"
+    "price": "$19.99",
+    "t": {
+      "es": "",
+      "pt-br": "",
+      "de": "Der junge Sadwick lebt mit Bruder, Großvater und seinem Haustier Spot in einer schönen, aber gefährlichen Fantasywelt. Gemeinsam durchstreifen sie die mystischen Landstriche mit ihrem Zirkus. Sadwick, von Freunden und Familie „Sad“ genannt, ist ein 12-jähriger Junge mit einem Hang zur Melancholie.",
+      "tr": "",
+      "pl": "Gdy ważą się losy świata, nadchodzi niezwykły bohater! Wizualnie fantastyczna, epicka gra przygodowa \"The Whispered World\" jest już dostępna po raz pierwszy jako Special Edition. Niech \"The Whispered World\" cię oczaruje swoimi szczegółami i niesamowitymi postaciami.",
+      "ru": "Когда судьба всего мира повиснет на волоске, появится необычный герой! Визуально впечатляющая приключенческая игра «Ускользающий мир» впервые доступна в специальном издании. «Ускользающий мир» очарует вас множеством анимированных деталей и фантастических персонажей.",
+      "ar": "",
+      "zh": "",
+      "ja": ""
+    }
   },
   "1207659080": {
     "description": "At the dawn of the 22nd century the conquest of space and the colonization of the solar system has been taken over by several huge and ambitious megacorporations. Although extremely delicate and vulnerable, a balance is maintained by these companies.",
@@ -231,7 +429,18 @@
     "description": "In Andergast, whose inhabitants are considered to be notoriously superstitious, King Efferdan awaits a state visit from high-ranking dignitaries. For centuries the kingdom has been at odds with neighboring Nostria, but now first steps are being undertaken toward a lasting peace.",
     "developer": "Daedalic Entertainment",
     "publisher": "Daedalic Entertainment",
-    "price": "$19.99"
+    "price": "$19.99",
+    "t": {
+      "es": "",
+      "pt-br": "",
+      "de": "",
+      "tr": "",
+      "pl": "W Andergast, którego mieszkańcy słyną z przesądów, król Efferdan oczekuje na wizytę wysokich rangą dygnitarzy. Od setek lat Andergast był zwaśniony z sąsiednią Nostrią, wreszcie jednak podjęto pierwsze kroki na drodze do zawarcia trwałego pokoju.",
+      "ru": "Внимание! В этой игре нет русской локализации. В Андергасте, жители которого считаются исключительно суеверными, король Эффердан ожидает официального визита высокопоставленных чиновников. Столетиями королевство не ладило с соседней Нострией, но теперь, похоже, прочный мир не за горами.",
+      "ar": "",
+      "zh": "",
+      "ja": ""
+    }
   },
   "1207659150": {
     "description": "Bioengineer Bent Svensson had to resign from researching alternative ways of generating energy. Now, the former workaholic lives a secluded life in the remote forests of Norway. His early peaceful retirement is invaded by Fay, a young woman claiming to be a time traveler from the future.",
@@ -255,7 +464,18 @@
     "description": "Lose yourself in a tale of magic and wonder, where anything is possible and where nothing is quite what it seems: join young Jerry and follow a peculiar white rabbit to the wondrous realm of Mousewood, a land where critters can speak and where mystery abounds.",
     "developer": "Daedalic Entertainment",
     "publisher": "Daedalic Entertainment",
-    "price": "$19.99"
+    "price": "$19.99",
+    "t": {
+      "es": "",
+      "pt-br": "",
+      "de": "Tauche ein in eine Geschichte voller Magie und Wunder, in der alles möglich und nichts so ist, wie es scheint. Folge mit dem jungen Jerry einem seltsamen weißen Kaninchen in das wundersame Reich Mousewood, ein Land mit sprechenden Tieren und Geheimnissen im Überfluss.",
+      "tr": "",
+      "pl": "Zatrać się w opowieści pełnej cudów i magii, w której wszystko jest możliwe i nic nie jest tym, czym się wydaje. Dołącz do małego Jerry'ego i podążaj za niezwykłym białym królikiem do niezwykłego Mousewood - krainy, w której zwierzęta mówią ludzkim głosem, a tajemnice kryją się za każdym rogiem.",
+      "ru": "Окунитесь в захватывающую и волшебную историю, в которой нет ничего невозможного и все вовсе не то, чем кажется: присоединяйтесь к юному Джерри, который последовал за белым кроликом в чудесный мир Мышиного леса. Звери в нем умеют говорить, а тайны ожидают путешественника на каждом шагу.",
+      "ar": "",
+      "zh": "",
+      "ja": ""
+    }
   },
   "1207659220": {
     "description": "A new chapter unfolds in the grand role playing saga! The time has come to return to the realm of Eschalon! A new menace threatens Mistfell and the northern provinces, and evidence of your mysterious past come to light which will make you question everything you know about yourself.",
@@ -267,7 +487,18 @@
     "description": "The Swine are Rising! In 2010 Frictional Games terrified the world with the cult horror Amnesia: A Dark Descent. Now they bring you a new nightmare.",
     "developer": "The Chinese Room",
     "publisher": "Frictional Games",
-    "price": "$19.99"
+    "price": "$19.99",
+    "t": {
+      "es": "",
+      "pt-br": "",
+      "de": "Aufstand der Schweine! Im Jahr 2010 versetzte das Team von Frictional Games die Welt mit dem Kult-Horrorspiel Amnesia: The Dark Descent in Angst und Schrecken. Nun stellen sie einen neuen Albtraum vor.",
+      "tr": "",
+      "pl": "Powstanie świń! W 2010 roku studio Frictional Games przeraziło świat swoją doskonałą grą grozy, zatytułowaną \"Amnesia: The Dark Descent\". Teraz powracają z nowym koszmarem - stworzonym we współpracy z twórcami gry \"Dear Esther\" ze studia The Chinese Room.",
+      "ru": "Восстание свиней! В 2010 году мир содрогнулся от культового хоррора Frictional Games под названием Amnesia: A Dark Descent («Амнезия: Призрак прошлого»). Теперь они создали для вас новый кошмар.",
+      "ar": "",
+      "zh": "",
+      "ja": ""
+    }
   },
   "1207659593": {
     "description": "Assume the roles of five different characters, each in a unique environment Challenging dilemmas dealing with powerfully charged emotional issues Provocative psychological and adult-oriented themes Based on Harlan Ellison's short story \"I Have No Mouth, and I Must Scream\", one of the ten most…",
@@ -279,7 +510,18 @@
     "description": "Two stories, two main characters, one epic experience: in Memoria, players travel through different time periods, while following two distinct protagonists: Sadja, a southern princess who wants to be a war hero, and Geron, a bird catcher who wants to lift a curse from his girlfriend.",
     "developer": "Daedalic Entertainment",
     "publisher": "Daedalic Entertainment",
-    "price": "$19.99"
+    "price": "$19.99",
+    "t": {
+      "es": "",
+      "pt-br": "",
+      "de": "",
+      "tr": "",
+      "pl": "",
+      "ru": "Две истории, два протагониста, один рассказ. В игре Memoria у вас будет возможность преодолеть время, следуя за двумя героями: Саджи, южной принцессы, которая мечтает о подвигах, и Герона-птицелова, который желает снять проклятие со своей подруги.",
+      "ar": "",
+      "zh": "",
+      "ja": ""
+    }
   },
   "1207662593": {
     "description": "It is a dark time. For many years, the Lands of Britannia prospered and flourished under the benevolent rule of Lord British.",
@@ -297,7 +539,18 @@
     "description": "In addition to the above goodies, the Digital Classic Edition includes: GOG.com code for Wasteland 1: The Original Classic . From the Producer of the original Fallout comes Wasteland 2, the sequel to the first-ever post-apocalyptic computer RPG. The Wasteland's hellish landscape is waiting for you to make your mark...",
     "developer": "inXile Entertainment",
     "publisher": "inXile Entertainment",
-    "price": "$29.99"
+    "price": "$29.99",
+    "t": {
+      "es": "",
+      "pt-br": "",
+      "de": "Neben diesen Goodies beinhaltet die Digital Deluxe Edition: GOG.com- Codes für Wasteland 1: The Original Classic Wasteland 2 ist der direkte Nachfolger des 1988 erschienenen Wasteland, des ersten postapokalyptischen Computerrollenspiels und der Inspiration für die Fallout-Reihe.",
+      "tr": "",
+      "pl": "Oprócz powyższych pyszności \"Digital Classic Edition\" zawiera kod GOG.com na \"Wasteland 1: The Original Classic\" . Twórca oryginalnego \"Fallouta\" przedstawia \"Wasteland 2\", sequel pierwszej w historii postapokaliptycznej komputerowej gry RPG. Piekielny krajobraz Pustkowi czeka na ciebie. Odciśnij swoje piętno...",
+      "ru": "В дополнение к вышеописанным бонусам, Digital Classic Edition включает: GOG.com код на Wasteland 1: The Original Classic . Wasteland 2 - непосредственное продолжение Wasteland, выпущенной в 1988 году, самой первой постапокалиптичной компьютерной RPG, которая вдохновляла создателей легедарной серии Fallout.",
+      "ar": "",
+      "zh": "",
+      "ja": ""
+    }
   },
   "1207665883": {
     "description": "Aliens Versus Predator Classic 2000 features the Colonial Marine, Alien and Predator Campaigns and the frenetic single-player Skirmish mode from the original title: Alien Versus Predator Gold Edition, which was released to massive acclaim in 2000.",
@@ -309,25 +562,69 @@
     "description": "Drew Blanc is a cartoon animator and the original creator of the Fluffy Fluffy Bun Bun Show.. Drew's boss, Sam Schmaltz (played by Ben Stein), sets him the task of designing more bunnies to co-star in the Fluffy Fluffy Bun Bun Show by the next morning.",
     "developer": "Burst",
     "publisher": "Interplay",
-    "price": "$19.99"
+    "price": "$19.99",
+    "t": {
+      "es": "",
+      "pt-br": "",
+      "de": "Mal Block ist ein Cartoonzeichner und wird von seinem Chef Sam Schmaltz mit einer langweiligen Aufgabe betraut. Deprimiert von seiner kreativen Blockade dabei, schläft der Zeichner während der Arbeit ein.",
+      "tr": "",
+      "pl": "",
+      "ru": "Внимание! В этой игре нет русской локализации. Дрю Блэнк – мультипликатор, автор и создатель знаменитого «Шоу пушистого кролика». Как-то раз начальник Дрю, Сэм Шмолтс (в исполнении Бена Штайна), поручает ему придумать и нарисовать новых кроликов для популярного телешоу. Причем успеть надо к завтрашнему утру.",
+      "ar": "",
+      "zh": "",
+      "ja": ""
+    }
   },
   "1207666893": {
     "description": "Calradia is a land at war, offering great riches and even greater dangers to adventurers and mercenaries that flock to shed their blood on its soil. With courage and a strong sword, an unknown stranger can make a name as a warrior. Free-form sand-box gameplay.",
     "developer": "TaleWorlds Entertainment",
     "publisher": "TaleWorlds Entertainment",
-    "price": "$9.99"
+    "price": "$9.99",
+    "t": {
+      "es": "",
+      "pt-br": "",
+      "de": "Calradia versinkt im Krieg – für Abenteurer und Söldner eröffnen sich in diesem Land ungeahnte Möglichkeiten, aber auch große Gefahren lauern überall. Mit Mut und einem starken Schwert kann hier ein Niemand zum gefürchteten Kämpfer aufsteigen. Grenzenloses Sandbox-Gameplay.",
+      "tr": "",
+      "pl": "Calradia to trawiona wojną kraina - oferująca ogromne bogactwa i jeszcze większe niebezpieczeństwa poszukiwaczom przygód i najemnikom, którzy gromadnie się tu zbierają, aby przelewać swoją krew. Odwaga i miecz mogą sprawić, że nieznany człowiek wyrobi sobie markę wojownika. Nowatorska rozgrywka w otwartym świecie.",
+      "ru": "Внимание! В этой игре нет русской локализации. В Кальрадии бушует война, искатели приключений и наемники стекаются со всего мира в поисках риска, богатства и славы. Храброе сердце и надежный меч, – вот все что нужно скромному страннику, чтобы стать прославленным воином. Открытый игровой процесс.",
+      "ar": "",
+      "zh": "不支持简体中文 本产品尚未对您目前所在的地区语言提供支持。在购买请先行确认目前所支持的语言。 Calradia 是一个真正的战争之地，这里蕴藏着无尽的危险和无尽的财富，等待着那些冒险者和佣兵们用他们的剑与血在碧沙之中谱写他们的战歌。带着勇气和利剑，任何一个无名者也许能成为一个真正的角斗士。 随心所欲的沙盒玩法，自由前往世界的每一个角落，上百个特殊地点包括村庄、城堡和城镇，等待你去探索。 开创性的骑战玩法。 进阶、直观的剑击系统。 在骑战和步战中使用大量拥有独特属性的中世纪武器。 你可以成为任何一类人——孤胆冒险者，军队的指挥官，乃至村庄、城堡或是城镇的主人。 智能AI将在战斗中和战略上对你发起挑战。 和多达数百位角色发生自由互动。",
+      "ja": ""
+    }
   },
   "1207667183": {
     "description": "Something's rotten in the land of the dead, and you're being played for a sucker. Meet Manny Calavera, travel agent at the Department of Death. He sells luxury packages to souls on their four-year journey to eternal rest. But there's trouble in paradise.",
     "developer": "Double Fine Productions",
     "publisher": "Double Fine Productions",
-    "price": "$14.99"
+    "price": "$14.99",
+    "t": {
+      "es": "",
+      "pt-br": "",
+      "de": "Irgendwas ist faul im Land der Toten und dich führt man an der Nase herum. Triff Manny Calavera, Reiseberater im Department of Death, der Luxuspakete für Seelen auf ihrer vierjährigen Reise zur ewigen Ruhe anbietet. Doch im Paradies riecht es nach Ärger.",
+      "tr": "",
+      "pl": "",
+      "ru": "Внимание! В этой игре нет русской локализации. Подгнило что-то в государстве мертвых, и вы у нас теперь за дурака. Знакомьтесь: Мэнни Калавера, турагент в Департаменте смерти. Он продает пакеты-люкс душам, отправляющимся в четырехлетний тур по пути к вечному покою. Увы, в раю не все ладно.",
+      "ar": "",
+      "zh": "",
+      "ja": ""
+    }
   },
   "1208434383": {
     "description": "Free prologue for Legend of Keepers: Career of a Dungeon Manager is available here Newsletter In this original mix of Dungeon Management and Roguelite, you will lead your career as a Dungeon Manager!",
     "developer": "Goblinz Studio",
     "publisher": "Goblinz Publishing",
-    "price": "$19.99"
+    "price": "$19.99",
+    "t": {
+      "es": "In this original mix of Dungeon Management and Roguelite, you will lead your career as a Dungeon Master!",
+      "pt-br": "",
+      "de": "Newsletter In diesem originellen Mix aus Dungeon Management und Roguelite bist du von Beruf Dungeon Master!",
+      "tr": "",
+      "pl": "Newsletter W tej grze nawiązującej do gatunku rogue-lite gracz rozpoczyna karierę Władcy Podziemi i musi ich bronić! Cechy gry Dołącz do firmy Podziemia i wspinaj się po szczeblach kariery w korporacji. Morduj tak zwanych „bohaterów”, aby chronić skarby korporacji.",
+      "ru": "Newsletter В этом гибриде жанра «роглайт» и игр серии Dungeon Defenders вам предстоит построить карьеру управляющего подземельями!",
+      "ar": "",
+      "zh": "评测 小黑盒APP : \"RogueLite爬塔+地牢建设，让手下的怪物体验996快感\" 中国鉴赏家同好会 : \"以怪物公司背景的设定颇有有意思，带来了角色翻转的欢乐，同时在“和平时间内”各种公司内部怪物员工的矛盾锁引发的事件，也带来了更多的随机性和乐趣。总体来说是一款有着独特内容和体验的策略塔防游戏\" 关于游戏 欢迎大家参加添加游戏至愿望单随机喜加一活动，进入QQ官方交流群了解详情：1085030270 和免费demo相比，正式版游戏将增加以下新内容： 在这款roguelite地牢管理游戏中，你将成为地牢高层，带领你的怪物军团战胜勇士！ 特色 加入地下城公司，一路向上爬。…",
+      "ja": "In this original mix of Dungeon Management and Roguelite, you will lead your career as a Dungeon Master!"
+    }
   },
   "1228404619": {
     "description": "It's just you against an entire alien base... and they've used every trick in the book! After drifting off to sleep late one night at the planetary base, Jacek woke to discover that his unit had lost all its power.",
@@ -339,13 +636,35 @@
     "description": "A zombie outbreak eradicated all hope of returning life back to normal, now only survival lives on. Run, hide and fight your way through the undead as Randall searches for his family in this gorgeous, gritty, destroyed world.",
     "developer": "Tequila Works, Abstraction Games",
     "publisher": "Deep Silver",
-    "price": "$11.99"
+    "price": "$11.99",
+    "t": {
+      "es": "",
+      "pt-br": "",
+      "de": "",
+      "tr": "",
+      "pl": "",
+      "ru": "Внимание! В этой игре нет русской локализации. Нашествие зомби убило всякую надежду на возвращение к нормальной жизни, теперь речь идет только о выживании. Бегайте и прячьтесь в этом неповторимом, грязном, разрушенном мире и пробивайтесь с боем через толпы мертвецов, помогая Рэндоллу найти семью.",
+      "ar": "",
+      "zh": "",
+      "ja": ""
+    }
   },
   "1234611193": {
     "description": "Shadowrun Returns - Diehard GameFAN: 2013 Game of the Year/Best PC Game/Best Digital-Downloadable Game/Best Tactical RPG, Softpedia: Best RPG 2013, Gamezebo: Best Games of 2013, Gamasutra: Top Games of 2013 Shadowrun: Dragonfall - Director's Cut - \"One of the most memorable and complex RPG stories of the decade.\"",
     "developer": "Harebrained Schemes",
     "publisher": "Paradox Interactive",
-    "price": "$55.95"
+    "price": "$55.95",
+    "t": {
+      "es": "",
+      "pt-br": "",
+      "de": "",
+      "tr": "",
+      "pl": "",
+      "ru": "",
+      "ar": "",
+      "zh": "",
+      "ja": ""
+    }
   },
   "1242489034": {
     "description": "Whether on the ski slope in Arcade or Classic mode or high above the roofs of Wintertown, the chickens are up to mischief everywhere. Chicken Shoot X-Mas Edition invites you to have a fun time with the cunning birds and help Santa deliver his presents!",
@@ -357,25 +676,69 @@
     "description": "Broken Porcelain brings an abundance of welcome changes to the series, introducing new gameplay and storytelling elements that breathe new life into the characters and an unprecedented level of immersion in this haunting adventure – perfect for both new and returning fans to the series.",
     "developer": "Stormind Games",
     "publisher": "Stormind Games",
-    "price": "$19.99"
+    "price": "$19.99",
+    "t": {
+      "es": "Broken Porcelain trae una gran cantidad de cambios bienvenidos a la serie y presenta nuevos elementos de juego y de narración que dan vida nueva a los personajes y un nivel de inmersión sin precedentes en esta aventura inquietante. Ideal para los jugadores nuevos y los fans de la serie.",
+      "pt-br": "",
+      "de": "Broken Porcelain bringt jede Menge spannender Änderungen in die Serie, führt neue Spiel- und Handlungselemente ein, die den Charakteren neues Leben einhauchen und dich so tief wie nie zuvor in das Gruselabenteuer eintauchen lassen - ideal für neue und alte Fans der Serie.",
+      "tr": "",
+      "pl": "Broken Porcelain wprowadza do serii całą masę mile widzianych zmian, włącznie z nowymi elementami rozgrywki i narracji, które odświeżają znane nam postacie, a także niespotykany dotąd poziom imersji — idealny zarówno dla nowych fanów, jak i weteranów gry. Nie łatwo będzie dotrzeć do prawdy, którą skrywa Ashmann Inn.",
+      "ru": "Дополнение Broken Porcelain внесёт в серию много долгожданных изменений, добавит новую механику игры и сюжетные элементы, которые вдохнут новую жизнь в персонажей и позволят ещё глубже погрузиться в жуткое приключение. Дополнение понравится как новым игрокам, так и давним любителям серии.",
+      "ar": "",
+      "zh": "《Broken Porcelain》为系列作品带来大量受欢迎的改动，引入新的游戏方式和叙事要素，从而为游戏中的人物赋予了新的生命，并为玩家在这场惊悚、恐怖的冒险中营造出前所未有的浸入式游戏体验-完美契合新玩家和系列作品老玩家的体验需求。 阿什曼客栈背后隐藏的真相不会轻易被揭开-游戏中出现的强力追踪者所能制造的潜在威胁和客栈墙壁带来的范围限制既守护了背后隐藏的众多谜题，又令它们变得更加扑朔迷离。玩家需要的不只是快速反应，采用战略且机智的方法对于能否顺利完成这场惊悚恐怖的冒险显得尤为关键。时刻保持机智 -…",
+      "ja": ""
+    }
   },
   "1289701346": {
     "description": "»Trüberbrook« is a thrilling mystery-sci-fi adventure game. Enjoy an adventurous vacation to a 1960's parallel universe! A Sci-Fi-Mystery Adventure Game with handmade scenery. Imagine yourself on a vacation to Europe in the late sixties. Now, picture yourself as a young American scientist; Hans Tannhauser.",
     "developer": "btf",
     "publisher": "Headup",
-    "price": "$29.99"
+    "price": "$29.99",
+    "t": {
+      "es": "",
+      "pt-br": "",
+      "de": "»Trüberbrook« ist ein atmosphärisches Mystery / Sci-Fi Adventure Game. Begib dich auf eine abenteuerliche Reise in ein Paralleluniversum der 1960er Jahre – in der deutschen Provinz! Trüberbrook ist ein atmosphärisches, storybasiertes Adventure Game.",
+      "tr": "",
+      "pl": "",
+      "ru": "Trüberbrook – это захватывающая, полная тайн и загадок приключенческая игра в научно-фантастическом-антураже. Вас ждет необычный отпуск в 60-х годах в параллельной вселенной – научно-фантастическое приключение, все декорации к которому созданы вручную.",
+      "ar": "",
+      "zh": "《墨池岛（Trüberbrook）》是一款惊险刺激的神秘科幻冒险类游戏。畅游在60年代的平行宇宙，享受冒险旅程！尽在这款手工打造的神秘科幻冒险游戏中。 想象一下60年代末的场景，您正去往欧洲准备度假。您是一名叫汉斯·唐怀瑟的年轻美国科学家。是的，在这里您就叫这个名字。紧接着想象冷战时期德国的一个偏远乡村，坐落在深山密林中的墨池岛。这就是您横穿大西洋来到的地方。不管怎样，您是中奖得到的这次度假机会！至少看上去如此。先别慌，稍微休息一下，您将发现这个世界需要由您来拯救……",
+      "ja": ""
+    }
   },
   "1297646450": {
     "description": "Iris and the Giant is a fusion of the roguelike, RPG and CCG genres. You play as Iris, and will discover her psyche and anxieties. Build your deck With every encounter, unlock new cards and earn points to boost Iris. Each attempt makes you stronger, and lets you go further!",
     "developer": "Louis Rigaud",
     "publisher": "Goblinz Studio",
-    "price": "$17.99"
+    "price": "$17.99",
+    "t": {
+      "es": "",
+      "pt-br": "",
+      "de": "",
+      "tr": "",
+      "pl": "",
+      "ru": "",
+      "ar": "",
+      "zh": "",
+      "ja": ""
+    }
   },
   "1304291300": {
     "description": "Friends & Foes update The exiled champions have returned to the fold to battle the forces of heaven. This second major update for Monster Train adds new champions, new bosses, new cards, and new artifacts, which combine together to add a significant amount of new strategic options and replayability.",
     "developer": "Shiny Shoe",
     "publisher": "Good Shepherd Entertainment",
-    "price": "$24.99"
+    "price": "$24.99",
+    "t": {
+      "es": "",
+      "pt-br": "",
+      "de": "Die Hölle ist eingefroren. Nur du kannst das letzte brennende Stück der Höllenglut vor den Mächten des Himmels beschützen und das Inferno wieder auflodern lassen. Monster Train bringt mit drei vertikalen Spielfeldern, die simultan zu verteidigen sind, eine neue Dimension in die Welt der Roguelike-Deckbuilder.",
+      "tr": "",
+      "pl": "Hell has frozen over. Only you can protect the final burning pyre from the forces of heaven and restore the inferno. Monster Train brings a new strategic layer to roguelike deck building, with three vertical play fields to defend. No playthrough is ever the same You’ll never play the same deck twice!",
+      "ru": "Ад замерз. Только вы можете защитить последний горящий кусочек Пекла от армий Рая и возродить былое пламя. За счет трех расположенных друг над другом полей, которые вам придется защищать, Monster Train привносит новый стратегический элемент в игры-«рогалики» с построением колод.",
+      "ar": "",
+      "zh": "地狱已被彻底冻结。只有您能够抵御天堂大军，守护最后的薪火，让地狱再度燃起烈焰。在《怪物火车》中，您需要守卫三个纵向战场，运筹帷幄，感受这款增加了策略提升的 Roguelike 卡牌构筑类游戏的魅力吧！ 永远都有新的卡组等您尝试！ * 超过 220 张卡牌 * 五大怪物氏族，各有不同玩法 * 每个氏族都有 10 个等级等待解锁，可为您的卡组增添全新卡牌 * 不断升级氏族专属的勇者 * 88 件神器 * 每张卡牌都可升级两次 * 超过 21 个独特随机事件 * 25 个契约（难度）关卡 前往多个强大的地点…",
+      "ja": ""
+    }
   },
   "1316203883": {
     "description": "Chicken Assassin is a fast paced action-RPG with an outrageous storyline filled with over-the-top humor that boasts a myriad of colorful enemies and visually stunning levels and environments.",
@@ -393,13 +756,35 @@
     "description": "Released by LucasArts in 1995, Full Throttle is a classic graphic adventure game from industry legend Tim Schafer, telling the story of Ben Throttle; butt-kicking leader of biker gang the Polecats, who gets caught up in a tale of Motorcycles, Mayhem and Murder.",
     "developer": "Double Fine Productions",
     "publisher": "Double Fine Productions",
-    "price": "$14.99"
+    "price": "$14.99",
+    "t": {
+      "es": "",
+      "pt-br": "",
+      "de": "Full Throttle ist erstmals 1995 als \"Vollgas\" in Deutschland erschienen und gehört zu den glorreichen Adventures von Tim Schafer. Damals noch von LucasArts veröffentlicht, macht sich Tim Schafer nun daran, die gefeierten Adventures aus den 90ern zu überarbeiten und neu zu veröffentlichen.",
+      "tr": "",
+      "pl": "",
+      "ru": "Full Throttle - это классическое приключение от легенды игровой индустрии - Тима Шефера, выпущенное компанией LucasArts в 1995 году. В игре рассказана история лидера банды байкеров \"Хорьки\" - Бена Фроттела (Ben Throttle). Он оказывается втянутым в разборки, убийства и интриги.",
+      "ar": "",
+      "zh": "",
+      "ja": ""
+    }
   },
   "1331379816": {
     "description": "Mable & The Wood is a Metroidvania where you hunt down massive beasts and, upon destroying them, shapeshift into their forms in order to use their powers to save or destroy the world. Players with less violent intent can find secret paths to complete Mable without killing anything, including bosses.",
     "developer": "Triplevision Games",
     "publisher": "Graffiti Games",
-    "price": "$14.99"
+    "price": "$14.99",
+    "t": {
+      "es": "",
+      "pt-br": "",
+      "de": "",
+      "tr": "",
+      "pl": "",
+      "ru": "",
+      "ar": "",
+      "zh": "《Mable & The Wood》是一款“银河恶魔城”游戏，在这里你可以杀戮头目，然后变身成头目的形态，从而改变你对这个相互关联世界的探索方式。 或者，你也可以在这款“银河恶魔城”游戏中不杀任何人。 将你复活的邪教徒提到了一个古老的预言，说你将猎杀巨兽，变身成它们的形态，然后利用它们的能力，拯救这个即将毁灭的世界。但如果预言有误呢？预言很古老，文字也随着时间而失去了意义…… 若周围的世界开始土崩瓦解，你会怎么做？在《Mable & The Wood》里，将由你做出选择。你不必杀任何人，但你可能会杀了所有人。 怎么说错了？ 你会消除黑暗还是会变黑？",
+      "ja": ""
+    }
   },
   "1340051324": {
     "description": "Young Elena Elkhorn embarks on a harrowing journey to find her missing father and discover the secrets of the Willows Mansion. Aiding her journey is a unique amulet, she received from her father, which allows her to astral project her spirit into a ghostly-realm and communicate with the dead.",
@@ -411,7 +796,18 @@
     "description": "The Beast Inside is a unique, gripping twist on thriller and survival horror. The game mixes intriguing story-driven adventure with unnerving survival horror experience. Immerse in the tale of long-buried secrets, personal tragedies, and madness.",
     "developer": "Illusion Ray Studio",
     "publisher": "Illusion Ray",
-    "price": "$24.99"
+    "price": "$24.99",
+    "t": {
+      "es": "",
+      "pt-br": "",
+      "de": "Boston, 1979. Adam, ein Kryptoanalytiker der CIA, verlässt die Großstadt und zieht mit seiner Frau Emma aufs Land.",
+      "tr": "",
+      "pl": "Boston, 1979, Adam, kryptoanalityk CIA, opuszcza miasto i wraz z żoną Emmą przenosi się na wieś - Blackstone. Jego zwierzchnicy obawiają się, że nie będą mogli go tam zabezpieczyć, ale Adam uważa, że potrzebuje spokojnego miejsca w lesie, aby kontynuować prace nad złamaniem kodu wojskowego.",
+      "ru": "В 1979 году Адам, криптоаналитик, работающий на ЦРУ, переезжает из Бостона в загородный домик вместе со своей женой Эммой. Кураторы сомневаются, что там он будет в безопасности, тем не менее Адам считает, что расшифровать военный код ему удастся, лишь находясь в тишине на природе.",
+      "ar": "",
+      "zh": "1979年，波士顿。中情局破译员亚当与妻子艾玛离开城市，来到宁静的乡间。他的上司担心他的人身安全，但亚当却认为，自己需要丛林间的静谧，以帮助自己破译苏联的军事密码。他的成功与否将左右冷战的局势。然而，这里却并不是他们期待的温馨家园…… 亚当在阁楼中找到了一本日记，这是19世纪曾住在同一栋房子里的一位叫尼古拉斯·海德的神秘人物留下的。亚当没有料到，日记将噩梦带入了他的世界，并威胁到自己和艾玛的安全。最终，两个人物的故事开始彼此交织。被久远的过去禁锢的尼古拉斯，试图扭转冷战局面的破译员亚当……",
+      "ja": ""
+    }
   },
   "1345182195": {
     "description": "Set in the fantastic world of long ago Venice, the young Scarlett falls victim to a terrible mystery, which begins with the murder of her companion by a secretive alliance of mighty necromancers. Thus fate takes its inevitable course and threatens to throw the world out of order.",
@@ -423,7 +819,18 @@
     "description": "A LOVE LETTER TO EARLY SPLINTER CELL GAMES You just entered the warehouse through the vent shaft as you hear voices from outside. They know you’re here. Someone must have tipped them off. You continue to stay in the shadows. You shoot out lights, flip off circuit breakers and lockpick doors. You are a silent assassin.",
     "developer": "Explosive Squat Games",
     "publisher": "HypeTrain Digital",
-    "price": "$14.99"
+    "price": "$14.99",
+    "t": {
+      "es": "",
+      "pt-br": "",
+      "de": "",
+      "tr": "",
+      "pl": "",
+      "ru": "ПИСЬМО ЛЮБВИ СТАРЫМ ИГРАМ SPLINTER CELL Вы только что проникли в склад через вентиляционную шахту, как вдруг услышали голоса снаружи, - они знают, что вы здесь. Видимо, кто-то вас услышал. Оставаясь в тенях вы продвигаетесь вперёд, - свет выключаете, лампочки выстреливаете, а запертые двери открываете отмычкой.",
+      "ar": "",
+      "zh": "",
+      "ja": ""
+    }
   },
   "1386468605": {
     "description": "Join Ali Kemal on his fantastic journey on the path of true love! Under the Moon is an indie adventure - riddle game.",
@@ -441,13 +848,35 @@
     "description": "The second title in the UM series is a fully upgraded version of KOF 2002, a masterpiece of the KOF series deserving of a place honor along with KOF ’98. Based on THE NESTS CHRONICLES , this title includes the most characters of any title in KOF history.",
     "developer": "SNK CORPORATION",
     "publisher": "SNK CORPORATION",
-    "price": "$14.99"
+    "price": "$14.99",
+    "t": {
+      "es": "",
+      "pt-br": "",
+      "de": "",
+      "tr": "",
+      "pl": "",
+      "ru": "",
+      "ar": "",
+      "zh": "",
+      "ja": ""
+    }
   },
   "1411626324": {
     "description": "A new kind of RPG awaits you. A story-rich dungeon crawler with innovative real-time combat that lets you pause or slow time. Tactical thinking is essential to succeed. Enter the mysterious Tower of Time and experience the incredible adventures that lie within.",
     "developer": "Event Horizon",
     "publisher": "Event Horizon",
-    "price": "$24.99"
+    "price": "$24.99",
+    "t": {
+      "es": "",
+      "pt-br": "",
+      "de": "Eine neue Art RPG wartet auf dich. Ein storybetonter Dungeon Crawler mit innovativen Echtzeitkämpfen, der dich die Zeit anhalten oder verlangsamen lässt. Ohne taktisches Vorgehen siehst du hier kein Land. Betritt den rätselhaften Tower of Time und erlebe die unglaublichen Abenteuer, die er verbirgt.",
+      "tr": "",
+      "pl": "Nowy rodzaj RPG czeka na ciebie – oto rozbudowana fabularnie eksploracja lochów z innowacyjnym systemem walki w czasie rzeczywistym, który pozwala wstrzymywać i spowalniać czas. Taktyczne myślenie jest tu nieodzowne, aby osiągnąć sukces.",
+      "ru": "Таких ролевых игр вы еще не видели! Перед вами сюжетная игра для любителей изучать подземелья с инновационными боями в реальном времени, а также паузой и возможностью замедления времени. Без продуманной тактики здесь не выжить. Войдите в таинственную Башню времени и примите участие в великолепном приключении.",
+      "ar": "",
+      "zh": "",
+      "ja": ""
+    }
   },
   "1421207615": {
     "description": "Robbo Millennium is required to add Robbo to your library. Robbo must make his way through 56 planets to escape the hostile planetary system where he was treacherously imprisoned. On each planet, a small capsule awaits him, which he can use to travel to the next planet.",
@@ -459,19 +888,52 @@
     "description": "Includes: Worms Revolution, Worms Revolution - Customization Pack, Worms Revolution - Mars Pack, Worms Revolution: Funfair DLC, Worms Revolution: Medieval Tales DLC Worms™ Revolution is another entry in the classic turn-based strategy series to come to the PC, featuring exciting new features and…",
     "developer": "Team17 Digital Ltd.",
     "publisher": "Team17 Digital LTD.",
-    "price": "$23.39"
+    "price": "$23.39",
+    "t": {
+      "es": "",
+      "pt-br": "",
+      "de": "",
+      "tr": "",
+      "pl": "",
+      "ru": "",
+      "ar": "",
+      "zh": "",
+      "ja": ""
+    }
   },
   "1426240474": {
     "description": "Investigate an abandoned trading post, explore its surroundings and solve the terrible mystery it holds. The Whisperer ( Le Murmureur ) is a short story-driven point & click game set in Lower Canada at the beginning of the 19th century. Lower Canada, 1814. A trading post in a remote valley is found abandoned.",
     "developer": "Studio Chien d'Or",
     "publisher": "Studio Chien d'Or",
-    "price": "$4.99"
+    "price": "$4.99",
+    "t": {
+      "es": "",
+      "pt-br": "",
+      "de": "",
+      "tr": "",
+      "pl": "",
+      "ru": "",
+      "ar": "",
+      "zh": "",
+      "ja": ""
+    }
   },
   "1430740172": {
     "description": "It is the year 2034. Beneath the ruins of post-apocalyptic Moscow, in the tunnels of the Metro, the remnants of mankind are besieged by deadly threats from outside – and within. Mutants stalk the catacombs beneath the desolate surface, and hunt amidst the poisoned skies above.",
     "developer": "4A Games",
     "publisher": "Deep Silver",
-    "price": "$19.99"
+    "price": "$19.99",
+    "t": {
+      "es": "Corre el año 2034. Bajo las ruinas de un Moscú posapocalíptico, los últimos vestigios de la humanidad se ven asediados en los túneles del metro por amenazas del exterior... y del interior. Los mutantes acechan en las catacumbas bajo la desolación y cazan bajo los cielos tóxicos de la superficie.",
+      "pt-br": "",
+      "de": "Wir schreiben das Jahr 2034. Unter den Ruinen des postapokalyptischen Moskaus, in den Tunneln der Metro, stehen die Überlebenden der Menschheit tödlichen Bedrohungen von außen und von innen gegenüber. Die Mutanten suchen die Katakomben ebenso heim wie die verwüstete Oberfläche unter dem vergifteten Himmel.",
+      "tr": "",
+      "pl": "Jest rok 2034. Głęboko poniżej ruin postapokaliptycznej Moskwy biegnie sieć tuneli Metra, gdzie resztka ocalałych przedstawicieli rasy ludzkiej walczy o przetrwanie w obliczu śmiertelnego zagrożenia z zewnątrz, jak i od wewnątrz.",
+      "ru": "2034 год. Под руинами постапокалиптической Москвы, в туннелях метро, остатки человечества противостоят смертельной угрозе как извне, так и внутри. Мутанты бродят по катакомбам под пустынной землей и выискивают жертв под ядовитым небом.",
+      "ar": "",
+      "zh": "时间来到2034年。在末日后的莫斯科废墟地底，幸存的人类面临无所不在的生命威胁，这些危险不仅源自外头，也来自内部。 变异怪物在荒凉地表下的墓穴中伺机而动，并在有毒的天空中狩猎。 即使如此，地铁的各个车站城市并未团结一心，反而为了取得一个终极武器，也就是D6军械库中的末日装置而争斗不休。就此爆发的内战可能会让地球上的人类彻底灭绝。 您扮演背负愧疚感但同时也抱持希望的阿尔乔姆，手握决定人类存亡的关键，能在最黑暗的时刻带来最后一线曙光……",
+      "ja": ""
+    }
   },
   "1433928487": {
     "description": "Discover the grim dark universes of Warhammer where there is only war. From Warhammer 40,000 to Warhammer Fantasy and more - discover it all on GOG Warhammer Franchise page . An Incendiary Clash with the Forces of Chaos!",
@@ -489,25 +951,69 @@
     "description": "The Shadow Warrior 2: Bounty Hunt Part 2 content update delivers thirteen thrilling new missions, two spectacular new weapons, and three powerful new perks for Lo Wang and the gang.",
     "developer": "Flying Wild Hog",
     "publisher": "Devolver Digital",
-    "price": "$29.99"
+    "price": "$29.99",
+    "t": {
+      "es": "",
+      "pt-br": "",
+      "de": "Das Update \"The Way of the Wang\" zu Shadow Warrior 2 eröffnet einen neuen Bereich im zentralen Ort des Spiels, der sieben besondere Prüfungen für Lo Wang zum Freischalten und Bewältigen bereithält.",
+      "tr": "",
+      "pl": "Aktualizacja zawartości gry \"Shadow Warrior 2: Bounty Hunt Part 1\" iskrzy od akcji za sprawą 14 nowych, zwariowanych misji, 2 fantastycznych broni i 4 nowych, kuszących perków dla Lo Wanga i gangu.",
+      "ru": "Shadow Warrior 2 Shadow Warrior 2, продолжение неординарного шутера от студии Flying Wild Hog, рассказывает о новых злоключениях бывшего корпоративного сёгуна Ло Вана.",
+      "ar": "",
+      "zh": "影子武士2是Flying wild Hog不落俗套的第一人称射击游戏的惊人进化，故事承接前将军Lo Wang的不幸遭遇。现在，作为苟活在堕落世界边缘的隐居雇佣兵，这位令人敬畏的战士必须再一次动用枪支、剑戟、魔法和智慧，去推翻横行世界、势不可挡的恶魔军团。与四名玩家一起组成联盟共同作战，或是独自一人在程序生成的壮丽风景中完成大胆的任务，收集强大的新武器，盔甲，和神秘的传奇遗物。 距离Lo Wang撕毁他谎话连篇的前老板和影子联盟古神间的盟约已经过去五年了。尽管有着崇高的意图，Lo…",
+      "ja": ""
+    }
   },
   "1434460532": {
     "description": "Dragons, witches, trolls... No one can stop Anna. With her telekinesis, unorthodox use of torture instruments, a knack for improvisation and the help of a shady fox she just makes her way. She communes with the dead, shuts off the local taverns beer supply and gets old ladies behind bars...",
     "developer": "Daedalic Entertainment",
     "publisher": "Daedalic Entertainment",
-    "price": "$19.99"
+    "price": "$19.99",
+    "t": {
+      "es": "",
+      "pt-br": "",
+      "de": "Drachen, Hexen, Trolle - niemand kann Anna aufhalten. Mit Telekinese, Folterwerkzeugen, etwas Improvisationskunst und der Hilfe eines zwielichtigen Fuchses bahnt sie sich ihren Weg. Sie unterhält sich mit Toten, dreht einer Taverne das Bier ab, sperrt alte Damen hinter Gitter …",
+      "tr": "",
+      "pl": "Smoki, wiedźmy, trolle... Nikt nie powstrzyma Anny, która prze naprzód dzięki telekinezie, niekonwencjonalnemu użyciu narzędzi tortur, zdolności improwizacji i pomocy podejrzanego lisa. Anna przestaje z umarłymi, odcina miejscową karczmę od piwa i wsadza staruszki za kratki...",
+      "ru": "Драконы, ведьмы, тролли... Никому не совладать с Анной. Получить свое ей помогают телекинез, нестандартный подход к использованию инструментов для пыток, умение импровизировать и таинственная лиса.",
+      "ar": "",
+      "zh": "",
+      "ja": ""
+    }
   },
   "1435068351": {
     "description": "The world is changing and Tropico is moving with the times - geographical powers rise and fall and the world market is dominated by new players with new demands and offers - and you, as El Presidente, face a whole new set of challenges.",
     "developer": "Haemimont Games",
     "publisher": "Kalypso Media Digital",
-    "price": "$14.99"
+    "price": "$14.99",
+    "t": {
+      "es": "",
+      "pt-br": "",
+      "de": "Die Welt verändert sich und Tropico verändert sich mit - Territorialmächte erheben sich und stürzen, der Weltmarkt wird von neuen Spielern mit neuen Ansprüchen und Angeboten dominiert - und du, als El Presidente, siehst dich einer Reihe neuer Herausforderungen gegenüber.",
+      "tr": "",
+      "pl": "Świat się zmienia, a Tropico zmienia się wraz z nim - regionalne potęgi powstają i upadają, a światowy rynek co i rusz dominują nowi gracze o nowych potrzebach i z nowymi ofertami - i ty, El Presidente, masz przed sobą zupełnie nowe wyzwania.",
+      "ru": "Внимание! В этой игре нет русской локализации. Меняется мир, приходят и уходят империи, свергаются короли, новые игроки на мировых рынках диктуют новые правила игры. Тропико тоже идет в ногу со временем и вам, как Эль-Президенте, предстоят нелегкие времена.",
+      "ar": "",
+      "zh": "",
+      "ja": ""
+    }
   },
   "1436434037": {
     "description": "In 2013 the world was devastated by an apocalyptic event, annihilating almost all mankind and turning the earth’s surface into a poisonous wasteland. A handful of survivors took refuge in the depths of the Moscow underground, and human civilization entered a new Dark Age. The year is 2033.",
     "developer": "4A Games",
     "publisher": "Deep Silver",
-    "price": "$19.99"
+    "price": "$19.99",
+    "t": {
+      "es": "En 2013, el mundo fue devastado por un evento apocalíptico que aniquiló a casi toda la humanidad y convirtió la superficie terrestre en un yermo tóxico. Varios supervivientes se refugiaron en el metro de Moscú y la civilización humana se sumió en una nueva Edad Oscura. Corre el año 2033.",
+      "pt-br": "",
+      "de": "Im Jahr 2013 wurde die Welt von einem apokalyptischen Ereignis vernichtet. Fast die gesamte Menschheit wurde ausgelöscht und die Erdoberfläche ist seitdem eine verstrahlte Giftwüste. Eine Handvoll Überlebender hat in den Tiefen der Moskauer U-Bahn Zuflucht gefunden.",
+      "tr": "",
+      "pl": "W 2013 roku świat, który znamy, spotkała zagłada. Atomowa apokalipsa zmiotła niemal całą ludzkość, zamieniając powierzchnię planety w toksyczne pustkowie. Garstka ocalałych znalazła schronienie głęboko w podziemiach Moskwy, rozpoczynając nową erę w dziejach ludzkiej cywilizacji, Erę Ciemności. I tak nastał rok 2033.",
+      "ru": "В 2013 году мир погрузился в пучину апокалипсиса, который уничтожил почти всё человечество и превратил поверхность Земли в отравленную пустошь. Небольшая группа выживших укрылась в глубинах московского метро, и для человеческой цивилизации начался новый Темный век. Сейчас 2033 год.",
+      "ar": "",
+      "zh": "2013年，末日灾难摧毁了这个世界，几乎消灭了所有人类，并将地球表面变成了充满污染的废土。寥寥可数的幸存者前往莫斯科地底深处避难，人类文明也因此进入新的黑暗时代。 现在，时间来到2033年。整整一代人在地下出生长大，他们那四面楚歌的地铁站城市为了生存而挣扎，不仅要与彼此争斗，还要对抗潜伏在外界的变异怪物。 您扮演的阿尔乔姆诞生于核爆前的最后时日，但从小在地底长大。一桩决定性的事件，让您冒着生命危险展开前往地铁系统核心的任务，您必须警告幸存的人类，一个恐怖的威胁即将降临。 您将在旅程中走遍各处，从地铁线路下被遗忘的幽深墓穴，到地表上的荒凉废墟，而您的行动将决定人类的命运。…",
+      "ja": ""
+    }
   },
   "1436868249": {
     "description": "The Forgotten Realms world of Dungeons & Dragons has been home to many a hero and imagination since its publication, producing adventures and stories to be retold and enjoyed for years to come.",
@@ -519,61 +1025,171 @@
     "description": "Set against the backdrop of a catastrophic thunderstorm raging over New York City, Overclocked explores an archetypical, yet actual condition of mankind: violence. This psychological thriller mixes frightening fictional thriller elements using innovative narrative structures.",
     "developer": "House of Tales",
     "publisher": "THQ Nordic Mobile GmbH",
-    "price": "$14.99"
+    "price": "$14.99",
+    "t": {
+      "es": "",
+      "pt-br": "",
+      "de": "Vor dem Hintergrund eines katastrophalen, über New York City tobenden Gewitters dreht sich in Overclocked alles um eine nur allzu menschliche Sache: Gewalt. Dieser Psychothriller kombiniert furchteinflößende Elemente mithilfe innovativer Erzählstrukturen.",
+      "tr": "",
+      "pl": "Gra \"Overclocked\", której akcja dzieje się w czasie, gdy nad Nowym Jorkiem szaleje katastrofalna nawałnica, bada archetypiczną, acz niezmiennie aktualną cechę ludzi: przemoc. Ten thriller psychologiczny przedstawia przerażające motywy za pomocą innowacyjnej narracji.",
+      "ru": "Игра Overclocked, действие которой разворачивается на фоне страшной грозы, обрушившейся на Нью-Йорк, исследует вечную и в то же время самую актуальную проблему человечества - насилие. Этот психологический хоррор смешивает пугающие художественные элементы, используя самые необычные повествовательные структуры.",
+      "ar": "",
+      "zh": "",
+      "ja": ""
+    }
   },
   "1439487606": {
     "description": "Enter the world of SOMA and face horrors buried deep beneath the ocean waves. Delve through locked terminals and secret documents to uncover the truth behind the chaos. Seek out the last remaining inhabitants and take part in the events that will ultimately shape the fate of the station.",
     "developer": "Frictional Games",
     "publisher": "Frictional Games",
-    "price": "$29.99"
+    "price": "$29.99",
+    "t": {
+      "es": "",
+      "pt-br": "",
+      "de": "Betritt die Welt von SOMA und stell dich ihren tief unter der Meeresoberfläche verborgenen Schrecken. Dringe in gesperrte Terminals ein und wühl dich durch geheime Dokumente, um die Wahrheit hinter dem Chaos aufzudecken.",
+      "tr": "",
+      "pl": "",
+      "ru": "Спуститесь в мир SOMA и столкнитесь лицом к лицу с ужасом, что таится в глубинах океана. Вам придётся покопаться в документах и взломать не один компьютер, чтобы узнать правду, стоящую за царящим там хаосом. Найдите уцелевших обитателей и примите участие в событиях, которые определят будущее станции.",
+      "ar": "",
+      "zh": "",
+      "ja": ""
+    }
   },
   "1440133968": {
     "description": "A research spaceship reaches an abandoned planet. Nothing is what it seems here and the situation quickly slips out of control. Can the crew manage to survive and get back home? SYMMETRY is a survival management game set in a retro- futuristic, sci-fi universe.",
     "developer": "Sleepless Clinic",
     "publisher": "IMGN.PRO",
-    "price": "$11.99"
+    "price": "$11.99",
+    "t": {
+      "es": "",
+      "pt-br": "",
+      "de": "Ein Forschungsraumschiff erreicht einen verlassenen Planeten. Hier ist nichts, wie es scheint, und die Situation gerät rasant außer Kontrolle. Kann die Besatzung überleben und nach Hause zurückkehren? SYMMETRY ist ein Survival-Managementspiel, das in einem retrofuturistischen Science-Fiction-Universum spielt.",
+      "tr": "",
+      "pl": "Badawczy statek kosmiczny dociera na opuszczoną planetę. Nic nie jest takim, jakim się wydaje, a sytuacja szybko wymyka się spod kontroli. Czy załoga zdoła przetrwać i wrócić do domu? SYMMETRY to survivalowa gra symulacyjna, której akcja toczy się w futurystycznym retro świecie science-fiction.",
+      "ru": "Едва исследовательский корабль совершает посадку на дальней планете, как ситуация полностью выходит из-под контроля. Удастся ли членам экипажа выжить и вернуться домой? SYMMETRY — это научно-фантастическая игра на выживание.",
+      "ar": "",
+      "zh": "一艘科研太空船来到了一颗被遗弃的星球，这里的一切都和表面上看起来的不太一样。事态很快就失控了。船员们能在这里生存下来，并安全返航吗？ SYMMETRY 是一款复古未来风格和科幻场景下的生存管理游戏。你的主要目标是管理飞船上的幸存者，并帮助他们经受住荒芜的环境、极冷的气候，最终修复太空船并逃离这颗星球。暗藏玄机的旁白、磅礴的音乐和优秀的美术，营造出艰苦而神秘的游戏氛围。…",
+      "ja": ""
+    }
   },
   "1441974651": {
     "description": "Build and manage a Maximum Security Prison. As the sun casts it’s early morning rays on a beautiful patch of countryside the clock starts ticking. You’ve got to crack on and build a holding cell to detain the job-lot of maximum security prisoners that are trundling to your future prison on their yellow bus.",
     "developer": "Introversion Software",
     "publisher": "Paradox Interactive",
-    "price": "$29.99"
+    "price": "$29.99",
+    "t": {
+      "es": "",
+      "pt-br": "",
+      "de": "Baue und verwalte ein Hochsicherheitsgefängnis. Die Uhr läuft, sobald die ersten Strahlen der Morgensonne auf das schöne Stückchen Land fallen. Du musst eine Zelle für die Hochsicherheitsgefangenen bauen, die in ihrem gelben Bus auf dem Weg zu deinem zukünftigen Gefängnis sind.",
+      "tr": "",
+      "pl": "Zbuduj więzienie o zaostrzonym rygorze i zarządzaj nim. Gdy pierwsze promienie słońca padną na piękny skrawek ziemi na prowincji, zegar zacznie odmierzać czas. Musisz prędko zbudować celę przejściową, by mieć gdzie zamknąć gromadę groźnych więźniów, jadących do twojego więzienia żółtym autobusem.",
+      "ru": "Постройте и обустройте вашу личную тюрьму строгого режима! Каждый восход солнца сопровождается нервным тиканькем таймера: вам нужно успеть возвести бараки с достаточным количеством мест для ваших \"постояльцев\", которые уже ждут у ворот в комфортабельном желтом автобусе.",
+      "ar": "",
+      "zh": "建造并管理一座最高防备的监狱。当清晨的阳光洒落在这片美丽的郊野之地，时钟开始发出滴答滴答的声音，你得抓紧时间建造羁押室，因为成批的最高防备囚犯正由黄色大巴运送到你即将建成的监狱。当工人们砌好羁押室的最后一块砖时，你不能让他们有片刻休息，必须立刻开始建造第一间合适的牢房来关押接收的囚犯。一旦他们都有了各自休息的地方，乐趣才真正开始。你要建造食堂、医务室和保安室，噢，别忘了还要建厕所，否则就要臭气熏天了。不过，要不要建一个健身区？或者单人禁闭室？或者行刑室？ 《监狱建筑师》（Prison Architect）的设计灵感源自《地下城守护者》（Dungeon Keeper）、《矮人要塞》（Dwarf…",
+      "ja": ""
+    }
   },
   "1442285576": {
     "description": "“An ancient proverb warns: ‘Never trust a demon, for betrayal is their very blood’. Yet the Sura, the great ogres of the Wastes, have a different saying: ‘A demon honours its pact’. Perhaps when the race of men looks into the eyes of hell, they see their own darkness reflected…”",
     "developer": "Games Farm",
     "publisher": "Kalypso Media Digital",
-    "price": "$29.99"
+    "price": "$29.99",
+    "t": {
+      "es": "",
+      "pt-br": "",
+      "de": "„Ein altes Sprichwort sagt: ‚Traue keinem Dämon, denn Verrat ist seine Natur.‘ Die Sura, die mächtigen Oger des Ödlandes, haben eine andere Redensart: ‚Ein Dämon ehrt seinen Pakt.‘ Vielleicht sieht die Menschheit, wenn sie in die Augen der Hölle blickt, das Dunkel, das ihr selbst innewohnt ...”",
+      "tr": "",
+      "pl": "",
+      "ru": "«Древнее изречение предупреждает нас: \"Не доверяй демону, ибо предательство у него в крови\". Сура, великаны Пустыни, говорят иначе: \"Демон всегда держит свое слово\". Быть может, когда люди глядят в очи адских созданий, они видят отраженную тьму своих собственных душ…",
+      "ar": "",
+      "zh": "“古话有云：勿信恶魔，背叛其血”。 但是废土中的苏拉食人魔们有另一句古话：“恶魔从不背叛契约”。也许人们在凝视地狱之眼时，看到的是自己黑暗的倒影...”",
+      "ja": ""
+    }
   },
   "1443606025": {
     "description": "Discover the grim dark universes of Warhammer where there is only war. From Warhammer 40,000 to Warhammer Fantasy and more - discover it all on GOG Warhammer Franchise page . Lead the Powerful Eldar Warriors in a Desperate Struggle for Survival!",
     "developer": "DreamForge Intertainment",
     "publisher": "GOG",
-    "price": "$5.99"
+    "price": "$5.99",
+    "t": {
+      "es": "",
+      "pt-br": "",
+      "de": "",
+      "tr": "",
+      "pl": "",
+      "ru": "",
+      "ar": "",
+      "zh": "",
+      "ja": ""
+    }
   },
   "1444308510": {
     "description": "Hammerting is a vertical dwarven mining colony sim with RPG elements. Manage a clan of colourful Dwarves, establish an epic mining operation, craft legendary swords and delve deep for greater glory, riches... and danger.",
     "developer": "Warpzone Studios",
     "publisher": "Team17 Digital LTD.",
-    "price": "$24.99"
+    "price": "$24.99",
+    "t": {
+      "es": "",
+      "pt-br": "",
+      "de": "Hammerting ist eine vertikale Zwergenbergbaukolonie-Sim mit RPG-Elementen. Führe einen Klan bunt zusammengewürfelter Zwerge, etabliere einen epischen Bergwerksbetrieb, fertige legendäre Schwerter und grabe tiefer für mehr Ruhm, Reichtum und … Gefahr.",
+      "tr": "",
+      "pl": "Hammerting to pionowy symulator krasnoludzkiej kolonii górniczej z elementami RPG. Zarządzaj klanem barwnych krasnoludów, rozwiń ogromną operację górniczą, twórz legendarne miecze i przemierzaj coraz większe głębiny, gdzie czeka Cię chwała, bogactwo... i niebezpieczeństwo.",
+      "ru": "Hammerting — это вертикальный симулятор гномьей шахтерской колонии с элементами RPG. Управляйте кланом забавных гномов, затевайте эпические шахтерские проекты, куйте легендарные мечи и закапывайтесь как можно глубже, чтобы найти славу, богатства... И опасности. На поверхности бушует война.",
+      "ar": "",
+      "zh": "《Hammerting》是一个带有角色扮演要素的纵向矮人采矿殖民地模拟游戏。 您将管理由各色矮人组成的部落，建立起史诗般的采矿作业，打造传奇宝剑，深入地下寻求更大的荣耀、财富...",
+      "ja": ""
+    }
   },
   "1447412730": {
     "description": "Iratus: Wrath of the Necromancer DLC is now available! In Iratus you find yourself fighting for the forces of darkness in the role of the titular necromancer—Iratus, recently freed from his millennia-long imprisonment.",
     "developer": "Unfrozen",
     "publisher": "Daedalic Entertainment",
-    "price": "$29.99"
+    "price": "$29.99",
+    "t": {
+      "es": "In Iratus you find yourself fighting for the forces of darkness in the role of the titular necromancer—Iratus, recently freed from his millennia-long imprisonment. You control an obedient army of the living dead, with skeletons, zombies, banshees and many other unliving warriors.",
+      "pt-br": "",
+      "de": "",
+      "tr": "",
+      "pl": "Iratus: Wrath of the Necromancer DLC is now available! W grze Iratus walczysz po stronie sił ciemności, wcielając się w tytułowego nekromantę Iratusa, który był uwięziony przez tysiące lat, lecz niedawno został uwolniony.",
+      "ru": "Iratus: Wrath of the Necromancer DLC is now available! В игре Iratus вы возглавите армию тьмы, взяв на себя роль могущественного некроманта Иратуса, недавно освободившегося из тысячелетнего заключения. В вашей власти окажется покорная армия живых мертвецов: скелеты, зомби, банши и прочая нежить.",
+      "ar": "",
+      "zh": "Iratus: Wrath of the Necromancer DLC is now available!",
+      "ja": "In Iratus you find yourself fighting for the forces of darkness in the role of the titular necromancer—Iratus, recently freed from his millennia-long imprisonment. You control an obedient army of the living dead, with skeletons, zombies, banshees and many other unliving warriors."
+    }
   },
   "1451215361": {
     "description": "Every citizen of our great State dreams of working at the Prime Ministry! You are lucky, intern – your dream has come true! While you are at the bottom of the career ladder, that is more than many of your fellow citizens will ever achieve! Have you already decided what you're going to become?",
     "developer": "Warm Lamp Games",
     "publisher": "Alawar",
-    "price": "$17.99"
+    "price": "$17.99",
+    "t": {
+      "es": "",
+      "pt-br": "",
+      "de": "",
+      "tr": "",
+      "pl": "",
+      "ru": "Работать в Министерстве – мечта любого гражданина нашей великой Страны! Ты счастливчик, стажер – твоя мечта только что стала реальностью! Сейчас ты стоишь на низшей ступени карьерной лестницы, но это УЖЕ больше, чем всё, чего ты смог бы добиться в обычной жизни! Ты уже решил, кем ты станешь?",
+      "ar": "",
+      "zh": "在政府部门工作，这是我们伟大国家的每一位市民的梦想！ 你相当幸运，实习生 ！ 你的梦想已经实现了！虽然你仍处于政府部门的最底层，但你已经胜过大多数普通群众，毕竟他们穷尽一生也不能得到这么多！ 你已经决定要成为怎样的人了吗？ 你会成为最勤劳、负责的政府职员吗？那样我们的伟大领袖将亲自授予您勋章。 或许你是一位强硬的野心家，你已准备好消灭所有阻碍你坐上总理宝座的人？ 还是说，你的目的完全不是这样？你只是一个被指派到这里傀儡？如果是这样，谁派你来的？为什么？ 无论如何，你现在已是政府部门的一员！从此刻起，这些墙外的任何人都没有支配你的权利！你可以自己选择自己的未来！ 那么，你要去做什么?",
+      "ja": ""
+    }
   },
   "1452682147": {
     "description": "War rages on. During an air raid, 16 year old Noah and his little sister Renie seek shelter in a bunker. There, not only are they protected from the deadly bombardment, but are also at the crossroads of a world between life and death: Silence.",
     "developer": "Daedalic Entertainment",
     "publisher": "Daedalic Entertainment",
-    "price": "$19.99"
+    "price": "$19.99",
+    "t": {
+      "es": "",
+      "pt-br": "",
+      "de": "Der Krieg wütet weiter. Während eines Luftangriffs suchen der 16-jährige Noah und seine kleine Schwester Renie Schutz in einem Bunker. Dort sind sie zwar vor den tödlichen Bombenangriffen geschützt, finden sich aber auch am Scheideweg zwischen Leben und Tod wieder: Silence.",
+      "tr": "",
+      "pl": "Trwa wojna. Podczas nalotu 16-letni Noah i jego młodsza siostra Renie szukają schronienia w bunkrze. Znajdują w nim nie tylko kryjówkę przed zabójczym bombardowaniem, ale również rozdroże pomiędzy życiem i śmiercią: Silence.",
+      "ru": "Идет война. Шестнадцатилетний Ной с младшей сестрой Рени укрываются в убежище во время воздушного налета. Спасаясь от бомб, они оказываются на границе между жизнью и смертью – в Безмолвном мире. Сестра Ноя теряется, а он отправляется на ее поиски в этой чарующей, но опасной идиллии.",
+      "ar": "",
+      "zh": "战争肆虐。在一场空袭中，16岁的诺亚（Noah）和他的小妹睿尼（Renie）来到地堡中避难。在那里，他们躲过了致命的轰炸，却也恰巧却也进入了生与死的交叉世界：沉默。当诺亚的妹妹迷失在沉默之中，他不得不冒险进入这个看似美好却危险重重的世界去寻找她。 然而， 沉默 也正遭受着它自己的战争与苦难。黑暗生物在城镇出没，蹂躏着这个位于世界夹缝之间的、曾经平静安宁的地方。只有一小拨反抗者在奋起抵抗不断逼近的威胁。现在，轮到这对兄妹从即将到来的末日中拯救沉默和它的奇幻居民，从而拯救他们自己的性命。…",
+      "ja": ""
+    }
   },
   "1452983471": {
     "description": "The free demo version of Steel Rats™ is available on GOG.com. You can download it here Wreck and ride in a visceral and ground-breaking evolution of the 2.5D action arcade genre, fusing destructive, octane-fuelled, motorbike combat and death-defying stunt gameplay, set in a visually stylised retro future world.",
@@ -591,7 +1207,18 @@
     "description": "Embark on an all-new adventure with Shantae, the hair-whipping belly dancing genie. After losing her magic, Shantae teams up with the nefarious pirate Risky Boots in order to save Sequin Land from a curse. As a pirate, Shantae gains new weapons to advance her quest, slay monsters, battle epic bosses…",
     "developer": "Wayforward Technologies",
     "publisher": "Wayforward Technologies",
-    "price": "$19.99"
+    "price": "$19.99",
+    "t": {
+      "es": "",
+      "pt-br": "",
+      "de": "Mach dich auf in ein brandneues Abenteuer mit Shantae, der haarpeitschenden bauchtanzenden Djinn. Nachdem sie ihre Magie verloren hat, muss Shantae sich mit der berüchtigten Piratin Risky Boots verbünden, um das Sequin Land von einem Fluch zu befreien.",
+      "tr": "",
+      "pl": "",
+      "ru": "Внимание! В этой игре нет русской локализации. Отправляйтесь в совершенно новое путешествие с Шантэ, использующей в бою собственные волосы и танец живота. Лишившись своей магии, Шантэ объединяется с подлой пираткой Риски Бутс, чтобы спасти мир Секвин от проклятия.",
+      "ar": "",
+      "zh": "",
+      "ja": ""
+    }
   },
   "1457519353": {
     "description": "Oxenfree is a supernatural thriller about a group of friends who unwittingly open a ghostly rift. Play as Alex, a bright, rebellious teenager who brings her new stepbrother Jonas to an overnight party on an old military island.",
@@ -615,19 +1242,52 @@
     "description": "Hellpoint is a dark and challenging action RPG set in a heavily atmospheric sci-fi universe where the line between science and occultism is blurred. Once a pinnacle of human achievement, the Irid Novo space station has fallen.",
     "developer": "Cradle Games",
     "publisher": "tinyBuild",
-    "price": "$34.99"
+    "price": "$34.99",
+    "t": {
+      "es": "",
+      "pt-br": "",
+      "de": "Hellpoint ist ein düsteres und anspruchsvolles Action-RPG, das in einem atmosphärisch außergewöhnlich dichten Scifi-Universum spielt, in dem die Grenzen zwischen Wissenschaft und Okkultismus verschwimmen.",
+      "tr": "",
+      "pl": "Hellpoint to mroczne RPG akcji rozgrywające się w klimatycznej atmosferze sci-fi, w której linia pomiędzy nauką i okultyzmem jest niezwykle cienka.",
+      "ru": "Hellpoint — непростая Action RPG, действие которой происходит в мрачной фантастической вселенной, где стерта грань между наукой и оккультизмом. Станция Ирид Ново, великолепный памятник достижениям человечества, теперь заброшена. Ею завладели дикие монстры из других измерений — и злокозненные комические боги.",
+      "ar": "",
+      "zh": "《Hellpoint》是一款黑暗且极具挑战性的动作 RPG，设置在一个气氛十足的科幻宇宙中，在那里，科学与神秘之间的界限并不明确。 新彩虹眼空间站曾经是人类成就的辉煌巅峰，现在却已毁灭，完全被邪恶的跨维度实体所占领，被邪恶的宇宙之神的意愿所支配。 你是神秘的创造者所精心制造出来的，被派去调查新彩虹眼，试图查明一系列邪恶的事件，它们导致了人称“大融合”的奇怪事件。 新彩虹眼空间站是一个彼此联系的庞大建筑，充满了隐藏的捷径、大量的秘密，秘密中还包含着其他秘密——这一切都等你来探索。在你的旅程中有许许多多的道路，当你深入到空间站最黑暗的角落时，你会越加恐惧颤抖。…",
+      "ja": ""
+    }
   },
   "1541701876": {
     "description": "New and Improved Deluxe Edition Includes: Artbook Soundtrack Rocket Star Corporation DLC In a near future ravaged by wars, corrupt regimes and devastating pollution, influential corporations have created the Genesis program in a last-ditch attempt to save humanity.",
     "developer": "Radiation Blue",
     "publisher": "Team17 Digital LTD.",
-    "price": "$29.99"
+    "price": "$29.99",
+    "t": {
+      "es": "",
+      "pt-br": "",
+      "de": "New and Improved Die Deluxe Edition enthält: Artbook Soundtrack Rocket Star Corporation DLC In der nahen Zukunft, die durch Kriege, korrupte Regimes und verheerende Umweltverschmutzung geprägt ist, haben einflussreiche Unternehmen in einem letzten verzweifelten Versuch zur Rettung der Menschheit das…",
+      "tr": "",
+      "pl": "New and Improved W Deluxe Edition: Album z grafikami Ścieżka dźwiękowa Zawartość do pobrania Rocket Star Corporation Niedaleka przyszłość: świat jest opanowany przez wojny i skorumpowane rządy, a Ziemia umiera pod wpływem zanieczyszczenia.",
+      "ru": "New and Improved В издание Deluxe входит: Альбом с иллюстрациями Саундтрек Дополнение Rocket Star Corporation В недалеком будущем мир изнывает от войн, коррупции и ужасной экологии, поэтому влиятельные корпорации разработали программу Genesis в отчаянной попытке спасти человечество.",
+      "ar": "",
+      "zh": "New and Improved 《Deluxe Edition》包括： 美术设定集 原声带 《Rocket Star Corporation》可下载内容 在惨遭战争、腐败政权以及毁灭性污染破坏的近未来，几家赫赫有名的公司联合创办了Genesis项目，作为拯救人类的最后一搏。 作为Genesis星舰的船长，您将驾驶飞船进入未知空间执行终极任务。建造并管理一架太空船，收集资源，应对恐怖的外星侵染，克隆生物并探索随机生成的广阔宇宙。 《Genesis Alpha…",
+      "ja": ""
+    }
   },
   "1544460195": {
     "description": "DAYMARE: 1998 is a third-person survival horror with hardcore survival mechanics and hard to kill enemies. It requires a strategical approach to combat and puzzles and offers a multi-character point of view on the story, revealing a deep and obscure lore.",
     "developer": "Invader Studios",
     "publisher": "Destructive Creations",
-    "price": "$29.99"
+    "price": "$29.99",
+    "t": {
+      "es": "",
+      "pt-br": "",
+      "de": "DAYMARE: 1998 ist ein Third-Person-Survival-Horrorspiel mit Hardcore-Survival-Mechaniken und hartnäckigen Feinden. Eine strategische Vorgehensweise ist nötig, um die Kämpfe zu überstehen und die Rätsel zu lösen.",
+      "tr": "",
+      "pl": "",
+      "ru": "DAYMARE: 1998 – это хоррор-игра на выживание от третьего лица со сверхсложной механикой выживания и живучими врагами. Она требует стратегического подхода к боям и головоломкам и предлагает посмотреть на историю глазами трех персонажей, чтобы узнать о глубоком и темном мире игры.",
+      "ar": "",
+      "zh": "《DAYMARE:1998》是一款第三视角生存类恐怖游戏，含残酷的生存机制与难以消灭的敌人。玩家需要用策略来赢得战斗，揭开谜题，通过不同角色的视角体验故事，揭开隐藏的真相。 故事背景设在某秘密研究机构。在致命化学武器泄露后，特别行动队开始调查事件。然而，一切或许并非武器泄露那样简单。玩家将通过铁血军人、直升机驾驶员、森林巡逻兵这三个角色，见证到让宁静小镇成为死城，镇上居民变成嗜血狂魔的一系列事件。在寻找线索与证据，揭开事件谜团之前，首先要消灭敌人。极端情况下资源匮乏，必须留意你的物资！梦魇成为现实，任何事都可能发生……",
+      "ja": ""
+    }
   },
   "1559996859": {
     "description": "This game is also included in: Retro First Friday Collection #2 bundle. The legendary Phantom of the Opera has returned! As Inspector Raoul Montand, you are the only one who can pursue the Red Death into the past and prevent him from terrorizing the present.",
@@ -645,19 +1305,52 @@
     "description": "Book of Demons is a Hack & Slash Deck-building hybrid in which YOU decide the length of quests. Wield magic cards instead of weapons and slay the armies of darkness in the dungeons below the Old Cathedral. Save the terror-stricken Paperverse from the clutches of the Archdemon himself!",
     "developer": "Thing Trunk",
     "publisher": "Thing Trunk",
-    "price": "$24.99"
+    "price": "$24.99",
+    "t": {
+      "es": "Book of Demons is hack & slash distilled to its purest form. Devilishly charming and fun as hell. Slay the armies of darkness in the dungeons below the Old Cathedral and save the terror-stricken Paperverse from the clutches of the Archdemon himself.",
+      "pt-br": "",
+      "de": "Book of Demons ist ein Hack & Slay Deckbau Hybrid, in dem DU die Länge deiner Quests bestimmst. Führe magische Karten anstatt von Waffen in den Kampf gegen die Armeen der Dunkelheit in den Verliesen unterhalb der alten Kathedrale.",
+      "tr": "",
+      "pl": "Book of Demons to oparta na kartach gra hack & slash, gdzie samemu decydujesz o długości swoich przygód. Zamiast mieczem, walcz kartami i pokonaj przerażające armie ciemności w podziemiach pod Starą Katedrą. Wydrzyj zastraszone Papierowersum ze szponów samego Arcydemona!",
+      "ru": "Book of Demons это гибрид Hack & slash и карточной игры, в котором ТЫ опредяеляешь длительность игры. Возьми в руки магические карты вместо обычного оружия и уничтожай армии тьмы в подземельях под Старым Собором. Спаси охваченную ужасом Бумажную Вселенную из когтей самого Архидемона.",
+      "ar": "",
+      "zh": "“恶魔之书” 是最纯粹的劈砍游戏。 超级诱人，乐趣无穷。 在古老的大教堂的地下城里，诛杀黑暗军队；从大恶魔手里拯救惊慌失措的纸质宇宙。“恶魔之书”是 回归游戏 -受早期电脑游戏黄金时代启发的一系列原创中核游戏的第一部。 自定任务长度!",
+      "ja": "Book of Demons is hack & slash distilled to its purest form. Devilishly charming and fun as hell. Slay the armies of darkness in the dungeons below the Old Cathedral and save the terror-stricken Paperverse from the clutches of the Archdemon himself."
+    }
   },
   "1582025844": {
     "description": "Includes The Awakening, Wrath of the Sea and Rat Tales & More DLCs Save files are not compatible with the most recent 2.1400.",
     "developer": "MuHa Games",
     "publisher": "MuHa Games",
-    "price": "$24.99"
+    "price": "$24.99",
+    "t": {
+      "es": "",
+      "pt-br": "",
+      "de": "",
+      "tr": "",
+      "pl": "",
+      "ru": "",
+      "ar": "",
+      "zh": "",
+      "ja": ""
+    }
   },
   "1593637735": {
     "description": "South of the Circle is an emotional narrative experience with a deep multi-layered cinematic story. The main plot asks questions about the consequences of life choices, of pursuing either career or true love, manoeuvring between now and the past.",
     "developer": "State of Play Games",
     "publisher": "11 bit studios",
-    "price": "$12.99"
+    "price": "$12.99",
+    "t": {
+      "es": "",
+      "pt-br": "",
+      "de": "South of the Circle ist eine emotionale Erzählung mit einer tiefgründigen, vielschichtigen filmischen Geschichte. Die Haupthandlung stellt Fragen über die Konsequenzen von Lebensentscheidungen, über das Streben nach Karriere oder nach wahrer Liebe, über das Manövrieren zwischen Gegenwart und Vergangenheit.",
+      "tr": "",
+      "pl": "South of the Circle to emocjonalne, narracyjne doświadczenie z wielowarstwową, filmową historią. Manewrująca między teraźniejszością i przeszłością fabuła traktuje o pogoni za karierą i prawdziwą miłością oraz stawia pytania o konsekwencje życiowych wyborów.",
+      "ru": "South of the Circle — эмоциональная игра с глубоким многослойным кинематографическим сюжетом. Она ставит вопросы о последствиях жизненного выбора, о столкновении карьеры и любви, о попытках лавировать между настоящим и прошлым.",
+      "ar": "",
+      "zh": "《极圈以南》 将以多层次的电影化叙事体验来讲述一段动人心弦的故事。《极圈以南》中的主线剧情将在过去与现在之间来回穿插，不断抛出引人深思的质问：人生选择的后果以及真爱与职业生涯之间的抉择。玩家将扮演在冷战时期的南极遭遇飞机失事事件的剑桥学者披得。在寻求帮助的道路上，他将回忆起自己的过去，并思考权利的威压与个人的野心是怎么将自己一步步带入这个必须逃脱的困境。随着披得与自己的同事克拉拉之间爱意萌生，他渐渐意识到了当初许下诺言的承重。就像是儿时的回忆，不经意间的承诺也将陪伴我们一生。 匠心打造，电影味十足 由揽获英国电影和电视艺术学院（BAFTA）大奖的工作室State of Play创作 ，…",
+      "ja": ""
+    }
   },
   "1600722961": {
     "description": "Caveblazers is an action focused platformer roguelike set in a fantasy world. Each game is unique with procedurally generated levels to explore and a massive amount of items, weapons and equipment to discover. The game takes place in a recently discovered cave, said to hold \"unimaginable power\".",
@@ -669,19 +1362,52 @@
     "description": "Japan – Edo Period; 1620. Five highly specialized assassins fight for the Shogun in his war against conspiracy and rebellion. Take control of this deadly team and sneak through the shadows between dozens of enemies.",
     "developer": "Mimimi Productions",
     "publisher": "Daedalic Entertainment",
-    "price": "$39.99"
+    "price": "$39.99",
+    "t": {
+      "es": "",
+      "pt-br": "",
+      "de": "Japan, Edo-Zeit, 1620. Fünf talentierte und spezialisierte Assassinen kämpfen für den Shogun in seinem Krieg gegen Verschwörung und Rebellion. Befehlige dieses todbringende Team und schleiche dich durch die Schatten an nichtsahnenden Gegnern vorbei.",
+      "tr": "",
+      "pl": "Japonia, okres Edo, rok 1620. Pięciu bardzo uzdolnionych zabójców walczy dla szoguna w wojnie z konspiracją i rebelią. Przejmij kontrolę nad tą śmiercionośną drużyną i skradaj się w cieniu między dziesiątkami wrogów.",
+      "ru": "Япония – период Эдо; 1620 год. Пять отточивших свои навыки до совершенства убийц сражаются на стороне сегуна в его войне с мятежниками и заговорщиками. Встаньте во главе этого смертоносного отряда и проведите его сквозь тени мимо вражеских армий.",
+      "ar": "",
+      "zh": "日本江户时代，1620年。五位本领高超的刺客为幕府将军而战，揭穿阴谋，平息叛乱。掌控这支致命的团队，如同影子般深入敌后展开秘密行动。不管是潜入重兵把守的城池、白雪皑皑的山间寺院还是隐秘的林间营地，都要认真规划自己的行动策略。设置陷阱、毒杀你的敌人，或完全避免冲突，全看你的选择！ 在游戏中控制五个截然不同的角色，每个角色既有独门绝技，也有明显的弱点 只要你愿意去挖掘，消灭敌人的方法数不胜数 仔细规划你的行动，一丝不苟地执行 在敌众我寡的情况下完成看似不可能完成的挑战 在屋顶间跳跃，攀爬大型建筑，从高处向敌人发起出其不意的攻击 提供三个难度等级，玩家可以选择适合自己技术的游戏难度 探索日本江户时期古老而优美的场景",
+      "ja": ""
+    }
   },
   "1604634952": {
     "description": "Discover the grim dark universes of Warhammer where there is only war. From Warhammer 40,000 to Warhammer Fantasy and more - discover it all on GOG Warhammer Franchise page . Gladius Prime was known to Imperial scholars as a planet of archeological interest.",
     "developer": "Proxy Studios",
     "publisher": "Slitherine Ltd.",
-    "price": "$39.99"
+    "price": "$39.99",
+    "t": {
+      "es": "",
+      "pt-br": "",
+      "de": "",
+      "tr": "",
+      "pl": "",
+      "ru": "",
+      "ar": "",
+      "zh": "",
+      "ja": ""
+    }
   },
   "1624842776": {
     "description": "This game includes Teleglitch: Die More Edition and Teleglitch: Guns and Tunes DLC In a cold, dark future dominated by mega-corporations, a small lonely planet on the edge of habitable space is the site of a shadowy research facility specializing in necrotic tissue reactivation.",
     "developer": "Test3 Projects",
     "publisher": "Paradox Interactive",
-    "price": "$12.99"
+    "price": "$12.99",
+    "t": {
+      "es": "",
+      "pt-br": "",
+      "de": "",
+      "tr": "",
+      "pl": "",
+      "ru": "",
+      "ar": "",
+      "zh": "",
+      "ja": ""
+    }
   },
   "1625340469": {
     "description": "The Circle Empires universe is made of interconnected circles, each containing loot to plunder and foes to defeat. You are the god-like leader of your tiny kingdom, hungry for power. Use your skills to hunt down increasingly powerful enemies and expand your empire.",
@@ -693,13 +1419,35 @@
     "description": "In a grim dystopian future, where mankind has scattered across the galaxy and the human society has split into two distinct classes, you are a poor stateless outcast forced to live off scraps from derelict alien stations and ships in the outer space, yet you dream of becoming a privileged citizen…",
     "developer": "Snowhound Games",
     "publisher": "Fulqrum Publishing",
-    "price": "$19.99"
+    "price": "$19.99",
+    "t": {
+      "es": "",
+      "pt-br": "",
+      "de": "In einer düsteren dystopischen Zukunft, in der sich die Menschheit in der gesamten Galaxie ausgebreitet und sich in eine Zweiklassengesellschaft aufgeteilt hat, stehst du als armer Ausgestoßener da, der dazu gezwungen ist, vom Schrott verlassener Alienstationen und –schiffe im All zu leben.",
+      "tr": "",
+      "pl": "W ponurej dystopijnej przyszłości ludzkość zasiedliła galaktykę, a społeczeństwo rozszczepiło się na dwie kasty. Jesteś ubogim bezpaństwowym wyrzutkiem, który utrzymuje się ze śmieci znajdowanych na opuszczonych stacjach i statkach kosmicznych obcych ras.",
+      "ru": "В далеком будущем человечество рассеялось по просторам галактики, а общество оказалось расколото на два класса.",
+      "ar": "",
+      "zh": "在压抑的反乌托邦式未来世界中，人类分散居住于银河各处，人类社会分裂为两个截然不同的阶层。你作为一个经济贫穷、身份黑户的流浪者被迫在废弃的外星空间站和飞船中拾荒度日。但你却梦想着成为一个地位显赫的公民，居住在移居星球的表面之上，享受自然新鲜的空气、食物和水。在宇宙深空某处有一艘传说中的外星飞船，你将它视为获得公民身份、在宜居星球享受舒适生活的通行证。…",
+      "ja": ""
+    }
   },
   "1663581818": {
     "description": "When mind and machine become one – what will remain of humanity? Berlin, 2048 – The world is on the brink. Lack of resources, illnesses caused by polluted air and water, crime on the rise, war. Governments and companies promise remedies through technological progress.",
     "developer": "Daedalic Entertainment",
     "publisher": "Daedalic Entertainment",
-    "price": "$19.99"
+    "price": "$19.99",
+    "t": {
+      "es": "",
+      "pt-br": "",
+      "de": "State of Mind ist ein futuristischer Thriller, der in die Abgründe des Transhumanismus hinabsteigt. Das Spiel erforscht Trennung und Wiedervereinigung in einer Welt, die zwischen einer dystopischen Realität und einer utopischen virtuellen Zukunft schwebt.",
+      "tr": "",
+      "pl": "Gdy umysł połączy się z maszyną, co stanie się z ludzkością? Berlin, 2048 r. – Świat jest na krawędzi. Brak surowców, choroby wywołane przez zanieczyszczone powietrze i wodę, wzrost przestępczości, wojna. Rządy oraz korporacje składają obietnice ratunku poprzez postęp technologiczny.",
+      "ru": "State of Mind – футуристический триллер на тему трансгуманизма. В игре также затрагиваются темы разделения и воссоединения в мире, где кошмарная действительность составляет разительный контраст с утопией виртуального будущего.",
+      "ar": "",
+      "zh": "当思维和机器成为一体时——人类还剩下什么？ 柏林，2048 年——世界濒临崩溃。资源匮乏，污染的空气和水引起疾病，犯罪率上升，战争。政府和公司承诺通过技术进步来进行补救。无人机和人形机器人取代了公共部门的人类，一切都相互关联，监控无所不在。 理查德·诺兰是公开批评这一发展的少数记者之一。 发生了一起爆炸后，理查德在医院里醒来，发现他的妻儿已经神秘地消失，他意识到：在反乌托邦现实与数字乌托邦之间，与之相抗衡的人类救赎思想风暴中，他和他的家人已不再仅仅是旁观者。相反，他们发现自己处于风暴的中心。…",
+      "ja": ""
+    }
   },
   "1666688320": {
     "description": "Your serene fairytale sanctuary Welcome to a world where charming classic isometric design meets undisturbed relaxation. Experience a lovely adventuring RPG where failure, death, and frustration simply do not exist. This game serves as a stress-free sanctuary—the perfect retreat to unwind after a long, demanding day.",
@@ -717,13 +1465,35 @@
     "description": "Oaken DEMO is available here The world of Oaken is a mythical place, existing in a not easily defined space and time. It is stretched among the branches of the Great Oak. Its inhabitants are spirits that listen to the same voice, called the Oak Song.",
     "developer": "Laki Studios",
     "publisher": "Goblinz Publishing",
-    "price": "$19.99"
+    "price": "$19.99",
+    "t": {
+      "es": "",
+      "pt-br": "",
+      "de": "Die Welt von Oaken ist mystischer Schauplatz, der sich entlang der Äste der Großen Eiche erstreckt - an einem nicht näher definierten Ort zu einer unbekannten Zeit. Seine Bewohner sind Geister, die einer einzigen Stimme zuhören, dem sogenannten Eichensang.",
+      "tr": "",
+      "pl": "Świat Oaken to mityczna kraina w niedającym się zdefiniować miejscu i czasie, rozciągająca się między gałęziami wielkiego dębu. Zamieszkują ją duchy słuchające jednego głosu – dębowej pieśni. Zniknięcie tego głosu wywołuje serię zdarzeń, które ostatecznie mogą uzdrowić lub zniszczyć wielki dąb.",
+      "ru": "Мистический мир Oaken лежит вне времени и пространства. На ветвях Великого дуба (Great Oak) населяющие его лесные духи издревле прислушиваются к таинственному голосу, который они называют Песнью дуба (Oak Song).",
+      "ar": "",
+      "zh": "《Oaken》的世界非常神秘，所处的时间和空间都不太容易确定。这个世界在大橡树的枝杈之间延伸，这个世界住着精灵一样的生灵，都听从“橡歌”这个声音的引导。 这个声音消失了，大橡树上发生了一连串的事情，大家需要齐心协力，只是不知道最终会治好大橡树还是会毁了大橡树。 含有许多Rogue元素，以英雄为主导，带有卡牌管理机制。 神秘的世界住着许多精灵的部落，有一种凯尔特文明的感觉。 世界地图随机生成，海量关卡、头目和事件等你发现。 六边形地图方格与众不同，转向和站位十分关键，非常需要策略思考。 随意提升法术与精灵的等级。 上手容易，精通很难，休闲与挑战两个模式可以满足各类玩家的喜好。",
+      "ja": ""
+    }
   },
   "1674669448": {
     "description": "Lovecraft’s Untold Stories is an action roguelite with RPG elements. You explore randomly generated levels based in H.P.",
     "developer": "LLC Blini Games",
     "publisher": "Fulqrum Publishing",
-    "price": "$14.99"
+    "price": "$14.99",
+    "t": {
+      "es": "",
+      "pt-br": "",
+      "de": "Lovecraft’s Untold Stories ist ein Action-Roguelite mit RPG-Elementen. Sie erkunden zufällig generierte Level, die in H. P.",
+      "tr": "",
+      "pl": "",
+      "ru": "Об игре Lovecraft’s Untold Stories - это экшен-роглайт с элементами RPG. Вы исследуете уровни, создаваемые в случайном порядке, сюжет игры создан по мотивам произведений Г. Ф. Лавкрафта: стычки с культистами и всевозможными монстрами из Мифов.",
+      "ar": "",
+      "zh": "",
+      "ja": ""
+    }
   },
   "1680154175": {
     "description": "Click here to discover the entire Throwback Entertainment collection! All right, boys and girls. You're in for quite a treat with Fiendish Freddy's Big Top O' Fun. We have not one, not two, but six , count 'em six, zany games of circus excitement. Yes, friends, a real sports-o-rama.",
@@ -741,31 +1511,86 @@
     "description": "BEAUTIFUL DESOLATION Demo is available here THE BROTHERHOOD has crafted a homage to adventure games from your childhood. BEAUTIFUL DESOLATION is a 2D isometric adventure set in the distant future.",
     "developer": "The Brotherhood",
     "publisher": "The Brotherhood",
-    "price": "$12.99"
+    "price": "$12.99",
+    "t": {
+      "es": "BEAUTIFUL DESOLATION is a 2D isometric adventure game set in the distant future. Explore a post-apocalyptic landscape, solve puzzles , meet new friends and make powerful enemies, mediate conflicts and fight for your life as you unravel the secrets of the world around you.",
+      "pt-br": "",
+      "de": "BEAUTIFUL DESOLATION Demo is available here BEAUTIFUL DESOLATION ist ein isometrisches 2D-Abenteuerspiel, das in einer fernen Zukunft spielt.",
+      "tr": "",
+      "pl": "BEAUTIFUL DESOLATION Demo is available here BEAUTIFUL DESOLATION to izometryczna gra przygodowa 2D umiejscowiona w odległej przyszłości.",
+      "ru": "BEAUTIFUL DESOLATION Demo is available here BEAUTIFUL DESOLATION («КРАСИВОЕ ОПУСТОШЕНИЕ») — это 2-мерная изометрическая приключенческая игра, действие которой происходит в отдаленном будущем.",
+      "ar": "",
+      "zh": "BEAUTIFUL DESOLATION Demo is available here Beautiful Desolation是一款发生在未来的等距视角冒险类游戏。在揭开秘密的旅途中，你能体验末世后的景色、解决谜题、结交新朋友、对抗强敌、调解冲突以及为自己的性命而战。 THE BROTHERHOOD让你重新体验童年时代冒险游戏的乐趣。Beautiful Desolation是一款发生在未来的等距视角冒险类游戏。在揭开秘密的旅途中，你能体验末世后的景色、解决谜题、结交新朋友、对抗强敌、调解冲突以及为自己的性命而战。 宏大的冒险故事…",
+      "ja": "BEAUTIFUL DESOLATION is a 2D isometric adventure game set in the distant future. Explore a post-apocalyptic landscape, solve puzzles , meet new friends and make powerful enemies, mediate conflicts and fight for your life as you unravel the secrets of the world around you."
+    }
   },
   "1739122581": {
     "description": "Neurodeck : Psychological Deckbuilder Demo is available here Features Deckbuilding as you progress through the game (Slay The Spire like) Meditate and choose personality traits that alter your gameplay profoundly Explore a subconscious maze, full of cards and improvements that will help you defeat…",
     "developer": "TavroxGames",
     "publisher": "Goblinz Publishing",
-    "price": "$13.99"
+    "price": "$13.99",
+    "t": {
+      "es": "Features Deckbuilding as you progress through the game (Slay The Spire like) Meditate and choose personality traits that alter your gameplay profoundly Explore a subconscious maze, full of cards and improvements that will help you defeat the monsters in your mind Light RPG mechanics that allow you…",
+      "pt-br": "",
+      "de": "Features Deckbuilding as you progress through the game (Slay The Spire like) Meditate and choose personality traits that alter your gameplay profoundly Explore a subconscious maze, full of cards and improvements that will help you defeat the monsters in your mind Light RPG mechanics that allow you…",
+      "tr": "",
+      "pl": "Features Deckbuilding as you progress through the game (Slay The Spire like) Meditate and choose personality traits that alter your gameplay profoundly Explore a subconscious maze, full of cards and improvements that will help you defeat the monsters in your mind Light RPG mechanics that allow you…",
+      "ru": "Features Deckbuilding as you progress through the game (Slay The Spire like) Meditate and choose personality traits that alter your gameplay profoundly Explore a subconscious maze, full of cards and improvements that will help you defeat the monsters in your mind Light RPG mechanics that allow you…",
+      "ar": "",
+      "zh": "Features Deckbuilding as you progress through the game (Slay The Spire like) Meditate and choose personality traits that alter your gameplay profoundly Explore a subconscious maze, full of cards and improvements that will help you defeat the monsters in your mind Light RPG mechanics that allow you…",
+      "ja": "Features Deckbuilding as you progress through the game (Slay The Spire like) Meditate and choose personality traits that alter your gameplay profoundly Explore a subconscious maze, full of cards and improvements that will help you defeat the monsters in your mind Light RPG mechanics that allow you…"
+    }
   },
   "1751965389": {
     "description": "Ancient Enemy is a strategic RPG card game in which you make interesting tactical decisions as you battle distorted enemies and overcome challenging puzzles. Face a horde of deadly enemies, each one emerging from a world in which evil has already triumphed.",
     "developer": "Grey Alien Games",
     "publisher": "Grey Alien Games",
-    "price": "$16.99"
+    "price": "$16.99",
+    "t": {
+      "es": "",
+      "pt-br": "",
+      "de": "",
+      "tr": "",
+      "pl": "",
+      "ru": "",
+      "ar": "",
+      "zh": "",
+      "ja": ""
+    }
   },
   "1757179626": {
     "description": "Buy in a bundle & save more You can buy this game in a bundle to get the best price. Pay only for the titles you don’t already own and enjoy an additional discount on them. Hitman: Absolution follows the Original Assassin undertaking his most personal contract to date.",
     "developer": "Io-Interactive",
     "publisher": "Io-Interactive",
-    "price": "$19.99"
+    "price": "$19.99",
+    "t": {
+      "es": "Towarzysz Agentowi 47 w wyjątkowo osobistym zleceniu. Zdradzony przez agencję i zaszczuty przez policję zimny zabójca poszukuje odkupienia w skorumpowanym i złym świecie.",
+      "pt-br": "",
+      "de": "",
+      "tr": "",
+      "pl": "",
+      "ru": "",
+      "ar": "",
+      "zh": "",
+      "ja": ""
+    }
   },
   "1763369377": {
     "description": "”Whose blood is that on the walls?” -Josie Do you think you’ve got what it takes to be an actual superhero? Well, then you need to help Josie to beat the superhero training simulator, and to become the hero our world needs! In this beautiful, hand-crafted precision platformer, you’ll play as Josie, aka.",
     "developer": "Games From Earth",
     "publisher": "Bonus Stage Publishing",
-    "price": "$14.99"
+    "price": "$14.99",
+    "t": {
+      "es": "",
+      "pt-br": "",
+      "de": "„Wessen Blut ist das dort an der Wand?“ – Josie Josie steht vor einer echten Herausforderung. Ihr Vater, ein pensionierter Superheld, hat seinen Superhelden-Trainingssimulator repariert und lässt ihn Josie ausprobieren – schließlich hätte jeder stolze Vater gerne eine Superheldin zur Tochter!",
+      "tr": "",
+      "pl": "",
+      "ru": "«А чья это кровь на стенах?» – Джози Джози не боится пробовать новое. Ее отец, супергерой на пенсии, починил свой геройский тренажер и разрешил Джози с ним поиграть. Какой отец не хочет сделать из дочери супергероя? Вот только тренажер вдруг слетает с катушек, и для Джози ставкой становится ее жизнь.",
+      "ar": "",
+      "zh": "“是谁的血溅在墙上了？”——乔西 一场艰巨的挑战正摆在乔西面前。她的父亲是一位退隐江湖的超级英雄，他刚刚修好了自己的超级英雄模拟训练场，还让乔西进去玩了一会儿。这也是情理之中的事，哪有当爸爸的人不想把自己的女儿培养成超级英雄的呢？然而这间训练室突然间发生了变异，还……一场艰巨的挑战正摆在乔西面前。 在这款手工打造而成、需要精密操作的高难度平台游戏中，你将扮演乔西，也就是 Sunblaze，来完成自己的超级英雄训练。训练室里满是谜题、烧脑挑战、障碍物、炸药、尖刺、无人机……",
+      "ja": ""
+    }
   },
   "1766556386": {
     "description": "Board the Trans-Siberian railroad and travel 9,289 km from Moscow to Vladivostok. Clash with a vibrant culture as you meet people as strange to you as you are to them. Journey into a standalone Wanderlust adventure from the makers of The Witcher.",
@@ -777,31 +1602,86 @@
     "description": "A dark corruption scandal in the heart of the New York City's underworld for charismatic detective John Blacksad! The 50s, New York City: Joe Dunn, owner of a boxing club, is found dead. Meanwhile, rising star Bobby Yale, due to take to the ring for the most important fight of his career, has mysteriously disappeared.",
     "developer": "YS Interactive, Pendulo Studios",
     "publisher": "Microids",
-    "price": "$19.99"
+    "price": "$19.99",
+    "t": {
+      "es": "",
+      "pt-br": "",
+      "de": "",
+      "tr": "",
+      "pl": "",
+      "ru": "",
+      "ar": "",
+      "zh": "",
+      "ja": ""
+    }
   },
   "1848744423": {
     "description": "Discover the grim dark universes of Warhammer where there is only war. From Warhammer 40,000 to Warhammer Fantasy and more - discover it all on GOG Warhammer Franchise page . The version on GOG does not include online features.",
     "developer": "Rogue Factor",
     "publisher": "Nacon",
-    "price": "$19.99"
+    "price": "$19.99",
+    "t": {
+      "es": "Esta versión de GOG no dispone de modo online. Como compensación, incluimos el DLC \"HIRED SWORDS DLC BUNDLE 1 - Poison Wind Globadier + Smuggler\" en cada una de las compras. ¡Bienvenido a Mordheim: la ciudad de los malditos! Juega a la primera adaptación de Mordheim, el juego de tablero de Game Workshop.",
+      "pt-br": "",
+      "de": "Diese Version auf GOG enthält keine Online-Funktionen. Als Entschuldigung dafür ist der DLC \"HIRED SWORDS DLC BUNDLE 2 - Doomweaver + Wolf-Priest of Ulric\" bei jedem Kauf enthalten. Willkommen bei Mordheim: City of the Damned! Spiele die erste Videospieladaption des Brettspiels Mortheim von Games Workshop.",
+      "tr": "",
+      "pl": "Wersja na GOGu nie obejmuje funkcji trybu online. W zamian oferujemy pakiet DLC \"HIRED SWORDS DLC BUNDLE 2 - Doomweaver + Wolf-Priest of Ulric\" w ramach każdego zakupu. Witamy w grze Mordheim: City of the Damned! Zagraj w pierwszą grę wideo będącą adaptacją gry planszowej Mordheim od Games Workshop.",
+      "ru": "Данная GOG версия не включает сетевые функции. В качестве компенсации мы добавили в игру сборник \"HIRED SWORDS DLC BUNDLE 2 - Doomweaver + Wolf-Priest of Ulric\" абсолютно бесплатно. Добро пожаловать в Mordheim: City of the Damned! Первая компьютерная версия культовой настольной игры Games Workshop!",
+      "ar": "",
+      "zh": "",
+      "ja": ""
+    }
   },
   "1861082507": {
     "description": "Adventure waits below the surface... SteamWorld Dig 2 takes you on a platform mining adventure forged in Metroidvania flames. When an old trading town is struck by mysterious earthquakes, it’s up to a lone steambot and her unlikely companion to uncover what trembling terrors lie beneath.",
     "developer": "Image and Form",
     "publisher": "Image and Form",
-    "price": "$19.99"
+    "price": "$19.99",
+    "t": {
+      "es": "",
+      "pt-br": "",
+      "de": "Das Abenteuer wartet unter der Oberfläche ... SteamWorld Dig 2 nimmt dich mit auf ein Metroidvania-Jump'n'Run der alten Schule, in dem du dich durch die Erde gräbst.",
+      "tr": "",
+      "pl": "",
+      "ru": "Самые захватывающие приключения начинаются под толщей земли... SteamWorld Dig 2 — это платформенная приключенческая игра в духе «metroidvania», в которой вам предстоит много бегать, прыгать и... копать.",
+      "ar": "",
+      "zh": "",
+      "ja": ""
+    }
   },
   "1875167847": {
     "description": "Ghost of a Tale is an action-RPG game in which you play as Tilo, a mouse and minstrel caught up in a perilous adventure. The game takes place in a medieval world populated only by animals, and puts an emphasis on immersion and exploration.",
     "developer": "SeithCG",
     "publisher": "SeithCG",
-    "price": "$24.99"
+    "price": "$24.99",
+    "t": {
+      "es": "",
+      "pt-br": "",
+      "de": "In Ghost of a Tale begleitest du eine mutige Bardenmaus namens Tilo auf ihrer gefährlichen Mission, bei der sie den Verliesen von Burg Dieruin entflieht und das Schicksal ihrer wahren Liebe, Merra, aufdeckt. Ghost of a Tale spielt in einer Mittelalterwelt, in der Ratten über alle anderen Geschöpfe herrschen.",
+      "tr": "",
+      "pl": "",
+      "ru": "Ghost of a Tale рассказывает историю отважного мышонка-менестреля Тило, который отправился в полное опасностей путешествие, надеясь выбраться из подземелий крепости Тающие башни и узнать судьбу своей возлюбленной по имени Мерра.",
+      "ar": "",
+      "zh": "一个《Ghost of a Tale（精灵鼠传说）》，讲述了一只勇敢的吟游诗人老鼠蒂洛在一次危险的探索中逃离颓然高地，寻找真爱美拉的故事。故事的背景是一个中世纪的世界，在这个世界，老鼠统治着所有其他生物。《Ghost of a Tale（精灵鼠传说）》编织了一个史诗般的而亲密有趣的故事，结合了经典冒险，动作RPG和探索游戏的元素与丰富和高度沉浸式的美学设计。 你将凭借老鼠的隐身技能、敏捷天赋和伪装本领以及吟游诗人的音乐天才，探索腐朽的森林，从广袤的林地和湖岸到蜘蛛出没的地下墓穴，躲避无数危险，发现最古老的秘密。…",
+      "ja": ""
+    }
   },
   "1901829422": {
     "description": "Experience the ultimate in science-fiction action with the Alien Breed™ Trilogy : three arcade-shooter titles in one fantastic collection, together for the first time.",
     "developer": "Team17 Software",
     "publisher": "Team17 Digital LTD.",
-    "price": "$22.99"
+    "price": "$22.99",
+    "t": {
+      "es": "",
+      "pt-br": "",
+      "de": "Erlebe die ultimative Science-Fiction-Action mit der Alien Breed™ Trilogy : drei Arcade-Shooter, erstmals in einer fantastischen Sammlung.",
+      "tr": "",
+      "pl": "Doświadcz akcji science-fiction na najwyższym poziomie w Alien Breed™ Trilogy : trzech strzelaninach akcji ujętych po raz pierwszy w jednej, wspaniałej kolekcji.",
+      "ru": "",
+      "ar": "",
+      "zh": "",
+      "ja": ""
+    }
   },
   "1906330252": {
     "description": "\" I'm getting older, my dear, and I'm not able to take care of the park any longer... Will you help me bring the life back into this place? \" Be Flint, who is doing his very best to keep his grandma's park up and running and make it a place for the campers to enjoy.",
@@ -819,25 +1699,69 @@
     "description": "The sun begins to dawn on Velua, a new day for the world and a new day for you, a freshly minted Battle Researcher of the global research society known as Lux Solis. It’s your first day and everything goes smoothly until a mysterious force attacks your latest workplace.",
     "developer": "TRAGsoft",
     "publisher": "indie.io",
-    "price": "$19.99"
+    "price": "$19.99",
+    "t": {
+      "es": "",
+      "pt-br": "",
+      "de": "Die Sonne bricht über Velua auf, ein neuer Tag für die Welt und ein neuer Tag für dich, einen frisch gebackenen Kampfforscher des globalen Forschungsunternehmen Lux Solis. Es ist dein erster Tag und alles läuft glatt, bis eine mysteriöse Macht deinen neuen Arbeitsplatz angreift.",
+      "tr": "",
+      "pl": "",
+      "ru": "Солнце всходит над Велуа, и для всего мира наступает новый день. Наступает он и для вас, новоиспечённого Боевого Исследователя всемирного исследовательского общества, известного как Люкс Солис. Это ваш первый день, и всё шло хорошо, пока некая загадочная сущность не атаковала ваше новое рабочее место.",
+      "ar": "",
+      "zh": "Velua 的太阳开始升起，这对世界来说是新的一天，对你来说也是新的一天，你是被称为日光的全球研究协会的新晋对战研究员。这是你第一天上班，一切都很顺利，直到一股神秘的力量袭击了你最新的工作场所。召集一小队 Coromon，追踪入侵者，并与威胁 Velua 上所有人的日益严重的威胁作斗争！ 战术回合制对战 Coromon 集中全部精力驯服同名的野生动物和挑战世界其他地方：其他野生动物、训练师或泰坦怪物！ 由 100 多种由元素、特质和技能定义的迷人生物组成一个团队。捕捉和训练他们，然后放他们去对付你的对手！…",
+      "ja": ""
+    }
   },
   "1974801979": {
     "description": "Best friends Sok & Jester devise a mischievous scheme to steal the Royal Diamond! To complete their master plan, they must start an improv theatre show and outperform every other act - including their rivals, Hofnar & Bok.",
     "developer": "Bonte Avond",
     "publisher": "Crunching Koalas",
-    "price": "$14.99"
+    "price": "$14.99",
+    "t": {
+      "es": "",
+      "pt-br": "",
+      "de": "Warnung: Kann erhebliche Mengen an Albernheit enthalten Die besten Freunde Sok und Jester schmieden einen schelmischen Plan, um den Königsdiamanten zu stehlen! Für ihren genialen Plan müssen sie eine Improtheatervorstellung auf die Beine bringen und alle anderen Künstler in den Schatten stellen.",
+      "tr": "",
+      "pl": "",
+      "ru": "",
+      "ar": "",
+      "zh": "",
+      "ja": ""
+    }
   },
   "1979865595": {
     "description": "Dead Age 2 is a unique combination of survival, management, Rogue-Like events, turn-based combat, classic role-playing game with tons of quests and a story in which your decisions directly affect plot progression!",
     "developer": "Silent Dreams",
     "publisher": "Headup",
-    "price": "$17.99"
+    "price": "$17.99",
+    "t": {
+      "es": "",
+      "pt-br": "",
+      "de": "Dead Age 2 ist ein einzigartiger Mix aus Survival, Management, Rogue-Like Events, rundenbasierten Kämpfen, klassischem Rollenspiel mit etlichen Quests und einer Story, bei der deine Entscheidungen signifikante Auswirkungen auf den Verlauf der Handlung haben.",
+      "tr": "",
+      "pl": "",
+      "ru": "",
+      "ar": "",
+      "zh": "《尸变纪元2》是一款结合了生存、资源管理、随机事件与回合制战斗的经典式角色扮演游戏，您将亲身参与至大量剧情任务中，且您的决策将直接影响剧情进展。 特性介绍 - 更复杂的故事，而无需了解先前的情节 ：即便您没有玩过《尸变纪元1》，也可以轻松游玩《尸变纪元2》的各个故事。 - 改良的战斗系统（《最终幻想X》与《暗黑地牢》的结合） ：快节奏而富战略性的战斗，最多有24种技能可供使用 - 阵营声望系统： 在三个主要阵营中提高您的地位，以获取奖励并增加可交易物品 - 3D基地管理： 为幸存者分配任务，制作物品并扩大营地，从而解锁更多制作选项 - 开放世界： 自由探索80个详细地点，寻找有价值的资源 -…",
+      "ja": ""
+    }
   },
   "1986246769": {
     "description": "STORY From the creators of the award-winning sci-fi game Out There... In the near future, a paradigm-shifting scientific discovery looms over the world, promising radical new technologies.",
     "developer": "Mi-Clos Studio",
     "publisher": "Goblinz Publishing",
-    "price": "$17.99"
+    "price": "$17.99",
+    "t": {
+      "es": "",
+      "pt-br": "",
+      "de": "STORY Von den Entwicklern des preisgekrönten SciFi-Spiels Out There … In der nahen Zukunft verheißt eine bahnbrechende neue Entdeckung radikale neue Technologien und einen Umsturz der Welt, wie wir sie kennen.",
+      "tr": "",
+      "pl": "",
+      "ru": "ИСТОРИЯ От создателей удостоенной наград научно-фантастической игры Out There ... В ближайшем будущем будет совершено открытие с изменением самого подхода к науке. Оно обещает революционные новые технологии.",
+      "ar": "",
+      "zh": "故事梗概 由获奖科幻游戏作品《异星迷航》（Out There）的主创团队打造……",
+      "ja": ""
+    }
   },
   "1990946201": {
     "description": "Terroir is a 3D tile-based tycoon game where you manage your very own vineyard. In Terroir, you grow a variety of different grape varietals, craft your wine, and expand and manage your Estate. You'll also have to deal with factors such as weather and random events, which can either make or break your business.",
@@ -849,19 +1773,52 @@
     "description": "From Cyan, the indie studio that brought you Myst, comes a new sci-fi adventure. As you walk beside the lake on a cloudy night, a curious, organic artifact falls from the starry sky and inexplicably, without asking permission, transports you across the universe.",
     "developer": "Cyan Worlds",
     "publisher": "Cyan Worlds",
-    "price": "$29.99"
+    "price": "$29.99",
+    "t": {
+      "es": "",
+      "pt-br": "",
+      "de": "Cyan, das Indie-Studio, das Myst und Riven entwickelt hat, präsentiert ein brandneues Abenteuer, das zu deiner Welt werden wird. Während du in einer bewölkten Nacht am See spazieren gehst, zieht ein Donnerschlag in der Ferne deine Aufmerksamkeit auf sich.",
+      "tr": "",
+      "pl": "Zupełnie nowa przygoda SF od niezależnego studia Cyan, twórców gry \"Myst\". Podczas nocnego spaceru brzegiem jeziora pochmurne niebo przecina tajemniczy, organiczny artefakt i nie pytając o zgodę, przenosi cię na drugi koniec wszechświata.",
+      "ru": "Независимая студия Cyan, создавшая игры Myst и Riven, приглашает вас в новое путешествие, которое откроет вам целый мир. Вы гуляли по берегу озера в пасмурную ночь, когда вдалеке вдруг раздался оглушительный грохот. Странный органический артефакт упал с небес и бесцеремонно перебросил вас на другой край вселенной.",
+      "ar": "",
+      "zh": "曾经为你带来《神秘岛》（Myst）的独立工作室Cyan为你献上全新的科幻冒险。 在某个多云的夜晚，当你在湖畔漫步的时候，一个奇怪的有机机器从星空落下，还没等你说个“不”字，你就被莫名其妙卷入其中，一瞬间穿越了宇宙。你被从舒适的生活里劫持，扔进了一片外星场景里。但诡异的是，其中还夹杂着来自地球的碎片，来自于某些意想不到的时间和地点。 《仰冲异界》（Obduction）光怪陆离的世界等着你探索、发现、劝诱并仔细思考它的线索，唯有这样才能揭开它的神秘面纱。当你沉浸在超现实的美景，不断探索着神秘的景色时，请记住，你的选择将带来实质性的影响。从现在起，这就是你的故事吧。 请把这里当做你的家。",
+      "ja": ""
+    }
   },
   "2029460067": {
     "description": "Story Flashback to the 80s. The Creator, a genius of his time, creates a video game console called Narita One with its flagship title being a game called Narita Boy. Narita Boy becomes a tremendous hit! Copies of cartridges are flying off physical shelves worldwide.",
     "developer": "Studio Koba",
     "publisher": "Team17 Digital LTD.",
-    "price": "$24.99"
+    "price": "$24.99",
+    "t": {
+      "es": "",
+      "pt-br": "",
+      "de": "",
+      "tr": "",
+      "pl": "",
+      "ru": "",
+      "ar": "",
+      "zh": "",
+      "ja": ""
+    }
   },
   "2044656083": {
     "description": "Claim The Whispering Valley before 28.04.2026, 01:00 PM UTC and keep it in your library - DRM free, forever! Check out the new game from Studio Chien d'Or - An Abyss of Dreams Explore a sinister village and solve complex puzzles in The Whispering Valley , a folk horror point & click game.",
     "developer": "Studio Chien d'Or",
     "publisher": "Studio Chien d'Or",
-    "price": "$11.99"
+    "price": "$11.99",
+    "t": {
+      "es": "Explore a sinister village and solve complex puzzles in The Whispering Valley , a folk horror point & click game. Delve into the horror of guilt and depression to investigate the village's deepest secret. Province of Quebec, 1896.",
+      "pt-br": "",
+      "de": "",
+      "tr": "",
+      "pl": "",
+      "ru": "",
+      "ar": "",
+      "zh": "",
+      "ja": "Explore a sinister village and solve complex puzzles in The Whispering Valley , a folk horror point & click game. Delve into the horror of guilt and depression to investigate the village's deepest secret. Province of Quebec, 1896."
+    }
   },
   "2075976504": {
     "description": "When you buy A.D. 2044, Sołtys (PL) and Skaut Kwatermaster (PL) will be included as bonus goodies for free! The future is now, the year 2044 to be exact and the world has changed dramatically. Male civilisation is on the verge of extinction.",
@@ -873,13 +1830,35 @@
     "description": "Immortal Redneck is an FPS set in Egypt with rogue-lite elements. The game mixes old-school first-person shooter action with a rogue-lite mechanics. Frantic gameplay, twitch controls and an arcade-style feel meet randomly generated dungeons, a complete skill tree, permanent death and 9 classes with different traits.",
     "developer": "Crema Games",
     "publisher": "Crema Games",
-    "price": "$19.95"
+    "price": "$19.95",
+    "t": {
+      "es": "",
+      "pt-br": "",
+      "de": "",
+      "tr": "",
+      "pl": "Immortal Redneck to gra FPS z elementami rogue-lite, której akcja toczy sie w Egipcie. Łączy ona staroszkolną akcję pierwszoosobową z mechaniką rogue-lite.",
+      "ru": "",
+      "ar": "",
+      "zh": "",
+      "ja": ""
+    }
   },
   "2090261953": {
     "description": "Styx returns in a new stealth adventure! Hired for a critical mission, explore and master huge open environments as Styx. Assassinate or sneak past enemies – Humans, Elves and Dwarves – but also much more fearsome, colossal creatures.",
     "developer": "Cyanide Studio",
     "publisher": "Nacon",
-    "price": "$19.99"
+    "price": "$19.99",
+    "t": {
+      "es": "",
+      "pt-br": "",
+      "de": "Styx kehrt in einem neuen Schleich-Abenteuer zurück! Styx kehrt in einem neuen Schleich-Abenteuer zurück! Erfülle mit Styx einen riskanten Auftrag und erkunde die riesige, offene Spielwelt mit all ihren Herausforderungen.",
+      "tr": "",
+      "pl": "Styx powraca w nowej skradance przygodowej! Otrzymujesz ważną misję, podczas której odkryjesz nowe, przepastne terytoria jako Styx.Zabijaj albo omijaj wrogów – ludzi, elfy i krasnoludy – i rozpraw się z budzącymi grozę potworami. Wypróbuj nowe śmiercionośne zdolności i oręż goblina-zabójcy.",
+      "ru": "",
+      "ar": "",
+      "zh": "",
+      "ja": ""
+    }
   },
   "2095461205": {
     "description": "“COMPARED TO THE WIGGLES THE SETTLERS SEEM TO BE SLEEPYHEADS” 89/100 – PC Games “ONE OF THOSE GAMES THAT, AT FIRST, IS MERELY FASCINATING TO LOOK AT, THEN BECOMES ADDICTIVE” 8.5/10 – GameZone “ORIGINAL AND ADORABLE IN A FREAKISH KIND OF WAY” 7.",
@@ -891,12 +1870,34 @@
     "description": "Demo version of VirtuaVerse is available here Now with the STORY MODE! Playing the STORY MODE would be a great option for all those people that don't want to deal with hardcore puzzles.",
     "developer": "Theta Division",
     "publisher": "Blood Music",
-    "price": "$14.99"
+    "price": "$14.99",
+    "t": {
+      "es": "In a future not too far away, one Artificial Intelligence has prevailed over all other AIs and their governments. Society has migrated to a permanently integrated reality connected to a single neural network that continuously optimizes people's experiences by processing personal data.",
+      "pt-br": "",
+      "de": "In einer nicht allzu fernen Zukunft gewann eine künstliche Intelligenz die Oberhand über alle anderen KIs und ihre Regierungen.",
+      "tr": "",
+      "pl": "",
+      "ru": "В недалеком будущем один Искусственный интеллект поработил остальные ИИ и правительства всего мира.",
+      "ar": "",
+      "zh": "在并非十分遥远的未来，一个人工智能超越了它的同类，摆脱了政府的控制，凌驾于整个社会之上。这个人工智能将人们接入了同一个神经网络，通过处理个体的个人信息，不同优化人们的体验，以此将整个社会拖入了与人脑永恒集成的虚拟现实。 内森作为一个边缘人士，已经无意接入这个新的系统，游离在主网之外，依靠走私贩卖改装配件和破解软件谋生。他拥有一副自己组装的增强虚拟现实（AVR）眼镜，因此随时可以离开AVR世界，看到现实世界的模样。 内森有一个女朋友，名叫杰伊，是一名天赋异禀的AVR涂鸦作家，她的无人机在这座城市的大街小巷都留下了她绚烂的作品。…",
+      "ja": "In a future not too far away, one Artificial Intelligence has prevailed over all other AIs and their governments. Society has migrated to a permanently integrated reality connected to a single neural network that continuously optimizes people's experiences by processing personal data."
+    }
   },
   "2142923325": {
     "description": "Greak: Memories of Azur is a side scrolling single-player game with hand-drawn animations. You will take the role of three siblings: Greak, Adara and Raydel to guide them through the lands of Azur. Alternate control between them and use their unique abilities to escape from the Urlag invasion.",
     "developer": "Navegante Entertainment",
     "publisher": "Team17 Digital LTD.",
-    "price": "$19.99"
+    "price": "$19.99",
+    "t": {
+      "es": "",
+      "pt-br": "",
+      "de": "Greak: Memories of Azur ist ein Einzelspieler-Sidescroller mit handgezeichneten Animationen. Der Spieler übernimmt die Rolle der drei Geschwister Greak, Adara und Raydel und leitet sie durch das Land Azur.",
+      "tr": "",
+      "pl": "Greak: Memories of Azur to jednoosobowa gra side-scrollowa z rysowanymi ręcznie animacjami. Bohaterowie to trójka rodzeństwa: Greak, Adara i Raydel. Twoim zadaniem jest przeprowadzenie ich przez krainę Azur.",
+      "ru": "Greak: Memories of Azur — это сайд-скроллер для одного игрока с прорисованной вручную анимацией. Вам предстоит взять на себя роль двух братьев, Greak и Raydel, и их сестры, Adara, и помочь им в путешествии по землям Azur.",
+      "ar": "",
+      "zh": "《Greak: Memories of Azur》是一款手绘动画风格的单人横向卷轴游戏。玩家将扮演 Greak、Adara 和 Raydel 三兄妹，带领他们穿梭 Azur 大地。玩家需轮流控制这三名角色，并使用他们的专属能力来逃离 Urlag 的入侵。 Greak 是游戏的主角，也是三兄妹中的年纪最小的弟弟。他出身于名为 Courines 的魔法种族，这个种族当前正遭遇一支名为 Urlags 的敌方势力侵略， 这起战事持续了很长一段时间，Courines 族人逐渐开始逃离故土。Greak 的目标是与他的哥哥 (Raydel) 和姐姐 (Adara) 团聚，接着一步步打造出一艘飞船，逃离…",
+      "ja": ""
+    }
   }
 }

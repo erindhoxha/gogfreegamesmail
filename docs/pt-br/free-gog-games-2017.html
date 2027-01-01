@@ -109,7 +109,7 @@
           <script>
             (function () {
               var menu = document.currentScript.previousElementSibling;
-              document.addEventListener("click", function (e) { if (!menu.contains(e.target)) menu.open = false; });
+              document.addEventListener("pointerdown", function (e) { if (!menu.contains(e.target)) menu.open = false; }); // not "click": iPhones send none for a tap on the page itself
               document.addEventListener("keydown", function (e) { if (e.key === "Escape" && menu.open) { menu.open = false; menu.querySelector("summary").focus(); } });
             })();
           </script>
@@ -156,7 +156,7 @@
               </a>
             </li>
             <li data-name="grim fandango remastered">
-              <a class="flex items-center gap-4 px-4 py-2.5" href="/game/grim-fandango-remastered">
+              <a class="flex items-center gap-4 px-4 py-2.5" href="/pt-br/game/grim-fandango-remastered">
                 <span class="relative flex h-[45px] w-[96px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-gog-panel font-bold text-gog-muted" aria-hidden="true">G<img src="https://images.gog-statics.com/95910410e5529a2355205f99a459c2c5ef1186cb741d40eb41bf7dcaa9690823_product_tile_256.webp" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" /></span>
                 <span class="min-w-0 flex-1">
                   <span class="name block font-semibold text-gog-ink">Grim Fandango Remastered</span>
@@ -174,7 +174,7 @@
           </summary>
           <ul>
             <li data-name="mdk">
-              <a class="flex items-center gap-4 px-4 py-2.5" href="/game/mdk">
+              <a class="flex items-center gap-4 px-4 py-2.5" href="/pt-br/game/mdk">
                 <span class="relative flex h-[45px] w-[96px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-gog-panel font-bold text-gog-muted" aria-hidden="true">M<img src="https://images.gog-statics.com/c02a5a3b627f4682a672f14b716334a9b37acc554308852396c3b6fc89ee405d_product_tile_256.webp" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" /></span>
                 <span class="min-w-0 flex-1">
                   <span class="name block font-semibold text-gog-ink">MDK</span>
@@ -184,7 +184,7 @@
               </a>
             </li>
             <li data-name="syberia">
-              <a class="flex items-center gap-4 px-4 py-2.5" href="/game/syberia">
+              <a class="flex items-center gap-4 px-4 py-2.5" href="/pt-br/game/syberia">
                 <span class="relative flex h-[45px] w-[96px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-gog-panel font-bold text-gog-muted" aria-hidden="true">S<img src="https://images.gog-statics.com/562431b824d67e15a3b04930a4534292f7b60ac31cdd10f64a38f809d09e7aed_product_tile_256.webp" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" /></span>
                 <span class="min-w-0 flex-1">
                   <span class="name block font-semibold text-gog-ink">Syberia</span>
@@ -248,7 +248,7 @@
           </summary>
           <ul>
             <li data-name="deadlight: director&#39;s cut">
-              <a class="flex items-center gap-4 px-4 py-2.5" href="/game/deadlight-directors-cut">
+              <a class="flex items-center gap-4 px-4 py-2.5" href="/pt-br/game/deadlight-directors-cut">
                 <span class="relative flex h-[45px] w-[96px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-gog-panel font-bold text-gog-muted" aria-hidden="true">D<img src="https://images.gog-statics.com/e8785dec6b2029bdf87ec50174c4c960cd195a5296fe679178e3c39cd7c73b7d_product_tile_256.webp" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" /></span>
                 <span class="min-w-0 flex-1">
                   <span class="name block font-semibold text-gog-ink">Deadlight: Director&#39;s Cut</span>
@@ -266,7 +266,7 @@
           </summary>
           <ul>
             <li data-name="mount &amp; blade">
-              <a class="flex items-center gap-4 px-4 py-2.5" href="/game/mount-and-blade">
+              <a class="flex items-center gap-4 px-4 py-2.5" href="/pt-br/game/mount-and-blade">
                 <span class="relative flex h-[45px] w-[96px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-gog-panel font-bold text-gog-muted" aria-hidden="true">M<img src="https://images.gog-statics.com/bced566d8b7737abffd69f7b200a99d0f9b6acb844d7746c54a940771a800534_product_tile_256.webp" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" /></span>
                 <span class="min-w-0 flex-1">
                   <span class="name block font-semibold text-gog-ink">Mount &amp; Blade</span>
@@ -291,7 +291,7 @@
       // The menu of older years closes on a click elsewhere or Escape.
       var older = document.querySelector(".years details");
       if (older) {
-        document.addEventListener("click", function (e) { if (!older.contains(e.target)) older.open = false; });
+        document.addEventListener("pointerdown", function (e) { if (!older.contains(e.target)) older.open = false; }); // not "click": iPhones send none for a tap on the page itself
         document.addEventListener("keydown", function (e) { if (e.key === "Escape") older.open = false; });
       }
       // Search covers every year. The list of names is fetched once, on the first search.

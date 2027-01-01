@@ -109,7 +109,7 @@
           <script>
             (function () {
               var menu = document.currentScript.previousElementSibling;
-              document.addEventListener("click", function (e) { if (!menu.contains(e.target)) menu.open = false; });
+              document.addEventListener("pointerdown", function (e) { if (!menu.contains(e.target)) menu.open = false; }); // not "click": iPhones send none for a tap on the page itself
               document.addEventListener("keydown", function (e) { if (e.key === "Escape" && menu.open) { menu.open = false; menu.querySelector("summary").focus(); } });
             })();
           </script>
@@ -146,7 +146,7 @@
           </summary>
           <ul>
             <li data-name="tower of time">
-              <a class="flex items-center gap-4 px-4 py-2.5" href="/game/tower-of-time">
+              <a class="flex items-center gap-4 px-4 py-2.5" href="/es/game/tower-of-time">
                 <span class="relative flex h-[45px] w-[96px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-gog-panel font-bold text-gog-muted" aria-hidden="true">T<img src="https://images.gog-statics.com/c3ef2332c0b7274735c0c75239a49f22fd42bff695b9457ecb6ca792c0c16c05_product_tile_256.webp" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" /></span>
                 <span class="min-w-0 flex-1">
                   <span class="name block font-semibold text-gog-ink">Tower of Time</span>
@@ -156,7 +156,7 @@
               </a>
             </li>
             <li data-name="wasteland 2 director&#39;s cut digital classic edition">
-              <a class="flex items-center gap-4 px-4 py-2.5" href="/game/wasteland-2-directors-cut-digital-classic-edition">
+              <a class="flex items-center gap-4 px-4 py-2.5" href="/es/game/wasteland-2-directors-cut-digital-classic-edition">
                 <span class="relative flex h-[45px] w-[96px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-gog-panel font-bold text-gog-muted" aria-hidden="true">W<img src="https://images.gog-statics.com/2453b2b7515ff0409ff22399f1d510ac36fbcf433cac01e3ae45d183a8254a86_product_tile_256.webp" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" /></span>
                 <span class="min-w-0 flex-1">
                   <span class="name block font-semibold text-gog-ink">Wasteland 2 Director&#39;s Cut Digital Classic Edition</span>
@@ -174,7 +174,7 @@
           </summary>
           <ul>
             <li data-name="freespace 2">
-              <a class="flex items-center gap-4 px-4 py-2.5" href="/game/freespace-2">
+              <a class="flex items-center gap-4 px-4 py-2.5" href="/es/game/freespace-2">
                 <span class="relative flex h-[45px] w-[96px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-gog-panel font-bold text-gog-muted" aria-hidden="true">F<img src="https://images.gog-statics.com/d73f470c34ac19b3f35638d177689507d2663d9974c0b3ff4e5c6e733f916e2d_product_tile_256.webp" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" /></span>
                 <span class="min-w-0 flex-1">
                   <span class="name block font-semibold text-gog-ink">Freespace 2</span>
@@ -192,7 +192,7 @@
           </summary>
           <ul>
             <li data-name="toonstruck">
-              <a class="flex items-center gap-4 px-4 py-2.5" href="/game/toonstruck">
+              <a class="flex items-center gap-4 px-4 py-2.5" href="/es/game/toonstruck">
                 <span class="relative flex h-[45px] w-[96px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-gog-panel font-bold text-gog-muted" aria-hidden="true">T<img src="https://images.gog-statics.com/ea856a7a7d3e2f6e68e3dff58127424d3404173bf611264d5898450f57f0c360_product_tile_256.webp" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" /></span>
                 <span class="min-w-0 flex-1">
                   <span class="name block font-semibold text-gog-ink">Toonstruck</span>
@@ -210,7 +210,7 @@
           </summary>
           <ul>
             <li data-name="obduction ®">
-              <a class="flex items-center gap-4 px-4 py-2.5" href="/game/obduction">
+              <a class="flex items-center gap-4 px-4 py-2.5" href="/es/game/obduction">
                 <span class="relative flex h-[45px] w-[96px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-gog-panel font-bold text-gog-muted" aria-hidden="true">O<img src="https://images.gog-statics.com/241212a359c580bf23eb418118a7a8841262030d2e09d14e38e52768c7dc19f3_product_tile_256.webp" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" /></span>
                 <span class="min-w-0 flex-1">
                   <span class="name block font-semibold text-gog-ink">Obduction ®</span>
@@ -253,7 +253,7 @@
       // The menu of older years closes on a click elsewhere or Escape.
       var older = document.querySelector(".years details");
       if (older) {
-        document.addEventListener("click", function (e) { if (!older.contains(e.target)) older.open = false; });
+        document.addEventListener("pointerdown", function (e) { if (!older.contains(e.target)) older.open = false; }); // not "click": iPhones send none for a tap on the page itself
         document.addEventListener("keydown", function (e) { if (e.key === "Escape") older.open = false; });
       }
       // Search covers every year. The list of names is fetched once, on the first search.

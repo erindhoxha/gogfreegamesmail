@@ -1,7 +1,7 @@
 /* Language menu (server/i18n.js switcher), in every page's nav: a globe and the current language's
    code, opening a list of every language. A <details>, so it works with a keyboard and without
    JavaScript. The same as on the Epic and Steam sites, in GOG's colours. */
-.lang-menu { position: relative; margin-inline-start: 8px; } /* apart from the Subscribe button before it */
+.lang-menu { position: relative; margin-inline-start: 4px; } /* as far from Subscribe as Subscribe is from the link before it */
 .lang-menu summary {
   display: flex; align-items: center; gap: 6px; padding: 6px 8px; border-radius: 6px;
   color: #9a8fab; font-size: 14px; font-weight: 600; cursor: pointer; list-style: none; white-space: nowrap;
@@ -24,7 +24,6 @@
 /* Phones: the menu only shows the code, and Advertise (for sponsors) gives its space to it. */
 @media (max-width: 560px) {
   .site-nav-advertise { display: none; }
-  .lang-menu { margin-inline-start: 6px; }
   .lang-menu summary { padding: 6px; }
   .lang-menu ul { position: fixed; top: 60px; right: 12px; left: 12px; width: auto; max-width: none; }
   [dir="rtl"] .lang-menu ul { right: 12px; left: 12px; }

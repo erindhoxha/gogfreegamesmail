@@ -109,7 +109,7 @@
           <script>
             (function () {
               var menu = document.currentScript.previousElementSibling;
-              document.addEventListener("click", function (e) { if (!menu.contains(e.target)) menu.open = false; });
+              document.addEventListener("pointerdown", function (e) { if (!menu.contains(e.target)) menu.open = false; }); // not "click": iPhones send none for a tap on the page itself
               document.addEventListener("keydown", function (e) { if (e.key === "Escape" && menu.open) { menu.open = false; menu.querySelector("summary").focus(); } });
             })();
           </script>
@@ -146,7 +146,7 @@
           </summary>
           <ul>
             <li data-name="x-morph: defense complete edition">
-              <a class="flex items-center gap-4 px-4 py-2.5" href="/game/x-morph-defense-complete-edition">
+              <a class="flex items-center gap-4 px-4 py-2.5" href="/zh/game/x-morph-defense-complete-edition">
                 <span class="relative flex h-[45px] w-[96px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-gog-panel font-bold text-gog-muted" aria-hidden="true">X<img src="https://images.gog-statics.com/79b952206586baecd5f90ef5e91ad67824961797f42b1a15081399d8391a8dd7_product_tile_256.webp" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" /></span>
                 <span class="min-w-0 flex-1">
                   <span class="name block font-semibold text-gog-ink">X-Morph: Defense Complete Edition</span>
@@ -166,7 +166,7 @@
               </a>
             </li>
             <li data-name="shadow tactics: blades of the shogun">
-              <a class="flex items-center gap-4 px-4 py-2.5" href="/game/shadow-tactics-blades-of-the-shogun">
+              <a class="flex items-center gap-4 px-4 py-2.5" href="/zh/game/shadow-tactics-blades-of-the-shogun">
                 <span class="relative flex h-[45px] w-[96px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-gog-panel font-bold text-gog-muted" aria-hidden="true">S<img src="https://images.gog-statics.com/031975c83099286b46e50b7dfac67f3637fd8b884ca065315ba2ed04ddacc61b_product_tile_256.webp" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" /></span>
                 <span class="min-w-0 flex-1">
                   <span class="name block font-semibold text-gog-ink">Shadow Tactics: Blades of the Shogun</span>
@@ -194,7 +194,7 @@
           </summary>
           <ul>
             <li data-name="steamworld dig 2">
-              <a class="flex items-center gap-4 px-4 py-2.5" href="/game/steamworld-dig-2">
+              <a class="flex items-center gap-4 px-4 py-2.5" href="/zh/game/steamworld-dig-2">
                 <span class="relative flex h-[45px] w-[96px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-gog-panel font-bold text-gog-muted" aria-hidden="true">S<img src="https://images.gog-statics.com/5654f925afb8116ac9522f4834774cb1cae87e478ad023e02c7f96ac2d7f2b0e_product_tile_256.webp" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" /></span>
                 <span class="min-w-0 flex-1">
                   <span class="name block font-semibold text-gog-ink">SteamWorld Dig 2</span>
@@ -280,7 +280,7 @@
               </a>
             </li>
             <li data-name="syberia">
-              <a class="flex items-center gap-4 px-4 py-2.5" href="/game/syberia">
+              <a class="flex items-center gap-4 px-4 py-2.5" href="/zh/game/syberia">
                 <span class="relative flex h-[45px] w-[96px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-gog-panel font-bold text-gog-muted" aria-hidden="true">S<img src="https://images.gog-statics.com/562431b824d67e15a3b04930a4534292f7b60ac31cdd10f64a38f809d09e7aed_product_tile_256.webp" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" /></span>
                 <span class="min-w-0 flex-1">
                   <span class="name block font-semibold text-gog-ink">Syberia</span>
@@ -290,7 +290,7 @@
               </a>
             </li>
             <li data-name="syberia ii">
-              <a class="flex items-center gap-4 px-4 py-2.5" href="/game/syberia-ii">
+              <a class="flex items-center gap-4 px-4 py-2.5" href="/zh/game/syberia-ii">
                 <span class="relative flex h-[45px] w-[96px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-gog-panel font-bold text-gog-muted" aria-hidden="true">S<img src="https://images.gog-statics.com/0cdfa04271c7b1c5bea9e0b4d6cccb2111a5aa601337697ce9bd0c4f96a01e64_product_tile_256.webp" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" /></span>
                 <span class="min-w-0 flex-1">
                   <span class="name block font-semibold text-gog-ink">Syberia II</span>
@@ -308,7 +308,7 @@
           </summary>
           <ul>
             <li data-name="shadowrun trilogy">
-              <a class="flex items-center gap-4 px-4 py-2.5" href="/game/shadowrun-trilogy">
+              <a class="flex items-center gap-4 px-4 py-2.5" href="/zh/game/shadowrun-trilogy">
                 <span class="relative flex h-[45px] w-[96px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-gog-panel font-bold text-gog-muted" aria-hidden="true">S<img src="https://images.gog-statics.com/17fe7fe787fa2ea3cd894f94d5425799f2ea2fdcfe05a29367b8dde98231a80d_product_tile_256.webp" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" /></span>
                 <span class="min-w-0 flex-1">
                   <span class="name block font-semibold text-gog-ink">Shadowrun Trilogy</span>
@@ -318,7 +318,7 @@
               </a>
             </li>
             <li data-name="absolute drift">
-              <a class="flex items-center gap-4 px-4 py-2.5" href="/game/absolute-drift">
+              <a class="flex items-center gap-4 px-4 py-2.5" href="/zh/game/absolute-drift">
                 <span class="relative flex h-[45px] w-[96px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-gog-panel font-bold text-gog-muted" aria-hidden="true">A<img src="https://images.gog-statics.com/2e30cb3aab01490e01ff04d0ef1e3f386d6414bc58cfb93add04353b553ff081_product_tile_256.webp" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" /></span>
                 <span class="min-w-0 flex-1">
                   <span class="name block font-semibold text-gog-ink">Absolute Drift</span>
@@ -328,7 +328,7 @@
               </a>
             </li>
             <li data-name="hellpoint">
-              <a class="flex items-center gap-4 px-4 py-2.5" href="/game/hellpoint">
+              <a class="flex items-center gap-4 px-4 py-2.5" href="/zh/game/hellpoint">
                 <span class="relative flex h-[45px] w-[96px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-gog-panel font-bold text-gog-muted" aria-hidden="true">H<img src="https://images.gog-statics.com/48d663a17cd97b2eba06e0d23fb1ecc51c6a4d38c64189bbd92d7321547525d5_product_tile_256.webp" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" /></span>
                 <span class="min-w-0 flex-1">
                   <span class="name block font-semibold text-gog-ink">Hellpoint</span>
@@ -356,7 +356,7 @@
           </summary>
           <ul>
             <li data-name="tonight we riot">
-              <a class="flex items-center gap-4 px-4 py-2.5" href="/game/tonight-we-riot">
+              <a class="flex items-center gap-4 px-4 py-2.5" href="/zh/game/tonight-we-riot">
                 <span class="relative flex h-[45px] w-[96px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-gog-panel font-bold text-gog-muted" aria-hidden="true">T<img src="https://images.gog-statics.com/4e04bf6980c83ef6c19cb5baa5c36a94859f78d0de14ec9d17f4fbc760fce358_product_tile_256.webp" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" /></span>
                 <span class="min-w-0 flex-1">
                   <span class="name block font-semibold text-gog-ink">Tonight We Riot</span>
@@ -384,7 +384,7 @@
           </summary>
           <ul>
             <li data-name="xiii">
-              <a class="flex items-center gap-4 px-4 py-2.5" href="/game/xiii">
+              <a class="flex items-center gap-4 px-4 py-2.5" href="/zh/game/xiii">
                 <span class="relative flex h-[45px] w-[96px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-gog-panel font-bold text-gog-muted" aria-hidden="true">X<img src="https://images.gog-statics.com/c961f804cf039a4a1aecb56acbf51788f2cc0f7c5bc04fa1283ac37eceff89fc_product_tile_256.webp" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" /></span>
                 <span class="min-w-0 flex-1">
                   <span class="name block font-semibold text-gog-ink">XIII</span>
@@ -409,7 +409,7 @@
       // The menu of older years closes on a click elsewhere or Escape.
       var older = document.querySelector(".years details");
       if (older) {
-        document.addEventListener("click", function (e) { if (!older.contains(e.target)) older.open = false; });
+        document.addEventListener("pointerdown", function (e) { if (!older.contains(e.target)) older.open = false; }); // not "click": iPhones send none for a tap on the page itself
         document.addEventListener("keydown", function (e) { if (e.key === "Escape") older.open = false; });
       }
       // Search covers every year. The list of names is fetched once, on the first search.

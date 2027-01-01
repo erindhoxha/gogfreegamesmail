@@ -109,7 +109,7 @@
           <script>
             (function () {
               var menu = document.currentScript.previousElementSibling;
-              document.addEventListener("click", function (e) { if (!menu.contains(e.target)) menu.open = false; });
+              document.addEventListener("pointerdown", function (e) { if (!menu.contains(e.target)) menu.open = false; }); // not "click": iPhones send none for a tap on the page itself
               document.addEventListener("keydown", function (e) { if (e.key === "Escape" && menu.open) { menu.open = false; menu.querySelector("summary").focus(); } });
             })();
           </script>
@@ -146,7 +146,7 @@
           </summary>
           <ul>
             <li data-name="stasis">
-              <a class="flex items-center gap-4 px-4 py-2.5" href="/game/stasis">
+              <a class="flex items-center gap-4 px-4 py-2.5" href="/ar/game/stasis">
                 <span class="relative flex h-[45px] w-[96px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-gog-panel font-bold text-gog-muted" aria-hidden="true">S<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/380150/header.jpg" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" /></span>
                 <span class="min-w-0 flex-1">
                   <span class="name block font-semibold text-gog-ink"><bdi>STASIS</bdi></span>
@@ -164,7 +164,7 @@
           </summary>
           <ul>
             <li data-name="warhammer 40,000: gladius - relics of war">
-              <a class="flex items-center gap-4 px-4 py-2.5" href="/game/warhammer-40000-gladius-relics-of-war">
+              <a class="flex items-center gap-4 px-4 py-2.5" href="/ar/game/warhammer-40000-gladius-relics-of-war">
                 <span class="relative flex h-[45px] w-[96px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-gog-panel font-bold text-gog-muted" aria-hidden="true">W<img src="https://images.gog-statics.com/fe0fa01266af131e0bc03535f070087a08f194e4bdcbb005e6315a4a1b075266_product_tile_256.webp" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" /></span>
                 <span class="min-w-0 flex-1">
                   <span class="name block font-semibold text-gog-ink"><bdi>Warhammer 40,000: Gladius - Relics of War</bdi></span>
@@ -182,7 +182,7 @@
           </summary>
           <ul>
             <li data-name="warhammer 40,000: rites of war">
-              <a class="flex items-center gap-4 px-4 py-2.5" href="/game/warhammer-40000-rites-of-war">
+              <a class="flex items-center gap-4 px-4 py-2.5" href="/ar/game/warhammer-40000-rites-of-war">
                 <span class="relative flex h-[45px] w-[96px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-gog-panel font-bold text-gog-muted" aria-hidden="true">W<img src="https://images.gog-statics.com/958a1e4668c50f72d2daffb9875bfa4437055f1b7507f16263654d96ceb29a60_product_tile_256.webp" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" /></span>
                 <span class="min-w-0 flex-1">
                   <span class="name block font-semibold text-gog-ink"><bdi>Warhammer 40,000: Rites of War</bdi></span>
@@ -200,7 +200,7 @@
           </summary>
           <ul>
             <li data-name="metro 2033 redux">
-              <a class="flex items-center gap-4 px-4 py-2.5" href="/game/metro-2033-redux">
+              <a class="flex items-center gap-4 px-4 py-2.5" href="/ar/game/metro-2033-redux">
                 <span class="relative flex h-[45px] w-[96px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-gog-panel font-bold text-gog-muted" aria-hidden="true">M<img src="https://images.gog-statics.com/5ce02a450ed46472f85e171fe3f8f6b09addb5c8b10e09cbe2e80a5ae9e5172b_product_tile_256.webp" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" /></span>
                 <span class="min-w-0 flex-1">
                   <span class="name block font-semibold text-gog-ink"><bdi>METRO 2033 Redux</bdi></span>
@@ -218,7 +218,7 @@
           </summary>
           <ul>
             <li data-name="amerzone: the explorer&#39;s legacy (1999)">
-              <a class="flex items-center gap-4 px-4 py-2.5" href="/game/amerzone-the-explorers-legacy-1999">
+              <a class="flex items-center gap-4 px-4 py-2.5" href="/ar/game/amerzone-the-explorers-legacy-1999">
                 <span class="relative flex h-[45px] w-[96px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-gog-panel font-bold text-gog-muted" aria-hidden="true">A<img src="https://images.gog-statics.com/5c5f1d2806fa7906f98336ab337ffd86e73d3d3c1a94da7d4f0950a92a37c47e_product_tile_256.webp" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" /></span>
                 <span class="min-w-0 flex-1">
                   <span class="name block font-semibold text-gog-ink"><bdi>Amerzone: The Explorer&#39;s Legacy (1999)</bdi></span>
@@ -243,7 +243,7 @@
       // The menu of older years closes on a click elsewhere or Escape.
       var older = document.querySelector(".years details");
       if (older) {
-        document.addEventListener("click", function (e) { if (!older.contains(e.target)) older.open = false; });
+        document.addEventListener("pointerdown", function (e) { if (!older.contains(e.target)) older.open = false; }); // not "click": iPhones send none for a tap on the page itself
         document.addEventListener("keydown", function (e) { if (e.key === "Escape") older.open = false; });
       }
       // Search covers every year. The list of names is fetched once, on the first search.

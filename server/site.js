@@ -192,7 +192,7 @@ function listRow(g, now, pages, lang = "en") {
   const t = T(lang);
   const live = isLive(g, now);
   const page = !live && pages?.get(gamePages.gameKey(g));
-  const link = page ? `href="${page.path}"` : `href="${esc(g.url)}" target="_blank" rel="noopener"`;
+  const link = page ? `href="${t.prefix}${page.path}"` : `href="${esc(g.url)}" target="_blank" rel="noopener"`;
   return `
             <li data-name="${esc(g.title.toLowerCase())}">
               <a class="flex items-center gap-4 px-4 py-2.5" ${link}>
@@ -427,7 +427,7 @@ function renderList(games, now, year, lang = "en") {
       // The menu of older years closes on a click elsewhere or Escape.
       var older = document.querySelector(".years details");
       if (older) {
-        document.addEventListener("click", function (e) { if (!older.contains(e.target)) older.open = false; });
+        document.addEventListener("pointerdown", function (e) { if (!older.contains(e.target)) older.open = false; }); // not "click": iPhones send none for a tap on the page itself
         document.addEventListener("keydown", function (e) { if (e.key === "Escape") older.open = false; });
       }
       // Search covers every year. The list of names is fetched once, on the first search.
@@ -571,14 +571,19 @@ function writeGamePages(games, now) {
   const info = gamePages.readInfo();
   const pages = gamePages.gamePages(games, info);
   const years = yearsOf(games).filter((y) => games.filter((g) => yearOf(g) === y).length >= MIN_INDEXED);
-  fs.mkdirSync(GAME_DIR, { recursive: true });
   const changed = {};
-  const keep = new Set();
-  for (const page of pages.values()) {
-    keep.add(`${page.slug}.html`);
-    changed[page.path] = writeIfChanged(path.join(GAME_DIR, `${page.slug}.html`), gamePages.render(page, pages, now, info, years));
+  // English in docs/game/, the other languages in docs/<prefix>/game/.
+  for (const lang of i18n.CODES) {
+    const { prefix } = i18n.LANGS[lang];
+    const dir = path.join(DOCS, prefix.slice(1), "game");
+    fs.mkdirSync(dir, { recursive: true });
+    const keep = new Set();
+    for (const page of pages.values()) {
+      keep.add(`${page.slug}.html`);
+      changed[`${prefix}${page.path}`] = writeIfChanged(path.join(dir, `${page.slug}.html`), gamePages.render(page, pages, now, info, years, lang));
+    }
+    for (const file of fs.readdirSync(dir)) if (file.endsWith(".html") && !keep.has(file)) fs.unlinkSync(path.join(dir, file));
   }
-  for (const file of fs.readdirSync(GAME_DIR)) if (file.endsWith(".html") && !keep.has(file)) fs.unlinkSync(path.join(GAME_DIR, file));
   return changed;
 }
 
@@ -613,7 +618,6 @@ function translatedHome(english, history, now, games, lang) {
     .replace(/\s*<iframe[^>]*>[\s\S]*?<\/iframe>/, "")
     .replace(/\s*<script type="text\/javascript" src="https:\/\/app\.mailjet\.com\/[^"]*"[^>]*><\/script>/, "")
     .replace('<div id="backup" hidden>', '<div id="backup">')
-    .replace('class="-mt-4 -mb-6 w-full scroll-mt-6 md:max-w-md"', 'class="w-full scroll-mt-6 md:max-w-md"')
     .replace('<html lang="en">', `<html lang="${t.hreflang}"${t.dir === "rtl" ? ' dir="rtl"' : ""}>`)
     .replace('content="en_US"', `content="${t.og}"`)
     .replace(/(<link rel="canonical" href=")[^"]*"/, `$1${url}"`)

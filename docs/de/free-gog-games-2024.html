@@ -109,7 +109,7 @@
           <script>
             (function () {
               var menu = document.currentScript.previousElementSibling;
-              document.addEventListener("click", function (e) { if (!menu.contains(e.target)) menu.open = false; });
+              document.addEventListener("pointerdown", function (e) { if (!menu.contains(e.target)) menu.open = false; }); // not "click": iPhones send none for a tap on the page itself
               document.addEventListener("keydown", function (e) { if (e.key === "Escape" && menu.open) { menu.open = false; menu.querySelector("summary").focus(); } });
             })();
           </script>
@@ -146,7 +146,7 @@
           </summary>
           <ul>
             <li data-name="vambrace: cold soul">
-              <a class="flex items-center gap-4 px-4 py-2.5" href="/game/vambrace-cold-soul">
+              <a class="flex items-center gap-4 px-4 py-2.5" href="/de/game/vambrace-cold-soul">
                 <span class="relative flex h-[45px] w-[96px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-gog-panel font-bold text-gog-muted" aria-hidden="true">V<img src="https://images.gog-statics.com/e4bd4829fe05534671abd1e5c7b315c3fbf64f9e7f6109ec4ae79545463eec91_product_tile_256.webp" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" /></span>
                 <span class="min-w-0 flex-1">
                   <span class="name block font-semibold text-gog-ink">Vambrace: Cold Soul</span>
@@ -156,7 +156,7 @@
               </a>
             </li>
             <li data-name="the dark eye: chains of satinav">
-              <a class="flex items-center gap-4 px-4 py-2.5" href="/game/the-dark-eye-chains-of-satinav">
+              <a class="flex items-center gap-4 px-4 py-2.5" href="/de/game/the-dark-eye-chains-of-satinav">
                 <span class="relative flex h-[45px] w-[96px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-gog-panel font-bold text-gog-muted" aria-hidden="true">T<img src="https://images.gog-statics.com/0328bcc4508ca255268ffd457d439ec1cc99db0faf52edab788fddda09bbc3cb_product_tile_256.webp" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" /></span>
                 <span class="min-w-0 flex-1">
                   <span class="name block font-semibold text-gog-ink">The Dark Eye: Chains of Satinav</span>
@@ -176,7 +176,7 @@
               </a>
             </li>
             <li data-name="the whispered world: special edition">
-              <a class="flex items-center gap-4 px-4 py-2.5" href="/game/the-whispered-world-special-edition">
+              <a class="flex items-center gap-4 px-4 py-2.5" href="/de/game/the-whispered-world-special-edition">
                 <span class="relative flex h-[45px] w-[96px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-gog-panel font-bold text-gog-muted" aria-hidden="true">T<img src="https://images.gog-statics.com/edb6a64af4bf97e540bfce7cca178b11a05b7f15572d369a577d54046e220f2c_product_tile_256.webp" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" /></span>
                 <span class="min-w-0 flex-1">
                   <span class="name block font-semibold text-gog-ink">The Whispered World: Special Edition</span>
@@ -194,7 +194,7 @@
           </summary>
           <ul>
             <li data-name="oaken">
-              <a class="flex items-center gap-4 px-4 py-2.5" href="/game/oaken">
+              <a class="flex items-center gap-4 px-4 py-2.5" href="/de/game/oaken">
                 <span class="relative flex h-[45px] w-[96px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-gog-panel font-bold text-gog-muted" aria-hidden="true">O<img src="https://images.gog-statics.com/0e92ab2da64177f6358a1bb02b1f6f289a64e45a4fcb0f9836a657c7040801f8_product_tile_256.webp" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" /></span>
                 <span class="min-w-0 flex-1">
                   <span class="name block font-semibold text-gog-ink">Oaken</span>
@@ -222,7 +222,7 @@
           </summary>
           <ul>
             <li data-name="coromon">
-              <a class="flex items-center gap-4 px-4 py-2.5" href="/game/coromon">
+              <a class="flex items-center gap-4 px-4 py-2.5" href="/de/game/coromon">
                 <span class="relative flex h-[45px] w-[96px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-gog-panel font-bold text-gog-muted" aria-hidden="true">C<img src="https://images.gog-statics.com/9e2fb1698fb7887d058f26daa3441927dda314004a324e241fba5aa0e24c5990_product_tile_256.webp" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" /></span>
                 <span class="min-w-0 flex-1">
                   <span class="name block font-semibold text-gog-ink">Coromon</span>
@@ -242,7 +242,7 @@
               </a>
             </li>
             <li data-name="monster train">
-              <a class="flex items-center gap-4 px-4 py-2.5" href="/game/monster-train">
+              <a class="flex items-center gap-4 px-4 py-2.5" href="/de/game/monster-train">
                 <span class="relative flex h-[45px] w-[96px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-gog-panel font-bold text-gog-muted" aria-hidden="true">M<img src="https://images.gog-statics.com/6eed0937ce6a8247d76538d307d4314075245eec9e6dcbf799de74688082c50d_product_tile_256.webp" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" /></span>
                 <span class="min-w-0 flex-1">
                   <span class="name block font-semibold text-gog-ink">Monster Train</span>
@@ -252,7 +252,7 @@
               </a>
             </li>
             <li data-name="pumpkin jack">
-              <a class="flex items-center gap-4 px-4 py-2.5" href="/game/pumpkin-jack">
+              <a class="flex items-center gap-4 px-4 py-2.5" href="/de/game/pumpkin-jack">
                 <span class="relative flex h-[45px] w-[96px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-gog-panel font-bold text-gog-muted" aria-hidden="true">P<img src="https://images.gog-statics.com/47922828215edf9deb62bddda313c3543b9a96a06aec0c5364748ad066f1ecf5_product_tile_256.webp" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" /></span>
                 <span class="min-w-0 flex-1">
                   <span class="name block font-semibold text-gog-ink">Pumpkin Jack</span>
@@ -262,7 +262,7 @@
               </a>
             </li>
             <li data-name="the gunk">
-              <a class="flex items-center gap-4 px-4 py-2.5" href="/game/the-gunk">
+              <a class="flex items-center gap-4 px-4 py-2.5" href="/de/game/the-gunk">
                 <span class="relative flex h-[45px] w-[96px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-gog-panel font-bold text-gog-muted" aria-hidden="true">T<img src="https://images.gog-statics.com/2afd5d08b09126fe1b2c33bba7f3a9472abbc7ad5134702e17d0a60ef6df61be_product_tile_256.webp" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" /></span>
                 <span class="min-w-0 flex-1">
                   <span class="name block font-semibold text-gog-ink">The Gunk</span>
@@ -290,7 +290,7 @@
           </summary>
           <ul>
             <li data-name="once upon a jester">
-              <a class="flex items-center gap-4 px-4 py-2.5" href="/game/once-upon-a-jester">
+              <a class="flex items-center gap-4 px-4 py-2.5" href="/de/game/once-upon-a-jester">
                 <span class="relative flex h-[45px] w-[96px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-gog-panel font-bold text-gog-muted" aria-hidden="true">O<img src="https://images.gog-statics.com/c8083f54177e6886536be18e83ee7b19c8447eef0302b337f9098a212fbefb3e_product_tile_256.webp" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" /></span>
                 <span class="min-w-0 flex-1">
                   <span class="name block font-semibold text-gog-ink">Once Upon a Jester</span>
@@ -308,7 +308,7 @@
           </summary>
           <ul>
             <li data-name="tropico 4">
-              <a class="flex items-center gap-4 px-4 py-2.5" href="/game/tropico-4">
+              <a class="flex items-center gap-4 px-4 py-2.5" href="/de/game/tropico-4">
                 <span class="relative flex h-[45px] w-[96px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-gog-panel font-bold text-gog-muted" aria-hidden="true">T<img src="https://images.gog-statics.com/300233865db32ae17ec06cb494151a20719d4eb080fe097340c40334a254139b_product_tile_256.webp" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" /></span>
                 <span class="min-w-0 flex-1">
                   <span class="name block font-semibold text-gog-ink">Tropico 4</span>
@@ -318,7 +318,7 @@
               </a>
             </li>
             <li data-name="intravenous">
-              <a class="flex items-center gap-4 px-4 py-2.5" href="/game/intravenous">
+              <a class="flex items-center gap-4 px-4 py-2.5" href="/de/game/intravenous">
                 <span class="relative flex h-[45px] w-[96px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-gog-panel font-bold text-gog-muted" aria-hidden="true">I<img src="https://images.gog-statics.com/ebbd9dccd2d23cd70e9b812afda6ba121429bdccb80f0b28f368162742bbf24e_product_tile_256.webp" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" /></span>
                 <span class="min-w-0 flex-1">
                   <span class="name block font-semibold text-gog-ink">Intravenous</span>
@@ -354,7 +354,7 @@
           </summary>
           <ul>
             <li data-name="shadows: awakening">
-              <a class="flex items-center gap-4 px-4 py-2.5" href="/game/shadows-awakening">
+              <a class="flex items-center gap-4 px-4 py-2.5" href="/de/game/shadows-awakening">
                 <span class="relative flex h-[45px] w-[96px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-gog-panel font-bold text-gog-muted" aria-hidden="true">S<img src="https://images.gog-statics.com/5f8cba7a7a088af20ece417986347b40b3e9d0ada4d0972335702d06aa6e642e_product_tile_256.webp" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" /></span>
                 <span class="min-w-0 flex-1">
                   <span class="name block font-semibold text-gog-ink">Shadows: Awakening</span>
@@ -372,7 +372,7 @@
           </summary>
           <ul>
             <li data-name="warhammer 40,000: gladius - relics of war">
-              <a class="flex items-center gap-4 px-4 py-2.5" href="/game/warhammer-40000-gladius-relics-of-war">
+              <a class="flex items-center gap-4 px-4 py-2.5" href="/de/game/warhammer-40000-gladius-relics-of-war">
                 <span class="relative flex h-[45px] w-[96px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-gog-panel font-bold text-gog-muted" aria-hidden="true">W<img src="https://images.gog-statics.com/fe0fa01266af131e0bc03535f070087a08f194e4bdcbb005e6315a4a1b075266_product_tile_256.webp" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" /></span>
                 <span class="min-w-0 flex-1">
                   <span class="name block font-semibold text-gog-ink">Warhammer 40,000: Gladius - Relics of War</span>
@@ -390,7 +390,7 @@
           </summary>
           <ul>
             <li data-name="hammerting">
-              <a class="flex items-center gap-4 px-4 py-2.5" href="/game/hammerting">
+              <a class="flex items-center gap-4 px-4 py-2.5" href="/de/game/hammerting">
                 <span class="relative flex h-[45px] w-[96px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-gog-panel font-bold text-gog-muted" aria-hidden="true">H<img src="https://images.gog-statics.com/4f3b88d25e923df172eda894002a38369dbd358a6eacc9effe8f719d8f83bd8c_product_tile_256.webp" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" /></span>
                 <span class="min-w-0 flex-1">
                   <span class="name block font-semibold text-gog-ink">Hammerting</span>
@@ -400,7 +400,7 @@
               </a>
             </li>
             <li data-name="book of demons">
-              <a class="flex items-center gap-4 px-4 py-2.5" href="/game/book-of-demons">
+              <a class="flex items-center gap-4 px-4 py-2.5" href="/de/game/book-of-demons">
                 <span class="relative flex h-[45px] w-[96px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-gog-panel font-bold text-gog-muted" aria-hidden="true">B<img src="https://images.gog-statics.com/d9d03ff8ba239fc9bb49308ada8c734aee945b35426496d255157ab3ce37f581_product_tile_256.webp" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" /></span>
                 <span class="min-w-0 flex-1">
                   <span class="name block font-semibold text-gog-ink">Book of Demons</span>
@@ -436,7 +436,7 @@
           </summary>
           <ul>
             <li data-name="the beast inside">
-              <a class="flex items-center gap-4 px-4 py-2.5" href="/game/the-beast-inside">
+              <a class="flex items-center gap-4 px-4 py-2.5" href="/de/game/the-beast-inside">
                 <span class="relative flex h-[45px] w-[96px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-gog-panel font-bold text-gog-muted" aria-hidden="true">T<img src="https://images.gog-statics.com/9d7844741c2e98d156d9c0b8b2b7b90e21a9c743fd962b4c00ea53b023dc221b_product_tile_256.webp" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" /></span>
                 <span class="min-w-0 flex-1">
                   <span class="name block font-semibold text-gog-ink">The Beast Inside</span>
@@ -446,7 +446,7 @@
               </a>
             </li>
             <li data-name="mordheim: city of the damned">
-              <a class="flex items-center gap-4 px-4 py-2.5" href="/game/mordheim-city-of-the-damned">
+              <a class="flex items-center gap-4 px-4 py-2.5" href="/de/game/mordheim-city-of-the-damned">
                 <span class="relative flex h-[45px] w-[96px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-gog-panel font-bold text-gog-muted" aria-hidden="true">M<img src="https://images.gog-statics.com/883e6d09daaf73b4ed7fa623273204c4af18d8a408ae31b556920cd6c0459ed0_product_tile_256.webp" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" /></span>
                 <span class="min-w-0 flex-1">
                   <span class="name block font-semibold text-gog-ink">Mordheim: City of the Damned</span>
@@ -471,7 +471,7 @@
       // The menu of older years closes on a click elsewhere or Escape.
       var older = document.querySelector(".years details");
       if (older) {
-        document.addEventListener("click", function (e) { if (!older.contains(e.target)) older.open = false; });
+        document.addEventListener("pointerdown", function (e) { if (!older.contains(e.target)) older.open = false; }); // not "click": iPhones send none for a tap on the page itself
         document.addEventListener("keydown", function (e) { if (e.key === "Escape") older.open = false; });
       }
       // Search covers every year. The list of names is fetched once, on the first search.

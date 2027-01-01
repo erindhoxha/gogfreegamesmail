@@ -109,7 +109,7 @@
           <script>
             (function () {
               var menu = document.currentScript.previousElementSibling;
-              document.addEventListener("click", function (e) { if (!menu.contains(e.target)) menu.open = false; });
+              document.addEventListener("pointerdown", function (e) { if (!menu.contains(e.target)) menu.open = false; }); // not "click": iPhones send none for a tap on the page itself
               document.addEventListener("keydown", function (e) { if (e.key === "Escape" && menu.open) { menu.open = false; menu.querySelector("summary").focus(); } });
             })();
           </script>
@@ -146,7 +146,7 @@
           </summary>
           <ul>
             <li data-name="daymare: 1998">
-              <a class="flex items-center gap-4 px-4 py-2.5" href="/game/daymare-1998">
+              <a class="flex items-center gap-4 px-4 py-2.5" href="/ja/game/daymare-1998">
                 <span class="relative flex h-[45px] w-[96px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-gog-panel font-bold text-gog-muted" aria-hidden="true">D<img src="https://images.gog-statics.com/2e45a6a84c14e124fe2260a1b9d096740df546314ecc6055a7d78983b6967a67_product_tile_256.webp" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" /></span>
                 <span class="min-w-0 flex-1">
                   <span class="name block font-semibold text-gog-ink">Daymare: 1998</span>
@@ -156,7 +156,7 @@
               </a>
             </li>
             <li data-name="worms revolution gold edition">
-              <a class="flex items-center gap-4 px-4 py-2.5" href="/game/worms-revolution-gold-edition">
+              <a class="flex items-center gap-4 px-4 py-2.5" href="/ja/game/worms-revolution-gold-edition">
                 <span class="relative flex h-[45px] w-[96px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-gog-panel font-bold text-gog-muted" aria-hidden="true">W<img src="https://images.gog-statics.com/f3f88804947ca5f684f2b7547c6ae2f35fde5aaa71cdfdc24dec27e9e192d76c_product_tile_256.webp" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" /></span>
                 <span class="min-w-0 flex-1">
                   <span class="name block font-semibold text-gog-ink">Worms Revolution Gold Edition</span>
@@ -166,7 +166,7 @@
               </a>
             </li>
             <li data-name="greak: memories of azur">
-              <a class="flex items-center gap-4 px-4 py-2.5" href="/game/greak-memories-of-azur">
+              <a class="flex items-center gap-4 px-4 py-2.5" href="/ja/game/greak-memories-of-azur">
                 <span class="relative flex h-[45px] w-[96px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-gog-panel font-bold text-gog-muted" aria-hidden="true">G<img src="https://images.gog-statics.com/4d2508cf24589d577bb7b19ae728a0d75914e57519394255e48c1353bcd7adaa_product_tile_256.webp" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" /></span>
                 <span class="min-w-0 flex-1">
                   <span class="name block font-semibold text-gog-ink">Greak: Memories of Azur</span>
@@ -186,7 +186,7 @@
               </a>
             </li>
             <li data-name="king of seas">
-              <a class="flex items-center gap-4 px-4 py-2.5" href="/game/king-of-seas">
+              <a class="flex items-center gap-4 px-4 py-2.5" href="/ja/game/king-of-seas">
                 <span class="relative flex h-[45px] w-[96px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-gog-panel font-bold text-gog-muted" aria-hidden="true">K<img src="https://images.gog-statics.com/c30319cf8c65f2a0a1006923ce0f48f77c3a7151f9992821b0d10cbdafb587e9_product_tile_256.webp" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" /></span>
                 <span class="min-w-0 flex-1">
                   <span class="name block font-semibold text-gog-ink">King of Seas</span>
@@ -196,7 +196,7 @@
               </a>
             </li>
             <li data-name="ghost of a tale">
-              <a class="flex items-center gap-4 px-4 py-2.5" href="/game/ghost-of-a-tale">
+              <a class="flex items-center gap-4 px-4 py-2.5" href="/ja/game/ghost-of-a-tale">
                 <span class="relative flex h-[45px] w-[96px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-gog-panel font-bold text-gog-muted" aria-hidden="true">G<img src="https://images.gog-statics.com/d7d01f3b7ef46b7aa0559490ffafc930e111976d74936074f217f1f366d04f86_product_tile_256.webp" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" /></span>
                 <span class="min-w-0 flex-1">
                   <span class="name block font-semibold text-gog-ink">Ghost of a Tale</span>
@@ -224,7 +224,7 @@
               </a>
             </li>
             <li data-name="narita boy">
-              <a class="flex items-center gap-4 px-4 py-2.5" href="/game/narita-boy">
+              <a class="flex items-center gap-4 px-4 py-2.5" href="/ja/game/narita-boy">
                 <span class="relative flex h-[45px] w-[96px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-gog-panel font-bold text-gog-muted" aria-hidden="true">N<img src="https://images.gog-statics.com/381ff77fa8bcf9abe8d94152d61c1092dc5a4871f89fb3101cf58675c09f7295_product_tile_256.webp" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" /></span>
                 <span class="min-w-0 flex-1">
                   <span class="name block font-semibold text-gog-ink">Narita Boy</span>
@@ -252,7 +252,7 @@
               </a>
             </li>
             <li data-name="genesis alpha one deluxe edition">
-              <a class="flex items-center gap-4 px-4 py-2.5" href="/game/genesis-alpha-one-deluxe-edition">
+              <a class="flex items-center gap-4 px-4 py-2.5" href="/ja/game/genesis-alpha-one-deluxe-edition">
                 <span class="relative flex h-[45px] w-[96px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-gog-panel font-bold text-gog-muted" aria-hidden="true">G<img src="https://images.gog-statics.com/a8ab44a298480c2b187e3f9aa9ae3bb3d1a5e9155571c9c8fab5c82cc7202061_product_tile_256.webp" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" /></span>
                 <span class="min-w-0 flex-1">
                   <span class="name block font-semibold text-gog-ink">Genesis Alpha One Deluxe Edition</span>
@@ -280,7 +280,7 @@
               </a>
             </li>
             <li data-name="immortal redneck">
-              <a class="flex items-center gap-4 px-4 py-2.5" href="/game/immortal-redneck">
+              <a class="flex items-center gap-4 px-4 py-2.5" href="/ja/game/immortal-redneck">
                 <span class="relative flex h-[45px] w-[96px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-gog-panel font-bold text-gog-muted" aria-hidden="true">I<img src="https://images.gog-statics.com/f8387855fa8cadfccb422a584e079f00fec37380adba91a47c72a6d06c8fb8ef_product_tile_256.webp" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" /></span>
                 <span class="min-w-0 flex-1">
                   <span class="name block font-semibold text-gog-ink">Immortal Redneck</span>
@@ -298,7 +298,7 @@
           </summary>
           <ul>
             <li data-name="lovecraft&#39;s untold stories">
-              <a class="flex items-center gap-4 px-4 py-2.5" href="/game/lovecrafts-untold-stories">
+              <a class="flex items-center gap-4 px-4 py-2.5" href="/ja/game/lovecrafts-untold-stories">
                 <span class="relative flex h-[45px] w-[96px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-gog-panel font-bold text-gog-muted" aria-hidden="true">L<img src="https://images.gog-statics.com/6c56651c2b638a2253a7e1e01c1c8b7b09d692051e2b063e53daf32daf1cd949_product_tile_256.webp" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" /></span>
                 <span class="min-w-0 flex-1">
                   <span class="name block font-semibold text-gog-ink">Lovecraft&#39;s Untold Stories</span>
@@ -318,7 +318,7 @@
               </a>
             </li>
             <li data-name="stasis">
-              <a class="flex items-center gap-4 px-4 py-2.5" href="/game/stasis">
+              <a class="flex items-center gap-4 px-4 py-2.5" href="/ja/game/stasis">
                 <span class="relative flex h-[45px] w-[96px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-gog-panel font-bold text-gog-muted" aria-hidden="true">S<img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/380150/header.jpg" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" /></span>
                 <span class="min-w-0 flex-1">
                   <span class="name block font-semibold text-gog-ink">STASIS</span>
@@ -336,7 +336,7 @@
           </summary>
           <ul>
             <li data-name="virtuaverse">
-              <a class="flex items-center gap-4 px-4 py-2.5" href="/game/virtuaverse">
+              <a class="flex items-center gap-4 px-4 py-2.5" href="/ja/game/virtuaverse">
                 <span class="relative flex h-[45px] w-[96px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-gog-panel font-bold text-gog-muted" aria-hidden="true">V<img src="https://images.gog-statics.com/9cc3b38ecefc0bd7ea8cd5cb939ac402a0d9aeee88c951979cdec8b07cb5be71_product_tile_256.webp" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" /></span>
                 <span class="min-w-0 flex-1">
                   <span class="name block font-semibold text-gog-ink">VirtuaVerse</span>
@@ -356,7 +356,7 @@
               </a>
             </li>
             <li data-name="beautiful desolation">
-              <a class="flex items-center gap-4 px-4 py-2.5" href="/game/beautiful-desolation">
+              <a class="flex items-center gap-4 px-4 py-2.5" href="/ja/game/beautiful-desolation">
                 <span class="relative flex h-[45px] w-[96px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-gog-panel font-bold text-gog-muted" aria-hidden="true">B<img src="https://images.gog-statics.com/94f51548505272104e98243e46b1c8872e6bc165a0412b9bde56128320517363_product_tile_256.webp" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" /></span>
                 <span class="min-w-0 flex-1">
                   <span class="name block font-semibold text-gog-ink">BEAUTIFUL DESOLATION</span>
@@ -366,7 +366,7 @@
               </a>
             </li>
             <li data-name="shantae and the pirate&#39;s curse">
-              <a class="flex items-center gap-4 px-4 py-2.5" href="/game/shantae-and-the-pirates-curse">
+              <a class="flex items-center gap-4 px-4 py-2.5" href="/ja/game/shantae-and-the-pirates-curse">
                 <span class="relative flex h-[45px] w-[96px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-gog-panel font-bold text-gog-muted" aria-hidden="true">S<img src="https://images.gog-statics.com/646dc0d893924086747e4498835f0f30f1c10576fecd2d38262396ea65762cbb_product_tile_256.webp" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" /></span>
                 <span class="min-w-0 flex-1">
                   <span class="name block font-semibold text-gog-ink">Shantae and the Pirate&#39;s Curse</span>
@@ -424,7 +424,7 @@
               </a>
             </li>
             <li data-name="iris and the giant">
-              <a class="flex items-center gap-4 px-4 py-2.5" href="/game/iris-and-the-giant">
+              <a class="flex items-center gap-4 px-4 py-2.5" href="/ja/game/iris-and-the-giant">
                 <span class="relative flex h-[45px] w-[96px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-gog-panel font-bold text-gog-muted" aria-hidden="true">I<img src="https://images.gog-statics.com/1aaa1c61a8d6c77c40353bc74b3f0286c4dd61d6641a7028d5db84df053bcfdd_product_tile_256.webp" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" /></span>
                 <span class="min-w-0 flex-1">
                   <span class="name block font-semibold text-gog-ink">Iris and the Giant</span>
@@ -442,7 +442,7 @@
           </summary>
           <ul>
             <li data-name="thea 2: the shattering">
-              <a class="flex items-center gap-4 px-4 py-2.5" href="/game/thea-2-the-shattering">
+              <a class="flex items-center gap-4 px-4 py-2.5" href="/ja/game/thea-2-the-shattering">
                 <span class="relative flex h-[45px] w-[96px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-gog-panel font-bold text-gog-muted" aria-hidden="true">T<img src="https://images.gog-statics.com/0aca3039ce638f7f20e64a4b0f74f40a67e1ffeac00ebb1985d401a22022ceb9_product_tile_256.webp" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" /></span>
                 <span class="min-w-0 flex-1">
                   <span class="name block font-semibold text-gog-ink">Thea 2: The Shattering</span>
@@ -460,7 +460,7 @@
           </summary>
           <ul>
             <li data-name="iratus: lord of the dead">
-              <a class="flex items-center gap-4 px-4 py-2.5" href="/game/iratus-lord-of-the-dead">
+              <a class="flex items-center gap-4 px-4 py-2.5" href="/ja/game/iratus-lord-of-the-dead">
                 <span class="relative flex h-[45px] w-[96px] shrink-0 items-center justify-center overflow-hidden rounded-md bg-gog-panel font-bold text-gog-muted" aria-hidden="true">I<img src="https://images.gog-statics.com/30fabe91d99d79b7da4d69d9b4ed2451b42bc18c277a02ce5762a2f878266044_product_tile_256.webp" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" /></span>
                 <span class="min-w-0 flex-1">
                   <span class="name block font-semibold text-gog-ink">Iratus: Lord of the Dead</span>
@@ -485,7 +485,7 @@
       // The menu of older years closes on a click elsewhere or Escape.
       var older = document.querySelector(".years details");
       if (older) {
-        document.addEventListener("click", function (e) { if (!older.contains(e.target)) older.open = false; });
+        document.addEventListener("pointerdown", function (e) { if (!older.contains(e.target)) older.open = false; }); // not "click": iPhones send none for a tap on the page itself
         document.addEventListener("keydown", function (e) { if (e.key === "Escape") older.open = false; });
       }
       // Search covers every year. The list of names is fetched once, on the first search.
