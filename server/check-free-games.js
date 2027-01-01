@@ -4,7 +4,9 @@ const Mailjet = require("node-mailjet");
 const { fetchFreeToKeep } = require("./gog");
 const { readState, writeState, gameKey } = require("./state");
 const { readHistory, writeHistory, recordFound } = require("./history");
-const { buildSite } = require("./site");
+const fs = require("fs");
+const { buildSite, allGames, PAST_FILE } = require("./site");
+const { updateInfo } = require("./game-pages");
 const { buildSubject, buildHtml, buildText } = require("./email");
 const { sponsorFor } = require("./sponsor");
 const { createDraft, sendReminder, isUrgent, isExpired, nextDigestAt, requireEnv } = require("./draft-digest");
@@ -94,6 +96,9 @@ async function main() {
     const history = readHistory();
     const added = recordFound(history, found, now);
     writeHistory(history);
+    // GOG's details (description, developer, normal price) for games it hasn't looked up yet.
+    const past = fs.existsSync(PAST_FILE) ? JSON.parse(fs.readFileSync(PAST_FILE, "utf8")) : [];
+    await updateInfo(allGames(history, past), now);
     const { listChanged, homeChanged } = buildSite(now);
     console.log(`history: ${added} new, ${history.length} total; site ${listChanged || homeChanged ? "updated" : "unchanged"}`);
   } catch (error) {

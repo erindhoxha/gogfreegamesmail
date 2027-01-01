@@ -14,6 +14,7 @@ const path = require("path");
 const crypto = require("crypto");
 const { readHistory, dayOf } = require("./history");
 const { buildWelcomeHtml, buildWelcomeText } = require("./email");
+const gamePages = require("./game-pages");
 
 const DOCS = path.join(__dirname, "..", "docs");
 const SITE = "https://gogfreegamesmail.com";
@@ -172,11 +173,14 @@ function renderHome(history, now, games, withYears) {
 
 // ---- List page --------------------------------------------------------------------------
 
-function listRow(g, now) {
+// A past giveaway of a game with its own page links there; one that's free now links to GOG.
+function listRow(g, now, pages) {
   const live = isLive(g, now);
+  const page = !live && pages?.get(gamePages.gameKey(g));
+  const link = page ? `href="${page.path}"` : `href="${esc(g.url)}" target="_blank" rel="noopener"`;
   return `
             <li data-name="${esc(g.title.toLowerCase())}">
-              <a class="flex items-center gap-4 px-4 py-2.5" href="${esc(g.url)}" target="_blank" rel="noopener">
+              <a class="flex items-center gap-4 px-4 py-2.5" ${link}>
                 ${thumb(g, "h-[45px] w-[96px]")}
                 <span class="min-w-0 flex-1">
                   <span class="name block font-semibold text-gog-ink">${esc(g.title)}${live ? ` <span class="ml-1 whitespace-nowrap rounded border border-gog-link px-1.5 text-xs font-semibold text-gog-link">Free now</span>` : ""}</span>
@@ -231,6 +235,7 @@ const TAB_YEARS = 4; // years with their own tab; the older ones are in a menu
 // One year's page, or without a year the main page with the latest months.
 function renderList(games, now, year) {
   const years = yearsOf(games);
+  const pages = gamePages.gamePages(games);
   const latest = [...new Set(games.map(monthOf))].slice(0, LATEST_MONTHS);
   const shown = games.filter((g) => (year ? yearOf(g) === year : latest.includes(monthOf(g))));
   const months = new Map();
@@ -256,7 +261,7 @@ function renderList(games, now, year) {
             <span>${MONTHS[Number(key.slice(5, 7)) - 1]} ${key.slice(0, 4)}</span>
             <span class="count">${list.length} ${list.length === 1 ? "game" : "games"}</span>
           </summary>
-          <ul>${list.map((g) => listRow(g, now)).join("")}
+          <ul>${list.map((g) => listRow(g, now, pages)).join("")}
           </ul>
         </details>`,
     )
@@ -501,6 +506,7 @@ function buildSite(now = Date.now()) {
   }
   const index = games.map((g) => ({ title: g.title, url: g.url, info: `${LABEL[g.kind] || "Free"} · ${seen(g)}` }));
   writeIfChanged(path.join(DOCS, "games-index.json"), `${JSON.stringify(index)}\n`);
+  Object.assign(pages, writeGamePages(games, now));
 
   const indexFile = path.join(DOCS, "index.html");
   const home = fs.readFileSync(indexFile, "utf8");
@@ -520,12 +526,33 @@ function buildSite(now = Date.now()) {
   return { listChanged, homeChanged };
 }
 
+// Writes docs/game/<slug>.html for each game with a page and removes pages of games that no
+// longer have one. Returns the pages for the sitemap: a game page counts as changed when its
+// file did.
+const GAME_DIR = path.join(DOCS, "game");
+function writeGamePages(games, now) {
+  const info = gamePages.readInfo();
+  const pages = gamePages.gamePages(games, info);
+  const years = yearsOf(games).filter((y) => games.filter((g) => yearOf(g) === y).length >= MIN_INDEXED);
+  fs.mkdirSync(GAME_DIR, { recursive: true });
+  const changed = {};
+  const keep = new Set();
+  for (const page of pages.values()) {
+    keep.add(`${page.slug}.html`);
+    changed[page.path] = writeIfChanged(path.join(GAME_DIR, `${page.slug}.html`), gamePages.render(page, pages, now, info, years));
+  }
+  for (const file of fs.readdirSync(GAME_DIR)) if (file.endsWith(".html") && !keep.has(file)) fs.unlinkSync(path.join(GAME_DIR, file));
+  return changed;
+}
+
 // Tells search engines when the generated pages last changed. Only the pages that just
 // changed get today's date, so a quiet day leaves the sitemap (and the repo) alone.
 function updateSitemap(changed, now) {
   const file = path.join(DOCS, "sitemap.xml");
   const day = dayOf(now);
   let xml = fs.readFileSync(file, "utf8");
+  // Game pages that no longer exist.
+  xml = xml.replace(/ *<url><loc>[^<]*\/game\/([^<]*)<\/loc>.*\n/g, (line, slug) => (`/game/${slug}` in changed ? line : ""));
   for (const [page, didChange] of Object.entries(changed)) {
     const loc = `${SITE}${page}`;
     const entry = new RegExp(`(<loc>${loc.replace(/\./g, "\\.")}</loc><lastmod>)[^<]*(</lastmod>)`);
@@ -539,7 +566,7 @@ function updateSitemap(changed, now) {
   fs.writeFileSync(file, xml);
 }
 
-module.exports = { buildSite, liveGames };
+module.exports = { buildSite, liveGames, renderList, esc, seen, isLive, localTime, yearPath, cssVersion, SITE, allGames, PAST_FILE };
 
 if (require.main === module) {
   const { listChanged, homeChanged } = buildSite();
