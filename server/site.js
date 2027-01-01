@@ -538,7 +538,7 @@ function buildSite(now = Date.now()) {
   const index = games.map((g) => ({ title: g.title, url: g.url, info: `${LABEL[g.kind] || "Free"} · ${seen(g)}` }));
   writeIfChanged(path.join(DOCS, "games-index.json"), `${JSON.stringify(index)}\n`);
   Object.assign(pages, writeGamePages(games, now));
-  Object.assign(pages, writeOtherPages());
+  Object.assign(pages, writeOtherPages((lang) => renderHome(history, now, games, false, lang)));
 
   const indexFile = path.join(DOCS, "index.html");
   const home = fs.readFileSync(indexFile, "utf8");
@@ -611,28 +611,34 @@ function localHome(html, history, now, games, lang) {
 // language's (i18n.js), its language, address and links set, our own signup form (signup.js,
 // translated) instead of Mailjet's English one, and the free games section in that language.
 // A text that's missing is left in English and reported, so the build still works.
-// The other pages the nav and footers link to, hand-written in English (docs/advertise.html...)
-// and translated with server/pages-i18n.json into docs/<prefix>/advertise.html and so on
-// (page-i18n.js, the same as on the Epic site). The confirm and welcome pages stay in English,
-// like the emails that link to them. Returns the pages for the sitemap.
-const OTHER_PAGES = [{ path: "/advertise" }, { path: "/privacy-policy", legal: true }, { path: "/terms-and-conditions", legal: true }];
+// The other pages, hand-written in English (docs/advertise.html...) and translated with
+// server/pages-i18n.json into docs/<prefix>/advertise.html and so on (page-i18n.js, the same as
+// on the Epic site). /confirm and /welcome are opened after signing up on a page in that language
+// (signup.js), so they aren't in the sitemap; the welcome page's free games section is the
+// language's own (live). Returns the pages for the sitemap.
+const OTHER_PAGES = [
+  { path: "/advertise" }, { path: "/privacy-policy", legal: true }, { path: "/terms-and-conditions", legal: true },
+  { path: "/confirm", hidden: true, menu: false }, { path: "/welcome", hidden: true },
+];
 const PAGE_NAMES = [["GOG Free Games Mail", "{site}"], ["GOGFreeGamesMail", "{siteId}"], ["gogfreegamesmail.com", "{domain}"]];
-function writeOtherPages() {
+function writeOtherPages(live) {
   const opts = {
     SITE, LANGS: i18n.LANGS, CODES: i18n.CODES, switcher: i18n.switcher, names: PAGE_NAMES,
     dict: pageI18n.readDict(path.join(__dirname, "pages-i18n.json")), missing: new Set(),
-    translated: (p) => !/^\/(confirm|welcome|admin)/.test(p) && !/\.\w+$/.test(p),
+    translated: (p) => !/^\/admin/.test(p) && !/\.\w+$/.test(p),
     navEnd: /<\/div>(?=\s*<\/div>\s*<\/nav>)/, legalClass: "mt-2 text-sm text-gog-muted",
   };
   const changed = {};
-  for (const { path: p, legal } of OTHER_PAGES) {
+  for (const { path: p, legal, menu, hidden } of OTHER_PAGES) {
     const file = path.join(DOCS, `${p.slice(1)}.html`);
-    let english = pageI18n.localize(fs.readFileSync(file, "utf8"), p, "en", opts);
+    let english = pageI18n.localize(fs.readFileSync(file, "utf8"), p, "en", { ...opts, menu });
     if (!english.includes("lang-menu.css")) english = english.replace("</head>", '  <link href="/styles/lang-menu.css" rel="stylesheet" />\n  </head>');
-    changed[p] = writeIfChanged(file, english);
+    const wrote = writeIfChanged(file, english);
+    if (!hidden) changed[p] = wrote;
     for (const code of i18n.CODES.filter((c) => c !== "en")) {
       const { prefix } = i18n.LANGS[code];
-      changed[`${prefix}${p}`] = writeIfChanged(path.join(DOCS, prefix.slice(1), `${p.slice(1)}.html`), pageI18n.page(english, p, code, { ...opts, legal }));
+      const done = writeIfChanged(path.join(DOCS, prefix.slice(1), `${p.slice(1)}.html`), pageI18n.page(english, p, code, { ...opts, legal, menu, live }));
+      if (!hidden) changed[`${prefix}${p}`] = done;
     }
   }
   if (opts.missing.size) console.warn(`::warning::translate in server/pages-i18n.json: ${[...opts.missing].join(" | ")}`);

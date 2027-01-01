@@ -5,6 +5,9 @@
 // (worker/index.js), which emails a link; nobody is on the list until they click it.
 (function () {
   var API = location.hostname === "localhost" ? "http://localhost:8787" : "https://freegamesmail-signup.erindhoxha.workers.dev";
+  // The page's language (es in /es/...): the emailed link opens /es/confirm, which goes on to /es/welcome.
+  var LANG = (/^\/(es|pt-br|de|tr|pl|ru|ar|hi|zh|ja)\//.exec(location.pathname) || [])[1];
+  var PREFIX = LANG ? "/" + LANG : "";
 
   async function post(path, data) {
     var stop = new AbortController();
@@ -53,7 +56,7 @@
       button.insertBefore(spinner, button.firstChild);
       status.textContent = "";
 
-      var result = await post("/request", { email: email.value, website: form.elements.website.value });
+      var result = await post("/request", { email: email.value, website: form.elements.website.value, lang: LANG });
       button.disabled = false;
       button.textContent = label;
       if (result.status === 200) {
@@ -80,7 +83,7 @@
     var run = async function () {
       show("busy");
       var result = await post("/confirm", { token: location.hash.slice(1) });
-      if (result.status === 200) return location.replace("/welcome");
+      if (result.status === 200) return location.replace(PREFIX + "/welcome");
       show(result.status === 400 ? "expired" : "failed");
     };
     again.addEventListener("click", run);

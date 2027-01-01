@@ -82,7 +82,7 @@ function translate(html, lookup, fixTag = (tag) => tag, names = []) {
       .replace(/<(\/?)(\d+)(\/?)>/g, (m, close, i) => (close ? `</${tagName(tags[i])}>` : fixTag(tags[i])));
   };
   const attr = (tok) =>
-    tok.replace(/\b(alt|aria-label|placeholder|title|data-label|data-sending|data-done|data-error)="([^"]*)"/g, (m, name, value) =>
+    tok.replace(/\b(alt|aria-label|placeholder|title|data-label|data-sending|data-done|data-error|data-busy)="([^"]*)"/g, (m, name, value) =>
       hasWords(value) ? `${name}="${quote(swap(unquote(value)))}"` : m,
     );
   const meta = (tok) =>
@@ -144,8 +144,11 @@ function page(english, path, lang, opts) {
     if (p === undefined && rest) return href;
     return opts.translated(p || "/") ? `${t.prefix}${p === "/" ? "/" : p || "/"}${rest}` : href;
   };
+  // The four sites link to each other's home and privacy pages, which are in every language too.
+  const sibling = (m, site, p, rest) => ["/", "/privacy-policy"].includes(p) ? `href="${site}${t.prefix}${p === "/" ? "/" : p}${rest}"` : m;
   const fixTag = (tag) =>
     tag
+      .replace(/\bhref="(https:\/\/(?:(?:epic|steam|gog)free|free)gamesmail\.com)(\/[^"?#]*)?([^"]*)"/g, (m, site, p, rest) => (/^<a\b/.test(tag) ? sibling(m, site, p || "/", rest) : m))
       .replace(/\b(href|src)="\.\/([^"]*)"/g, '$1="/$2"')
       .replace(/\bhref="(\/(?!\/)[^"]*)"/g, (m, href) => {
         if (/\.(css|js|png|svg|jpg|ico|webmanifest|xml|txt)(\?|$)/.test(href)) return m;
@@ -170,6 +173,8 @@ function page(english, path, lang, opts) {
 
 // What every language's copy of a page has, English too: the hreflang links and the language menu
 // (between <!-- lang-menu:start --> and <!-- lang-menu:end -->, or added at the end of the nav links).
+// opts.menu false leaves the menu out: on a page opened from an emailed link, such as /confirm,
+// switching language would lose the link's token.
 function localize(html, path, lang, opts) {
   const alternates = [
     ...opts.CODES.map((c) => `<link rel="alternate" hreflang="${opts.LANGS[c].hreflang}" href="${opts.SITE}${opts.LANGS[c].prefix}${path}" />`),
@@ -177,6 +182,7 @@ function localize(html, path, lang, opts) {
   ].join("\n    ");
   const menu = `<!-- lang-menu:start -->${opts.switcher(path, lang)}<!-- lang-menu:end -->`;
   html = html.replace(/\s*<link rel="alternate" hreflang="[^"]*" href="[^"]*" \/>/g, "").replace(/(<link rel="canonical" href="[^"]*" \/>)/, `$1\n    ${alternates}`);
+  if (opts.menu === false) return html;
   if (html.includes("<!-- lang-menu:start -->")) return html.replace(/<!-- lang-menu:start -->[\s\S]*?<!-- lang-menu:end -->/, () => menu);
   return html.replace(opts.navEnd, (m) => `  ${menu}\n        ${m}`);
 }
