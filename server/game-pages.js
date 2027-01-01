@@ -351,7 +351,7 @@ function render(page, pages, now, info, years) {
       ${answer(page, now)}
       ${image ? `<img class="hero" src="${esc(picture(image))}" alt="${esc(name)}" decoding="async" onerror="this.remove()">` : ""}
       ${about ? `<p class="about">${esc(about.description)}</p>
-      <p class="by">${by ? `${esc(by)}. ` : ""}Description from GOG.</p>` : ""}
+      <p class="by">${by ? `${esc(by.replace(/\.$/, ""))}. ` : ""}Description from GOG.</p>` : ""}
       ${price ? `<p>Normally ${esc(price)} on GOG.</p>` : ""}
       ${store ? `<a class="store" href="${esc(store)}" target="_blank" rel="noopener">See ${esc(name)} on GOG <span aria-hidden="true">&rarr;</span></a>` : ""}
 
