@@ -43,3 +43,11 @@ test("lists link past giveaways to the game's page, and live ones to GOG", () =>
   assert.match(html, /href="https:\/\/www\.gog\.com\/en\/game\/cheap-game" target="_blank"/);
   assert.match(renderList(GAMES, at("2026-07-15"), "2026"), /href="https:\/\/www\.gog\.com\/en\/game\/syberia" target="_blank"/);
 });
+
+test("the home page names what's free now, with a $0 offer for each", () => {
+  const { homeHead } = require("../server/game-pages");
+  const head = homeHead([giveaway("9", "Anna's Quest", "2026-12-30", "2026-12-31", { endsAt: Date.parse("2027-01-02T18:00:00Z") })]);
+  assert.equal(head.description, "Free to keep on GOG right now: Anna's Quest, until Jan 2. Get an email when a paid GOG game is free to keep.");
+  assert.equal(JSON.parse(head.structuredData).itemListElement[0].item.offers.price, "0.00");
+  assert.equal(homeHead([]).structuredData, "");
+});

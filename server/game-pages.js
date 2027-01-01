@@ -394,4 +394,74 @@ function render(page, pages, now, info, years) {
 `;
 }
 
-module.exports = { gamePages, gameKey, updateInfo, readInfo, render, slugify, clean, INFO_FILE };
+// ---- The home page ------------------------------------------------------------------------
+
+const listOf = (names) => (names.length > 1 ? `${names.slice(0, -1).join(", ")} and ${names[names.length - 1]}` : names[0] || "");
+const DEFAULT_DESCRIPTION = "See which GOG games are free right now, and get an email when a paid GOG game is free to keep. Giveaways usually last only a few days.";
+
+// The home page's description names what's free now, so search results show it, and structured
+// data tells search engines each game is free (a $0 offer) until when. structuredData is "" when
+// nothing is free.
+function homeHead(live) {
+  const { ends } = site();
+  if (!live.length) return { description: DEFAULT_DESCRIPTION, structuredData: "" };
+  const until = live.find((g) => g.endsAt)?.endsAt;
+  const description = `Free to keep on GOG right now: ${listOf(live.map((g) => clean(g.title)))}${until ? `, until ${ends(until).split(",")[0]}` : ""}. Get an email when a paid GOG game is free to keep.`;
+  const data = {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    name: "Free to keep on GOG right now",
+    numberOfItems: live.length,
+    itemListElement: live.map((g, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      item: {
+        "@type": "VideoGame",
+        name: clean(g.title),
+        url: g.url,
+        ...(g.image && { image: picture(g.image) }),
+        gamePlatform: "PC",
+        offers: {
+          "@type": "Offer",
+          price: "0.00",
+          priceCurrency: "USD",
+          url: g.url,
+          availability: "https://schema.org/InStock",
+          validFrom: `${g.firstSeen}T00:00:00Z`,
+          ...(g.endsAt && { validThrough: new Date(g.endsAt).toISOString() }),
+        },
+      },
+    })),
+  };
+  return { description, structuredData: JSON.stringify(data).replace(/</g, "\\u003c") };
+}
+
+// On the home page: the games given away most often, then the most valuable, linking to their
+// pages so search engines reach them from there. The same panel as "Latest free games" (site.js),
+// so no new CSS classes.
+const TOP = 8;
+function repeatLinks(games, info = readInfo()) {
+  const { esc } = site();
+  const price = (p) => dollars(info[p.key]?.price) || Math.max(...p.giveaways.map((g) => dollars(g.price)));
+  const top = [...gamePages(games, info).values()]
+    .sort((a, b) => b.giveaways.length - a.giveaways.length || price(b) - price(a))
+    .slice(0, TOP);
+  if (!top.length) return "";
+  return `
+          <div class="mt-6 w-full md:max-w-md">
+            <h3 class="font-bold text-gog-ink">Past GOG giveaways</h3>
+            <p class="text-sm text-gog-muted">Given away more than once, or worth the most.</p>
+            <ul class="mt-3 divide-y divide-white/5 overflow-hidden rounded-xl border border-gog-panel bg-[#251e31]">${top
+              .map((p) => `
+              <li><a href="${p.path}" class="group flex items-center gap-4 px-3 py-2.5 transition-colors hover:bg-[#2d263b]">
+                <span class="min-w-0 flex-1">
+                  <span class="block truncate font-semibold text-gog-ink transition-colors group-hover:text-gog-link">${esc(clean(p.title))}</span>
+                  <span class="block truncate text-sm text-gog-muted">${p.giveaways.length > 1 ? `Free ${times(p.giveaways.length)}` : `Free once${price(p) ? `, normally $${price(p).toFixed(2)}` : ""}`}</span>
+                </span>
+              </a></li>`)
+              .join("")}
+            </ul>
+          </div>`;
+}
+
+module.exports = { gamePages, gameKey, updateInfo, readInfo, render, slugify, clean, homeHead, repeatLinks, INFO_FILE };
