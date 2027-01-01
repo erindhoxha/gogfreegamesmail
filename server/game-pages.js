@@ -196,7 +196,7 @@ function card(p, info) {
           <span class="body">
             <span class="title">${esc(name)}</span>${blurb ? `
             <span class="blurb">${esc(blurb)}</span>` : ""}
-            <span class="when">${p.giveaways.length === 1 ? "Free once" : `Free ${times(p.giveaways.length)} · last`} ${esc(monthYear(p.giveaways[0].lastSeen))}</span>
+            <span class="when">${p.giveaways.length === 1 ? "Free once ·" : `Free ${times(p.giveaways.length)} · last`} ${esc(monthYear(p.giveaways[0].lastSeen))}</span>
           </span>
         </a>`;
 }
