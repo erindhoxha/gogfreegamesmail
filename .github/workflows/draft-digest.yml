@@ -1,8 +1,8 @@
 name: Draft GOG digest
 
-# Creates a Mailjet campaign draft from the pending queue and emails a test copy for review,
-# then updates the website: the list, the home section and the email cards next to the headline.
-# Nothing reaches subscribers until the draft is sent by hand in Mailjet.
+# Creates a Mailjet campaign from the pending queue, emails a test copy, sends it to the list right
+# away (AUTO_SEND=off: it stays a draft), then updates the website: the list, the home section
+# and the email cards next to the headline.
 # GitHub cron is UTC only, and scheduled runs often start hours late. So this runs
 # hourly through the evening and draft-digest.js makes one draft per day, on the first
 # run at or after 17:00 Europe/Berlin.
