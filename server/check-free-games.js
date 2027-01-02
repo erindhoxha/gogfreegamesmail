@@ -16,7 +16,7 @@ const { createDraft, sendLater, sendReminder, isUrgent, isExpired, nextDigestAt,
 const SEEN_TTL_DAYS = 45;
 
 // Games whose offer ends before the 17:00 digest get their own draft right away.
-// Like the digest, it goes out 30 minutes after the test copy (auto-send.js; AUTO_SEND=off: a draft).
+// Like the digest, it goes out right after the test copy (auto-send.js; AUTO_SEND=off: a draft).
 async function draftUrgent(state, now) {
   const urgent = state.pending.filter((g) => isUrgent(g, state, now));
   if (urgent.length === 0) return;

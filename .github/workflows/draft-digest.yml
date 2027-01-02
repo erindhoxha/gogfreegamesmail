@@ -31,7 +31,7 @@ jobs:
     env:
       MJ_APIKEY_PUBLIC: ${{ secrets.MJ_APIKEY_PUBLIC }}
       MJ_APIKEY_PRIVATE: ${{ secrets.MJ_APIKEY_PRIVATE }}
-      AUTO_SEND: ${{ vars.AUTO_SEND }} # "off": drafts wait for you to send them; otherwise they go out 30 min after the test copy
+      AUTO_SEND: ${{ vars.AUTO_SEND }} # "off": drafts wait for you to send them; otherwise they go out right after the test copy
       MJ_CONTACT_LIST_ID: ${{ vars.MJ_CONTACT_LIST_ID }}
       MJ_FROM_EMAIL: ${{ vars.MJ_FROM_EMAIL }}
       MJ_FROM_NAME: ${{ vars.MJ_FROM_NAME }}

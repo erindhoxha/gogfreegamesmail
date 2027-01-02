@@ -1,6 +1,6 @@
 # gog_free_games
 
-Polls GOG every 30 minutes for free games. Once a day at 17:00 Europe/Berlin, if anything new was found, it creates a Mailjet campaign draft and emails a test copy for review. 30 minutes after the test copy it goes out to subscribers on its own (`server/auto-send.js`); to stop one, cancel the scheduled campaign in Mailjet → Campaigns before then. Set the repository variable `AUTO_SEND` to `off` to go back to drafts that wait for you to send them.
+Polls GOG every 30 minutes for free games. Once a day at 17:00 Europe/Berlin, if anything new was found, it creates a Mailjet campaign draft and emails a test copy for review. Right after the test copy it goes out to subscribers on its own (`server/auto-send.js`). Set the repository variable `AUTO_SEND` to `off` to go back to drafts that wait for you to send them.
 
 GOG has no fixed giveaway day. Unlike Epic, which drops games every Thursday at 11:00 ET, GOG giveaways land at random and usually last a few days. That is why polling is frequent but email is not.
 
@@ -29,7 +29,7 @@ Each find is filled in from GOG's product API (`api.gog.com/products/{id}`, for 
 Two workflows share state through `data/state.json`, committed back to the repo by the runner.
 
 - `check-free-games.yml` runs at :13 and :43 past every hour (`13,43 * * * *`; GitHub delays or drops runs at :00 and :30). Anything new gets appended to `pending`. Games already in `pending` or `seen` are skipped. If a game ends before the next digest, it gets its own urgent draft straight away.
-- `draft-digest.yml` turns `pending` into one Mailjet campaign draft for the GOG list, sends a test copy plus a short "Review needed" reminder email to `TEST_RECIPIENT`, then moves those entries into `seen` and empties the queue. If `pending` is empty it does nothing. The draft is scheduled to go out 30 minutes later, and the reminder says when.
+- `draft-digest.yml` turns `pending` into one Mailjet campaign draft for the GOG list, sends a test copy plus a short "Review needed" reminder email to `TEST_RECIPIENT`, then moves those entries into `seen` and empties the queue. If `pending` is empty it does nothing. The campaign then goes out right away, and the reminder says so.
 
 GitHub cron is UTC only and scheduled runs often start late, so the digest workflow runs hourly through the evening and `draft-digest.js` makes one draft per day, on the first run at or after 17:00 Europe/Berlin.
 
