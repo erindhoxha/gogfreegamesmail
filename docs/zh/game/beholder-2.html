@@ -30,6 +30,7 @@
     <link rel="manifest" href="/site.webmanifest" />
     <link href="/styles/output.css?v=7092ffe2" rel="stylesheet" />
     <link href="/styles/lang-menu.css" rel="stylesheet" />
+    <link href="/styles/signup.css" rel="stylesheet" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="GOG Free Games Mail" />
     <meta property="og:locale" content="zh_CN" />
@@ -69,6 +70,8 @@
       .card .blurb { display: -webkit-box; overflow: hidden; font-size: 14px; line-height: 1.45; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
       .card .when { margin-top: auto; padding-top: 6px; color: #9a8fab; font-size: 13px; }
       .signup { margin-top: 40px; padding: 20px; border: 1px solid #3b2f4d; border-radius: 8px; }
+      .signup-top { margin: 4px 0 20px; }
+      .signup-top #backup { margin: 4px 0 0; }
       .signup a, main > p a, footer a { color: #c39bff; text-decoration: underline; }
     </style>
     <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://gogfreegamesmail.com/zh/game/beholder-2","url":"https://gogfreegamesmail.com/zh/game/beholder-2","name":"Beholder 2 在 GOG 免费吗？赠送日期","description":"Beholder 2 已在 GOG 免费 1 次：2023年6月30日 – 7月3日。现在是否免费，以及所有免费日期。","inLanguage":"zh-Hans","isPartOf":{"@id":"https://gogfreegamesmail.com/#website"},"breadcrumb":{"@id":"https://gogfreegamesmail.com/zh/game/beholder-2#breadcrumb"},"about":{"@type":"VideoGame","name":"Beholder 2","url":"https://www.gog.com/en/game/beholder_2","description":"Every citizen of our great State dreams of working at the Prime Ministry! You are lucky, intern – your dream has come true! While you are at the bottom of the career ladder, that is more than many of your fellow citizens will ever achieve! Have you already decided what you're going to become?","author":{"@type":"Organization","name":"Warm Lamp Games"},"publisher":{"@type":"Organization","name":"Alawar"}}},{"@type":"BreadcrumbList","@id":"https://gogfreegamesmail.com/zh/game/beholder-2#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://gogfreegamesmail.com/zh/"},{"@type":"ListItem","position":2,"name":"免费游戏","item":"https://gogfreegamesmail.com/zh/free-games"},{"@type":"ListItem","position":3,"name":"Beholder 2","item":"https://gogfreegamesmail.com/zh/game/beholder-2"}]}]}</script>
@@ -98,6 +101,36 @@
     <main id="main" class="mx-auto w-full max-w-screen-sm px-4 pb-16 pt-8">
       <h1 class="text-3xl font-bold text-gog-ink">Beholder 2 在 GOG 免费吗？</h1>
       <p class="answer"><strong>现在不免费。</strong>GOG 曾免费赠送 Beholder 2 一次：2023年6月30日 – 7月3日。</p>
+      <div class="signup signup-top">
+        <p class="font-bold text-gog-ink">想在邮箱里收到下一次 GOG 赠送吗？</p>
+        <div id="backup" hidden>
+            <form id="backup-form" aria-label="订阅 GOG Free Games Mail">
+              <label for="email">电子邮箱</label>
+              <input id="email" name="email" type="email" autocomplete="email" maxlength="254" placeholder="john@doe.com" required />
+              <div class="backup-website" aria-hidden="true">
+                <label for="website">请留空</label>
+                <input id="website" name="website" type="text" tabindex="-1" autocomplete="off" />
+              </div>
+              <button data-sending="正在发送…">订阅</button>
+              <p role="status"></p>
+              <p class="backup-small">
+                我同意接收邮件，并了解可以随时轻松退订。
+              </p>
+              <div id="backup-failed" hidden>
+                <p>
+                  没有成功。可能是广告拦截器阻止了它：请尝试在本网站关闭它，或
+                  <a href="mailto:hello@erindhoxha.dev?subject=Subscribe%20to%20GOG%20Free%20Games%20Mail">给我发邮件</a>
+                  ，我会帮你加上。
+                </p>
+              </div>
+            </form>
+            <div id="backup-done" tabindex="-1" hidden>
+              <p><strong>快好了！请查收邮件。</strong></p>
+              <p>我们已将确认链接发送至 <strong data-email></strong>. 点击链接即可开始接收免费游戏。</p>
+              <p class="backup-small">找不到？请检查垃圾邮件文件夹。如果你已经订阅，就不会再收到。</p>
+            </div>
+          </div>
+      </div>
       <img class="hero" src="https://images.gog-statics.com/d2b1530325d7853986a1869829303ea38eb3879edd24053450fb43c719028573_product_card_v2_mobile_slider_639.webp" alt="Beholder 2" decoding="async" onerror="this.remove()">
       <p class="about">在政府部门工作，这是我们伟大国家的每一位市民的梦想！ 你相当幸运，实习生 ！ 你的梦想已经实现了！虽然你仍处于政府部门的最底层，但你已经胜过大多数普通群众，毕竟他们穷尽一生也不能得到这么多！ 你已经决定要成为怎样的人了吗？ 你会成为最勤劳、负责的政府职员吗？那样我们的伟大领袖将亲自授予您勋章。 或许你是一位强硬的野心家，你已准备好消灭所有阻碍你坐上总理宝座的人？ 还是说，你的目的完全不是这样？你只是一个被指派到这里傀儡？如果是这样，谁派你来的？为什么？ 无论如何，你现在已是政府部门的一员！从此刻起，这些墙外的任何人都没有支配你的权利！你可以自己选择自己的未来！ 那么，你要去做什么?</p>
       <p class="by">开发商：Warm Lamp Games，发行商：Alawar. 描述来自 GOG。</p>
@@ -187,5 +220,6 @@
         after.hidden = false;
       }
     </script>
+    <script src="/signup.js" defer></script>
   </body>
 </html>

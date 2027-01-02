@@ -30,6 +30,7 @@
     <link rel="manifest" href="/site.webmanifest" />
     <link href="/styles/output.css?v=7092ffe2" rel="stylesheet" />
     <link href="/styles/lang-menu.css" rel="stylesheet" />
+    <link href="/styles/signup.css" rel="stylesheet" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="GOG Free Games Mail" />
     <meta property="og:locale" content="zh_CN" />
@@ -69,6 +70,8 @@
       .card .blurb { display: -webkit-box; overflow: hidden; font-size: 14px; line-height: 1.45; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
       .card .when { margin-top: auto; padding-top: 6px; color: #9a8fab; font-size: 13px; }
       .signup { margin-top: 40px; padding: 20px; border: 1px solid #3b2f4d; border-radius: 8px; }
+      .signup-top { margin: 4px 0 20px; }
+      .signup-top #backup { margin: 4px 0 0; }
       .signup a, main > p a, footer a { color: #c39bff; text-decoration: underline; }
     </style>
     <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://gogfreegamesmail.com/zh/game/mount-and-blade","url":"https://gogfreegamesmail.com/zh/game/mount-and-blade","name":"Mount & Blade 在 GOG 免费吗？全部 2 次赠送日期","description":"Mount & Blade 已在 GOG 免费 2 次：2017年5月19日 – 5月21日; 2014年11月13日 – 11月14日。现在是否免费，以及所有免费日期。","inLanguage":"zh-Hans","isPartOf":{"@id":"https://gogfreegamesmail.com/#website"},"breadcrumb":{"@id":"https://gogfreegamesmail.com/zh/game/mount-and-blade#breadcrumb"},"about":{"@type":"VideoGame","name":"Mount & Blade","url":"https://www.gog.com/en/game/mount_blade","description":"Calradia is a land at war, offering great riches and even greater dangers to adventurers and mercenaries that flock to shed their blood on its soil. With courage and a strong sword, an unknown stranger can make a name as a warrior. Free-form sand-box gameplay.","author":{"@type":"Organization","name":"TaleWorlds Entertainment"},"publisher":{"@type":"Organization","name":"TaleWorlds Entertainment"}}},{"@type":"BreadcrumbList","@id":"https://gogfreegamesmail.com/zh/game/mount-and-blade#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://gogfreegamesmail.com/zh/"},{"@type":"ListItem","position":2,"name":"免费游戏","item":"https://gogfreegamesmail.com/zh/free-games"},{"@type":"ListItem","position":3,"name":"Mount & Blade","item":"https://gogfreegamesmail.com/zh/game/mount-and-blade"}]}]}</script>
@@ -98,6 +101,36 @@
     <main id="main" class="mx-auto w-full max-w-screen-sm px-4 pb-16 pt-8">
       <h1 class="text-3xl font-bold text-gog-ink">Mount &amp; Blade 在 GOG 免费吗？</h1>
       <p class="answer"><strong>现在不免费。</strong>GOG 已免费赠送 Mount &amp; Blade 2 次。最近一次是 2017年5月19日 – 5月21日。</p>
+      <div class="signup signup-top">
+        <p class="font-bold text-gog-ink">想在邮箱里收到下一次 GOG 赠送吗？</p>
+        <div id="backup" hidden>
+            <form id="backup-form" aria-label="订阅 GOG Free Games Mail">
+              <label for="email">电子邮箱</label>
+              <input id="email" name="email" type="email" autocomplete="email" maxlength="254" placeholder="john@doe.com" required />
+              <div class="backup-website" aria-hidden="true">
+                <label for="website">请留空</label>
+                <input id="website" name="website" type="text" tabindex="-1" autocomplete="off" />
+              </div>
+              <button data-sending="正在发送…">订阅</button>
+              <p role="status"></p>
+              <p class="backup-small">
+                我同意接收邮件，并了解可以随时轻松退订。
+              </p>
+              <div id="backup-failed" hidden>
+                <p>
+                  没有成功。可能是广告拦截器阻止了它：请尝试在本网站关闭它，或
+                  <a href="mailto:hello@erindhoxha.dev?subject=Subscribe%20to%20GOG%20Free%20Games%20Mail">给我发邮件</a>
+                  ，我会帮你加上。
+                </p>
+              </div>
+            </form>
+            <div id="backup-done" tabindex="-1" hidden>
+              <p><strong>快好了！请查收邮件。</strong></p>
+              <p>我们已将确认链接发送至 <strong data-email></strong>. 点击链接即可开始接收免费游戏。</p>
+              <p class="backup-small">找不到？请检查垃圾邮件文件夹。如果你已经订阅，就不会再收到。</p>
+            </div>
+          </div>
+      </div>
       <img class="hero" src="https://images.gog-statics.com/bced566d8b7737abffd69f7b200a99d0f9b6acb844d7746c54a940771a800534_product_card_v2_mobile_slider_639.webp" alt="Mount &amp; Blade" decoding="async" onerror="this.remove()">
       <p class="about">不支持简体中文 本产品尚未对您目前所在的地区语言提供支持。在购买请先行确认目前所支持的语言。 Calradia 是一个真正的战争之地，这里蕴藏着无尽的危险和无尽的财富，等待着那些冒险者和佣兵们用他们的剑与血在碧沙之中谱写他们的战歌。带着勇气和利剑，任何一个无名者也许能成为一个真正的角斗士。 随心所欲的沙盒玩法，自由前往世界的每一个角落，上百个特殊地点包括村庄、城堡和城镇，等待你去探索。 开创性的骑战玩法。 进阶、直观的剑击系统。 在骑战和步战中使用大量拥有独特属性的中世纪武器。 你可以成为任何一类人——孤胆冒险者，军队的指挥官，乃至村庄、城堡或是城镇的主人。 智能AI将在战斗中和战略上对你发起挑战。 和多达数百位角色发生自由互动。</p>
       <p class="by">开发商：TaleWorlds Entertainment. 描述来自 GOG。</p>
@@ -188,5 +221,6 @@
         after.hidden = false;
       }
     </script>
+    <script src="/signup.js" defer></script>
   </body>
 </html>

@@ -30,6 +30,7 @@
     <link rel="manifest" href="/site.webmanifest" />
     <link href="/styles/output.css?v=7092ffe2" rel="stylesheet" />
     <link href="/styles/lang-menu.css" rel="stylesheet" />
+    <link href="/styles/signup.css" rel="stylesheet" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="GOG Free Games Mail" />
     <meta property="og:locale" content="es_ES" />
@@ -69,6 +70,8 @@
       .card .blurb { display: -webkit-box; overflow: hidden; font-size: 14px; line-height: 1.45; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
       .card .when { margin-top: auto; padding-top: 6px; color: #9a8fab; font-size: 13px; }
       .signup { margin-top: 40px; padding: 20px; border: 1px solid #3b2f4d; border-radius: 8px; }
+      .signup-top { margin: 4px 0 20px; }
+      .signup-top #backup { margin: 4px 0 0; }
       .signup a, main > p a, footer a { color: #c39bff; text-decoration: underline; }
     </style>
     <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://gogfreegamesmail.com/es/game/king-of-seas","url":"https://gogfreegamesmail.com/es/game/king-of-seas","name":"¿King of Seas es gratis en GOG? Cuándo lo regalaron","description":"King of Seas ha sido gratis en GOG una vez: 16–19 dic 2022. Si es gratis ahora y todas las fechas en que lo fue.","inLanguage":"es","isPartOf":{"@id":"https://gogfreegamesmail.com/#website"},"breadcrumb":{"@id":"https://gogfreegamesmail.com/es/game/king-of-seas#breadcrumb"},"about":{"@type":"VideoGame","name":"King of Seas","url":"https://www.gog.com/en/game/king_of_seas","description":"“Cannon shots echo on the seven seas as on the horizon the sun rises on a new dawn of pirates. Drop your moorings, unfold the sails and launch yourself into the heart of the storm shaping your empire. The murder of your father will not be forgiven.\"","author":{"@type":"Organization","name":"3DClouds"},"publisher":{"@type":"Organization","name":"Team17 Digital LTD."}}},{"@type":"BreadcrumbList","@id":"https://gogfreegamesmail.com/es/game/king-of-seas#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://gogfreegamesmail.com/es/"},{"@type":"ListItem","position":2,"name":"Juegos gratis","item":"https://gogfreegamesmail.com/es/free-games"},{"@type":"ListItem","position":3,"name":"King of Seas","item":"https://gogfreegamesmail.com/es/game/king-of-seas"}]}]}</script>
@@ -98,6 +101,36 @@
     <main id="main" class="mx-auto w-full max-w-screen-sm px-4 pb-16 pt-8">
       <h1 class="text-3xl font-bold text-gog-ink">¿King of Seas es gratis en GOG?</h1>
       <p class="answer"><strong>Ahora mismo no.</strong> GOG regaló King of Seas una vez: 16–19 dic 2022.</p>
+      <div class="signup signup-top">
+        <p class="font-bold text-gog-ink">¿Quieres el próximo regalo de GOG en tu correo?</p>
+        <div id="backup" hidden>
+            <form id="backup-form" aria-label="Suscríbete a GOG Free Games Mail">
+              <label for="email">Correo electrónico</label>
+              <input id="email" name="email" type="email" autocomplete="email" maxlength="254" placeholder="john@doe.com" required />
+              <div class="backup-website" aria-hidden="true">
+                <label for="website">Deja esto vacío</label>
+                <input id="website" name="website" type="text" tabindex="-1" autocomplete="off" />
+              </div>
+              <button data-sending="Enviando…">Suscribirme</button>
+              <p role="status"></p>
+              <p class="backup-small">
+                Acepto recibir correos, sabiendo que puedo darme de baja fácilmente en cualquier momento.
+              </p>
+              <div id="backup-failed" hidden>
+                <p>
+                  No ha funcionado. Puede que un bloqueador de anuncios lo impida: prueba a desactivarlo en esta web o
+                  <a href="mailto:hello@erindhoxha.dev?subject=Subscribe%20to%20GOG%20Free%20Games%20Mail">escríbeme</a>
+                  y te añado yo.
+                </p>
+              </div>
+            </form>
+            <div id="backup-done" tabindex="-1" hidden>
+              <p><strong>¡Casi listo! Revisa tu correo.</strong></p>
+              <p>Hemos enviado un enlace de confirmación a <strong data-email></strong>. Haz clic en él para empezar a recibir juegos gratis.</p>
+              <p class="backup-small">¿No lo encuentras? Revisa la carpeta de spam. Si ya estás suscrito, no recibirás otro.</p>
+            </div>
+          </div>
+      </div>
       <img class="hero" src="https://images.gog-statics.com/c30319cf8c65f2a0a1006923ce0f48f77c3a7151f9992821b0d10cbdafb587e9_product_card_v2_mobile_slider_639.webp" alt="King of Seas" decoding="async" onerror="this.remove()">
       <p class="about" lang="en">“Cannon shots echo on the seven seas as on the horizon the sun rises on a new dawn of pirates. Drop your moorings, unfold the sails and launch yourself into the heart of the storm shaping your empire. The murder of your father will not be forgiven.&quot;</p>
       <p class="by">De 3DClouds, publicado por Team17 Digital LTD. Descripción de GOG.</p>
@@ -187,5 +220,6 @@
         after.hidden = false;
       }
     </script>
+    <script src="/signup.js" defer></script>
   </body>
 </html>

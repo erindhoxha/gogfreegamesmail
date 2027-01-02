@@ -30,6 +30,7 @@
     <link rel="manifest" href="/site.webmanifest" />
     <link href="/styles/output.css?v=7092ffe2" rel="stylesheet" />
     <link href="/styles/lang-menu.css" rel="stylesheet" />
+    <link href="/styles/signup.css" rel="stylesheet" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="GOG Free Games Mail" />
     <meta property="og:locale" content="zh_CN" />
@@ -69,6 +70,8 @@
       .card .blurb { display: -webkit-box; overflow: hidden; font-size: 14px; line-height: 1.45; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
       .card .when { margin-top: auto; padding-top: 6px; color: #9a8fab; font-size: 13px; }
       .signup { margin-top: 40px; padding: 20px; border: 1px solid #3b2f4d; border-radius: 8px; }
+      .signup-top { margin: 4px 0 20px; }
+      .signup-top #backup { margin: 4px 0 0; }
       .signup a, main > p a, footer a { color: #c39bff; text-decoration: underline; }
     </style>
     <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://gogfreegamesmail.com/zh/game/vambrace-cold-soul","url":"https://gogfreegamesmail.com/zh/game/vambrace-cold-soul","name":"Vambrace: Cold Soul 在 GOG 免费吗？赠送日期","description":"Vambrace: Cold Soul 已在 GOG 免费 1 次：2024年12月31日 – 2025年1月3日。现在是否免费，以及所有免费日期。","inLanguage":"zh-Hans","isPartOf":{"@id":"https://gogfreegamesmail.com/#website"},"breadcrumb":{"@id":"https://gogfreegamesmail.com/zh/game/vambrace-cold-soul#breadcrumb"},"about":{"@type":"VideoGame","name":"Vambrace: Cold Soul","url":"https://www.gog.com/en/game/vambrace_cold_soul","description":"The King of Shades has cursed the great city of Icenaire. Now cast under a permanent blight of frost fall, its former residents have returned from the dead as mad Wraiths. Survivors take refuge deep underground where they lead a desperate campaign against this unearthly power.","author":{"@type":"Organization","name":"Devespresso Games"},"publisher":{"@type":"Organization","name":"Headup"}}},{"@type":"BreadcrumbList","@id":"https://gogfreegamesmail.com/zh/game/vambrace-cold-soul#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://gogfreegamesmail.com/zh/"},{"@type":"ListItem","position":2,"name":"免费游戏","item":"https://gogfreegamesmail.com/zh/free-games"},{"@type":"ListItem","position":3,"name":"Vambrace: Cold Soul","item":"https://gogfreegamesmail.com/zh/game/vambrace-cold-soul"}]}]}</script>
@@ -98,6 +101,36 @@
     <main id="main" class="mx-auto w-full max-w-screen-sm px-4 pb-16 pt-8">
       <h1 class="text-3xl font-bold text-gog-ink">Vambrace: Cold Soul 在 GOG 免费吗？</h1>
       <p class="answer"><strong>现在不免费。</strong>GOG 曾免费赠送 Vambrace: Cold Soul 一次：2024年12月31日 – 2025年1月3日。</p>
+      <div class="signup signup-top">
+        <p class="font-bold text-gog-ink">想在邮箱里收到下一次 GOG 赠送吗？</p>
+        <div id="backup" hidden>
+            <form id="backup-form" aria-label="订阅 GOG Free Games Mail">
+              <label for="email">电子邮箱</label>
+              <input id="email" name="email" type="email" autocomplete="email" maxlength="254" placeholder="john@doe.com" required />
+              <div class="backup-website" aria-hidden="true">
+                <label for="website">请留空</label>
+                <input id="website" name="website" type="text" tabindex="-1" autocomplete="off" />
+              </div>
+              <button data-sending="正在发送…">订阅</button>
+              <p role="status"></p>
+              <p class="backup-small">
+                我同意接收邮件，并了解可以随时轻松退订。
+              </p>
+              <div id="backup-failed" hidden>
+                <p>
+                  没有成功。可能是广告拦截器阻止了它：请尝试在本网站关闭它，或
+                  <a href="mailto:hello@erindhoxha.dev?subject=Subscribe%20to%20GOG%20Free%20Games%20Mail">给我发邮件</a>
+                  ，我会帮你加上。
+                </p>
+              </div>
+            </form>
+            <div id="backup-done" tabindex="-1" hidden>
+              <p><strong>快好了！请查收邮件。</strong></p>
+              <p>我们已将确认链接发送至 <strong data-email></strong>. 点击链接即可开始接收免费游戏。</p>
+              <p class="backup-small">找不到？请检查垃圾邮件文件夹。如果你已经订阅，就不会再收到。</p>
+            </div>
+          </div>
+      </div>
       <img class="hero" src="https://images.gog-statics.com/e4bd4829fe05534671abd1e5c7b315c3fbf64f9e7f6109ec4ae79545463eec91_product_card_v2_mobile_slider_639.webp" alt="Vambrace: Cold Soul" decoding="async" onerror="this.remove()">
       <p class="about">《圣铠：冰魂（Vambrace: Cold Soul）》是一款设定于冰冻世界中的Roguelike冒险游戏。在地下避难所策划探索行动，然后征召英雄组成队伍，探索地表被冰封的诅咒之城。活用独特的技能，回避致命的陷阱，应对诡异的遭遇，击败致命的敌人！ 欢迎加入《圣铠：冰魂（Vambrace: Cold Soul）》官方QQ交流群（699950468），这里有厂商的工作人员为您答疑解惑。也欢迎您在群内分享游戏体验，和与其他玩家一起交流！对于您的建议我们也会及时收集反馈给制作人，您的反馈对我们十分重要。 : -)…</p>
       <p class="by">开发商：Devespresso Games，发行商：Headup. 描述来自 GOG。</p>
@@ -187,5 +220,6 @@
         after.hidden = false;
       }
     </script>
+    <script src="/signup.js" defer></script>
   </body>
 </html>

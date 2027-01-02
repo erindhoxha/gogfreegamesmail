@@ -30,6 +30,7 @@
     <link rel="manifest" href="/site.webmanifest" />
     <link href="/styles/output.css?v=7092ffe2" rel="stylesheet" />
     <link href="/styles/lang-menu.css" rel="stylesheet" />
+    <link href="/styles/signup.css" rel="stylesheet" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="GOG Free Games Mail" />
     <meta property="og:locale" content="ar_AR" />
@@ -69,6 +70,8 @@
       .card .blurb { display: -webkit-box; overflow: hidden; font-size: 14px; line-height: 1.45; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
       .card .when { margin-top: auto; padding-top: 6px; color: #9a8fab; font-size: 13px; }
       .signup { margin-top: 40px; padding: 20px; border: 1px solid #3b2f4d; border-radius: 8px; }
+      .signup-top { margin: 4px 0 20px; }
+      .signup-top #backup { margin: 4px 0 0; }
       .signup a, main > p a, footer a { color: #c39bff; text-decoration: underline; }
     </style>
     <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://gogfreegamesmail.com/ar/game/sigma-theory-global-cold-war","url":"https://gogfreegamesmail.com/ar/game/sigma-theory-global-cold-war","name":"هل Sigma Theory: Global Cold War مجانية على GOG؟ متى قُدّمت مجانًا","description":"كانت Sigma Theory: Global Cold War مجانية على GOG مرة واحدة: 16–19 يونيو 2023. هل هي مجانية الآن، وكل مواعيدها المجانية.","inLanguage":"ar","isPartOf":{"@id":"https://gogfreegamesmail.com/#website"},"breadcrumb":{"@id":"https://gogfreegamesmail.com/ar/game/sigma-theory-global-cold-war#breadcrumb"},"about":{"@type":"VideoGame","name":"Sigma Theory: Global Cold War","url":"https://www.gog.com/en/game/sigma_theory_global_cold_war","description":"STORY From the creators of the award-winning sci-fi game Out There... In the near future, a paradigm-shifting scientific discovery looms over the world, promising radical new technologies.","author":{"@type":"Organization","name":"Mi-Clos Studio"},"publisher":{"@type":"Organization","name":"Goblinz Publishing"}}},{"@type":"BreadcrumbList","@id":"https://gogfreegamesmail.com/ar/game/sigma-theory-global-cold-war#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"الرئيسية","item":"https://gogfreegamesmail.com/ar/"},{"@type":"ListItem","position":2,"name":"الألعاب المجانية","item":"https://gogfreegamesmail.com/ar/free-games"},{"@type":"ListItem","position":3,"name":"Sigma Theory: Global Cold War","item":"https://gogfreegamesmail.com/ar/game/sigma-theory-global-cold-war"}]}]}</script>
@@ -98,6 +101,36 @@
     <main id="main" class="mx-auto w-full max-w-screen-sm px-4 pb-16 pt-8">
       <h1 class="text-3xl font-bold text-gog-ink">هل Sigma Theory: Global Cold War مجانية على GOG؟</h1>
       <p class="answer"><strong>ليس الآن.</strong> قدّمت GOG Sigma Theory: Global Cold War مجانًا مرة واحدة: 16–19 يونيو 2023.</p>
+      <div class="signup signup-top">
+        <p class="font-bold text-gog-ink">هل تريد أن تصلك هدية GOG التالية بالبريد؟</p>
+        <div id="backup" hidden>
+            <form id="backup-form" aria-label="اشترك في GOG Free Games Mail">
+              <label for="email">البريد الإلكتروني</label>
+              <input id="email" name="email" type="email" autocomplete="email" maxlength="254" placeholder="john@doe.com" required />
+              <div class="backup-website" aria-hidden="true">
+                <label for="website">اترك هذا فارغًا</label>
+                <input id="website" name="website" type="text" tabindex="-1" autocomplete="off" />
+              </div>
+              <button data-sending="جارٍ الإرسال…">اشترك</button>
+              <p role="status"></p>
+              <p class="backup-small">
+                أوافق على تلقي الرسائل، مع العلم أنه يمكنني إلغاء الاشتراك بسهولة في أي وقت.
+              </p>
+              <div id="backup-failed" hidden>
+                <p>
+                  لم ينجح ذلك. قد تكون أداة حجب الإعلانات هي السبب: جرّب إيقافها لهذا الموقع، أو
+                  <a href="mailto:hello@erindhoxha.dev?subject=Subscribe%20to%20GOG%20Free%20Games%20Mail">راسلني</a>
+                  وسأضيفك بنفسي.
+                </p>
+              </div>
+            </form>
+            <div id="backup-done" tabindex="-1" hidden>
+              <p><strong>اقتربت! تحقق من بريدك.</strong></p>
+              <p>أرسلنا رابط تأكيد إلى <strong data-email></strong>. انقر عليه لتبدأ في تلقي الألعاب المجانية.</p>
+              <p class="backup-small">لم تجده؟ تحقق من مجلد الرسائل غير المرغوب فيها. إذا كنت مشتركًا بالفعل فلن تصلك رسالة جديدة.</p>
+            </div>
+          </div>
+      </div>
       <img class="hero" src="https://images.gog-statics.com/21283146b993f480f8fc73dc1e84dc612b1fb945c276c9d474b6763c5b670949_product_card_v2_mobile_slider_639.webp" alt="Sigma Theory: Global Cold War" decoding="async" onerror="this.remove()">
       <p class="about" lang="en">STORY From the creators of the award-winning sci-fi game Out There... In the near future, a paradigm-shifting scientific discovery looms over the world, promising radical new technologies.</p>
       <p class="by">من تطوير Mi-Clos Studio ونشر Goblinz Publishing. الوصف من GOG.</p>
@@ -187,5 +220,6 @@
         after.hidden = false;
       }
     </script>
+    <script src="/signup.js" defer></script>
   </body>
 </html>

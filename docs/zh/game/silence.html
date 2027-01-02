@@ -30,6 +30,7 @@
     <link rel="manifest" href="/site.webmanifest" />
     <link href="/styles/output.css?v=7092ffe2" rel="stylesheet" />
     <link href="/styles/lang-menu.css" rel="stylesheet" />
+    <link href="/styles/signup.css" rel="stylesheet" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="GOG Free Games Mail" />
     <meta property="og:locale" content="zh_CN" />
@@ -69,6 +70,8 @@
       .card .blurb { display: -webkit-box; overflow: hidden; font-size: 14px; line-height: 1.45; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
       .card .when { margin-top: auto; padding-top: 6px; color: #9a8fab; font-size: 13px; }
       .signup { margin-top: 40px; padding: 20px; border: 1px solid #3b2f4d; border-radius: 8px; }
+      .signup-top { margin: 4px 0 20px; }
+      .signup-top #backup { margin: 4px 0 0; }
       .signup a, main > p a, footer a { color: #c39bff; text-decoration: underline; }
     </style>
     <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://gogfreegamesmail.com/zh/game/silence","url":"https://gogfreegamesmail.com/zh/game/silence","name":"Silence 在 GOG 免费吗？赠送日期","description":"Silence 已在 GOG 免费 1 次：2026年7月7日 – 7月10日。现在是否免费，以及所有免费日期。","inLanguage":"zh-Hans","isPartOf":{"@id":"https://gogfreegamesmail.com/#website"},"breadcrumb":{"@id":"https://gogfreegamesmail.com/zh/game/silence#breadcrumb"},"about":{"@type":"VideoGame","name":"Silence","url":"https://www.gog.com/en/game/silence","description":"War rages on. During an air raid, 16 year old Noah and his little sister Renie seek shelter in a bunker. There, not only are they protected from the deadly bombardment, but are also at the crossroads of a world between life and death: Silence.","author":{"@type":"Organization","name":"Daedalic Entertainment"},"publisher":{"@type":"Organization","name":"Daedalic Entertainment"}}},{"@type":"BreadcrumbList","@id":"https://gogfreegamesmail.com/zh/game/silence#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://gogfreegamesmail.com/zh/"},{"@type":"ListItem","position":2,"name":"免费游戏","item":"https://gogfreegamesmail.com/zh/free-games"},{"@type":"ListItem","position":3,"name":"Silence","item":"https://gogfreegamesmail.com/zh/game/silence"}]}]}</script>
@@ -98,6 +101,36 @@
     <main id="main" class="mx-auto w-full max-w-screen-sm px-4 pb-16 pt-8">
       <h1 class="text-3xl font-bold text-gog-ink">Silence 在 GOG 免费吗？</h1>
       <p class="answer"><strong>现在不免费。</strong>GOG 曾免费赠送 Silence 一次：2026年7月7日 – 7月10日。</p>
+      <div class="signup signup-top">
+        <p class="font-bold text-gog-ink">想在邮箱里收到下一次 GOG 赠送吗？</p>
+        <div id="backup" hidden>
+            <form id="backup-form" aria-label="订阅 GOG Free Games Mail">
+              <label for="email">电子邮箱</label>
+              <input id="email" name="email" type="email" autocomplete="email" maxlength="254" placeholder="john@doe.com" required />
+              <div class="backup-website" aria-hidden="true">
+                <label for="website">请留空</label>
+                <input id="website" name="website" type="text" tabindex="-1" autocomplete="off" />
+              </div>
+              <button data-sending="正在发送…">订阅</button>
+              <p role="status"></p>
+              <p class="backup-small">
+                我同意接收邮件，并了解可以随时轻松退订。
+              </p>
+              <div id="backup-failed" hidden>
+                <p>
+                  没有成功。可能是广告拦截器阻止了它：请尝试在本网站关闭它，或
+                  <a href="mailto:hello@erindhoxha.dev?subject=Subscribe%20to%20GOG%20Free%20Games%20Mail">给我发邮件</a>
+                  ，我会帮你加上。
+                </p>
+              </div>
+            </form>
+            <div id="backup-done" tabindex="-1" hidden>
+              <p><strong>快好了！请查收邮件。</strong></p>
+              <p>我们已将确认链接发送至 <strong data-email></strong>. 点击链接即可开始接收免费游戏。</p>
+              <p class="backup-small">找不到？请检查垃圾邮件文件夹。如果你已经订阅，就不会再收到。</p>
+            </div>
+          </div>
+      </div>
       <img class="hero" src="https://images.gog-statics.com/d52232cd694349166ac529cd8527d95b1e245d440bfcb47e222d46668b7a3338_product_card_v2_mobile_slider_639.webp" alt="Silence" decoding="async" onerror="this.remove()">
       <p class="about">战争肆虐。在一场空袭中，16岁的诺亚（Noah）和他的小妹睿尼（Renie）来到地堡中避难。在那里，他们躲过了致命的轰炸，却也恰巧却也进入了生与死的交叉世界：沉默。当诺亚的妹妹迷失在沉默之中，他不得不冒险进入这个看似美好却危险重重的世界去寻找她。 然而， 沉默 也正遭受着它自己的战争与苦难。黑暗生物在城镇出没，蹂躏着这个位于世界夹缝之间的、曾经平静安宁的地方。只有一小拨反抗者在奋起抵抗不断逼近的威胁。现在，轮到这对兄妹从即将到来的末日中拯救沉默和它的奇幻居民，从而拯救他们自己的性命。…</p>
       <p class="by">开发商：Daedalic Entertainment. 描述来自 GOG。</p>
@@ -186,5 +219,6 @@
         after.hidden = false;
       }
     </script>
+    <script src="/signup.js" defer></script>
   </body>
 </html>

@@ -30,6 +30,7 @@
     <link rel="manifest" href="/site.webmanifest" />
     <link href="/styles/output.css?v=7092ffe2" rel="stylesheet" />
     <link href="/styles/lang-menu.css" rel="stylesheet" />
+    <link href="/styles/signup.css" rel="stylesheet" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="GOG Free Games Mail" />
     <meta property="og:locale" content="ar_AR" />
@@ -69,6 +70,8 @@
       .card .blurb { display: -webkit-box; overflow: hidden; font-size: 14px; line-height: 1.45; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
       .card .when { margin-top: auto; padding-top: 6px; color: #9a8fab; font-size: 13px; }
       .signup { margin-top: 40px; padding: 20px; border: 1px solid #3b2f4d; border-radius: 8px; }
+      .signup-top { margin: 4px 0 20px; }
+      .signup-top #backup { margin: 4px 0 0; }
       .signup a, main > p a, footer a { color: #c39bff; text-decoration: underline; }
     </style>
     <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://gogfreegamesmail.com/ar/game/beholder-2","url":"https://gogfreegamesmail.com/ar/game/beholder-2","name":"هل Beholder 2 مجانية على GOG؟ متى قُدّمت مجانًا","description":"كانت Beholder 2 مجانية على GOG مرة واحدة: 30 يونيو – 3 يوليو 2023. هل هي مجانية الآن، وكل مواعيدها المجانية.","inLanguage":"ar","isPartOf":{"@id":"https://gogfreegamesmail.com/#website"},"breadcrumb":{"@id":"https://gogfreegamesmail.com/ar/game/beholder-2#breadcrumb"},"about":{"@type":"VideoGame","name":"Beholder 2","url":"https://www.gog.com/en/game/beholder_2","description":"Every citizen of our great State dreams of working at the Prime Ministry! You are lucky, intern – your dream has come true! While you are at the bottom of the career ladder, that is more than many of your fellow citizens will ever achieve! Have you already decided what you're going to become?","author":{"@type":"Organization","name":"Warm Lamp Games"},"publisher":{"@type":"Organization","name":"Alawar"}}},{"@type":"BreadcrumbList","@id":"https://gogfreegamesmail.com/ar/game/beholder-2#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"الرئيسية","item":"https://gogfreegamesmail.com/ar/"},{"@type":"ListItem","position":2,"name":"الألعاب المجانية","item":"https://gogfreegamesmail.com/ar/free-games"},{"@type":"ListItem","position":3,"name":"Beholder 2","item":"https://gogfreegamesmail.com/ar/game/beholder-2"}]}]}</script>
@@ -98,6 +101,36 @@
     <main id="main" class="mx-auto w-full max-w-screen-sm px-4 pb-16 pt-8">
       <h1 class="text-3xl font-bold text-gog-ink">هل Beholder 2 مجانية على GOG؟</h1>
       <p class="answer"><strong>ليس الآن.</strong> قدّمت GOG Beholder 2 مجانًا مرة واحدة: 30 يونيو – 3 يوليو 2023.</p>
+      <div class="signup signup-top">
+        <p class="font-bold text-gog-ink">هل تريد أن تصلك هدية GOG التالية بالبريد؟</p>
+        <div id="backup" hidden>
+            <form id="backup-form" aria-label="اشترك في GOG Free Games Mail">
+              <label for="email">البريد الإلكتروني</label>
+              <input id="email" name="email" type="email" autocomplete="email" maxlength="254" placeholder="john@doe.com" required />
+              <div class="backup-website" aria-hidden="true">
+                <label for="website">اترك هذا فارغًا</label>
+                <input id="website" name="website" type="text" tabindex="-1" autocomplete="off" />
+              </div>
+              <button data-sending="جارٍ الإرسال…">اشترك</button>
+              <p role="status"></p>
+              <p class="backup-small">
+                أوافق على تلقي الرسائل، مع العلم أنه يمكنني إلغاء الاشتراك بسهولة في أي وقت.
+              </p>
+              <div id="backup-failed" hidden>
+                <p>
+                  لم ينجح ذلك. قد تكون أداة حجب الإعلانات هي السبب: جرّب إيقافها لهذا الموقع، أو
+                  <a href="mailto:hello@erindhoxha.dev?subject=Subscribe%20to%20GOG%20Free%20Games%20Mail">راسلني</a>
+                  وسأضيفك بنفسي.
+                </p>
+              </div>
+            </form>
+            <div id="backup-done" tabindex="-1" hidden>
+              <p><strong>اقتربت! تحقق من بريدك.</strong></p>
+              <p>أرسلنا رابط تأكيد إلى <strong data-email></strong>. انقر عليه لتبدأ في تلقي الألعاب المجانية.</p>
+              <p class="backup-small">لم تجده؟ تحقق من مجلد الرسائل غير المرغوب فيها. إذا كنت مشتركًا بالفعل فلن تصلك رسالة جديدة.</p>
+            </div>
+          </div>
+      </div>
       <img class="hero" src="https://images.gog-statics.com/d2b1530325d7853986a1869829303ea38eb3879edd24053450fb43c719028573_product_card_v2_mobile_slider_639.webp" alt="Beholder 2" decoding="async" onerror="this.remove()">
       <p class="about" lang="en">Every citizen of our great State dreams of working at the Prime Ministry! You are lucky, intern – your dream has come true! While you are at the bottom of the career ladder, that is more than many of your fellow citizens will ever achieve! Have you already decided what you&#39;re going to become?</p>
       <p class="by">من تطوير Warm Lamp Games ونشر Alawar. الوصف من GOG.</p>
@@ -187,5 +220,6 @@
         after.hidden = false;
       }
     </script>
+    <script src="/signup.js" defer></script>
   </body>
 </html>

@@ -30,6 +30,7 @@
     <link rel="manifest" href="/site.webmanifest" />
     <link href="/styles/output.css?v=7092ffe2" rel="stylesheet" />
     <link href="/styles/lang-menu.css" rel="stylesheet" />
+    <link href="/styles/signup.css" rel="stylesheet" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="GOG Free Games Mail" />
     <meta property="og:locale" content="ja_JP" />
@@ -69,6 +70,8 @@
       .card .blurb { display: -webkit-box; overflow: hidden; font-size: 14px; line-height: 1.45; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
       .card .when { margin-top: auto; padding-top: 6px; color: #9a8fab; font-size: 13px; }
       .signup { margin-top: 40px; padding: 20px; border: 1px solid #3b2f4d; border-radius: 8px; }
+      .signup-top { margin: 4px 0 20px; }
+      .signup-top #backup { margin: 4px 0 0; }
       .signup a, main > p a, footer a { color: #c39bff; text-decoration: underline; }
     </style>
     <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://gogfreegamesmail.com/ja/game/wasteland-2-directors-cut-digital-classic-edition","url":"https://gogfreegamesmail.com/ja/game/wasteland-2-directors-cut-digital-classic-edition","name":"Wasteland 2 Director's Cut Digital Classic Edition は GOG で無料？配布された日","description":"Wasteland 2 Director's Cut Digital Classic Edition は GOG で1回無料になりました：2019年12月11日～12月13日。いま無料かどうかと、無料だったすべての日付。","inLanguage":"ja","isPartOf":{"@id":"https://gogfreegamesmail.com/#website"},"breadcrumb":{"@id":"https://gogfreegamesmail.com/ja/game/wasteland-2-directors-cut-digital-classic-edition#breadcrumb"},"about":{"@type":"VideoGame","name":"Wasteland 2 Director's Cut Digital Classic Edition","url":"https://www.gog.com/en/game/wasteland_2_directors_cut_digital_classic_edition","description":"In addition to the above goodies, the Digital Classic Edition includes: GOG.com code for Wasteland 1: The Original Classic . From the Producer of the original Fallout comes Wasteland 2, the sequel to the first-ever post-apocalyptic computer RPG. The Wasteland's hellish landscape is waiting for you to make your mark...","author":{"@type":"Organization","name":"inXile Entertainment"},"publisher":{"@type":"Organization","name":"inXile Entertainment"}}},{"@type":"BreadcrumbList","@id":"https://gogfreegamesmail.com/ja/game/wasteland-2-directors-cut-digital-classic-edition#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://gogfreegamesmail.com/ja/"},{"@type":"ListItem","position":2,"name":"無料ゲーム","item":"https://gogfreegamesmail.com/ja/free-games"},{"@type":"ListItem","position":3,"name":"Wasteland 2 Director's Cut Digital Classic Edition","item":"https://gogfreegamesmail.com/ja/game/wasteland-2-directors-cut-digital-classic-edition"}]}]}</script>
@@ -98,6 +101,36 @@
     <main id="main" class="mx-auto w-full max-w-screen-sm px-4 pb-16 pt-8">
       <h1 class="text-3xl font-bold text-gog-ink">Wasteland 2 Director&#39;s Cut Digital Classic Edition は GOG で無料？</h1>
       <p class="answer"><strong>いまは無料ではありません。</strong>GOG は Wasteland 2 Director&#39;s Cut Digital Classic Edition を1回無料配布しました：2019年12月11日～12月13日。</p>
+      <div class="signup signup-top">
+        <p class="font-bold text-gog-ink">次の GOG 無料配布をメールで受け取りませんか？</p>
+        <div id="backup" hidden>
+            <form id="backup-form" aria-label="GOG Free Games Mail に登録">
+              <label for="email">メールアドレス</label>
+              <input id="email" name="email" type="email" autocomplete="email" maxlength="254" placeholder="john@doe.com" required />
+              <div class="backup-website" aria-hidden="true">
+                <label for="website">空欄のままにしてください</label>
+                <input id="website" name="website" type="text" tabindex="-1" autocomplete="off" />
+              </div>
+              <button data-sending="送信中…">登録する</button>
+              <p role="status"></p>
+              <p class="backup-small">
+                メールの受信に同意します。いつでも簡単に配信を停止できることを理解しています。
+              </p>
+              <div id="backup-failed" hidden>
+                <p>
+                  うまくいきませんでした。広告ブロッカーが原因かもしれません。このサイトでオフにするか、
+                  <a href="mailto:hello@erindhoxha.dev?subject=Subscribe%20to%20GOG%20Free%20Games%20Mail">メールでご連絡ください</a>
+                  。こちらで登録します。
+                </p>
+              </div>
+            </form>
+            <div id="backup-done" tabindex="-1" hidden>
+              <p><strong>あと少しです！メールを確認してください。</strong></p>
+              <p>確認用リンクを次のアドレスに送信しました： <strong data-email></strong>. リンクをクリックすると、無料ゲームのお知らせが始まります。</p>
+              <p class="backup-small">見つかりませんか？迷惑メールフォルダを確認してください。すでに登録済みの場合は届きません。</p>
+            </div>
+          </div>
+      </div>
       <img class="hero" src="https://images.gog-statics.com/2453b2b7515ff0409ff22399f1d510ac36fbcf433cac01e3ae45d183a8254a86_product_card_v2_mobile_slider_639.webp" alt="Wasteland 2 Director&#39;s Cut Digital Classic Edition" decoding="async" onerror="this.remove()">
       <p class="about" lang="en">In addition to the above goodies, the Digital Classic Edition includes: GOG.com code for Wasteland 1: The Original Classic . From the Producer of the original Fallout comes Wasteland 2, the sequel to the first-ever post-apocalyptic computer RPG. The Wasteland&#39;s hellish landscape is waiting for you to make your mark...</p>
       <p class="by">開発：inXile Entertainment. 説明は GOG より。</p>
@@ -187,5 +220,6 @@
         after.hidden = false;
       }
     </script>
+    <script src="/signup.js" defer></script>
   </body>
 </html>

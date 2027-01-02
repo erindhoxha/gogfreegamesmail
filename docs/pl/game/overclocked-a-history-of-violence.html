@@ -30,6 +30,7 @@
     <link rel="manifest" href="/site.webmanifest" />
     <link href="/styles/output.css?v=7092ffe2" rel="stylesheet" />
     <link href="/styles/lang-menu.css" rel="stylesheet" />
+    <link href="/styles/signup.css" rel="stylesheet" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="GOG Free Games Mail" />
     <meta property="og:locale" content="pl_PL" />
@@ -69,6 +70,8 @@
       .card .blurb { display: -webkit-box; overflow: hidden; font-size: 14px; line-height: 1.45; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
       .card .when { margin-top: auto; padding-top: 6px; color: #9a8fab; font-size: 13px; }
       .signup { margin-top: 40px; padding: 20px; border: 1px solid #3b2f4d; border-radius: 8px; }
+      .signup-top { margin: 4px 0 20px; }
+      .signup-top #backup { margin: 4px 0 0; }
       .signup a, main > p a, footer a { color: #c39bff; text-decoration: underline; }
     </style>
     <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://gogfreegamesmail.com/pl/game/overclocked-a-history-of-violence","url":"https://gogfreegamesmail.com/pl/game/overclocked-a-history-of-violence","name":"Czy Overclocked: A History of Violence jest za darmo na GOG? Kiedy było rozdawane","description":"Overclocked: A History of Violence było za darmo na GOG raz: 2–5 gru 2026. Czy jest za darmo teraz i wszystkie daty.","inLanguage":"pl","isPartOf":{"@id":"https://gogfreegamesmail.com/#website"},"breadcrumb":{"@id":"https://gogfreegamesmail.com/pl/game/overclocked-a-history-of-violence#breadcrumb"},"about":{"@type":"VideoGame","name":"Overclocked: A History of Violence","url":"https://www.gog.com/en/game/overclocked_a_history_of_violence","description":"Set against the backdrop of a catastrophic thunderstorm raging over New York City, Overclocked explores an archetypical, yet actual condition of mankind: violence. This psychological thriller mixes frightening fictional thriller elements using innovative narrative structures.","author":{"@type":"Organization","name":"House of Tales"},"publisher":{"@type":"Organization","name":"THQ Nordic Mobile GmbH"}}},{"@type":"BreadcrumbList","@id":"https://gogfreegamesmail.com/pl/game/overclocked-a-history-of-violence#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Strona główna","item":"https://gogfreegamesmail.com/pl/"},{"@type":"ListItem","position":2,"name":"Darmowe gry","item":"https://gogfreegamesmail.com/pl/free-games"},{"@type":"ListItem","position":3,"name":"Overclocked: A History of Violence","item":"https://gogfreegamesmail.com/pl/game/overclocked-a-history-of-violence"}]}]}</script>
@@ -98,6 +101,36 @@
     <main id="main" class="mx-auto w-full max-w-screen-sm px-4 pb-16 pt-8">
       <h1 class="text-3xl font-bold text-gog-ink">Czy Overclocked: A History of Violence jest za darmo na GOG?</h1>
       <p class="answer"><strong>Teraz nie.</strong> GOG rozdało Overclocked: A History of Violence raz: 2–5 gru 2026.</p>
+      <div class="signup signup-top">
+        <p class="font-bold text-gog-ink">Chcesz dostać następne rozdanie GOG na maila?</p>
+        <div id="backup" hidden>
+            <form id="backup-form" aria-label="Zapisz się do GOG Free Games Mail">
+              <label for="email">Adres e-mail</label>
+              <input id="email" name="email" type="email" autocomplete="email" maxlength="254" placeholder="john@doe.com" required />
+              <div class="backup-website" aria-hidden="true">
+                <label for="website">Zostaw puste</label>
+                <input id="website" name="website" type="text" tabindex="-1" autocomplete="off" />
+              </div>
+              <button data-sending="Wysyłanie…">Zapisz się</button>
+              <p role="status"></p>
+              <p class="backup-small">
+                Zgadzam się na otrzymywanie maili i wiem, że w każdej chwili mogę łatwo zrezygnować.
+              </p>
+              <div id="backup-failed" hidden>
+                <p>
+                  Nie udało się. Może blokuje to bloker reklam: spróbuj go wyłączyć na tej stronie albo
+                  <a href="mailto:hello@erindhoxha.dev?subject=Subscribe%20to%20GOG%20Free%20Games%20Mail">napisz do mnie</a>
+                  , a dodam cię ręcznie.
+                </p>
+              </div>
+            </form>
+            <div id="backup-done" tabindex="-1" hidden>
+              <p><strong>Prawie gotowe! Sprawdź skrzynkę.</strong></p>
+              <p>Wysłaliśmy link potwierdzający na adres <strong data-email></strong>. Kliknij go, żeby zacząć dostawać darmowe gry.</p>
+              <p class="backup-small">Nie możesz znaleźć? Sprawdź folder spam. Jeśli już jesteś zapisany, nie dostaniesz kolejnego.</p>
+            </div>
+          </div>
+      </div>
       <img class="hero" src="https://images.gog-statics.com/fb019256dc5372861f1a97ade5637c6b894418f9f8bc5edcee22400d5ee55d24_product_card_v2_mobile_slider_639.webp" alt="Overclocked: A History of Violence" decoding="async" onerror="this.remove()">
       <p class="about">Gra &quot;Overclocked&quot;, której akcja dzieje się w czasie, gdy nad Nowym Jorkiem szaleje katastrofalna nawałnica, bada archetypiczną, acz niezmiennie aktualną cechę ludzi: przemoc. Ten thriller psychologiczny przedstawia przerażające motywy za pomocą innowacyjnej narracji.</p>
       <p class="by">Twórca: House of Tales, wydawca: THQ Nordic Mobile GmbH. Opis z GOG.</p>
@@ -186,5 +219,6 @@
         after.hidden = false;
       }
     </script>
+    <script src="/signup.js" defer></script>
   </body>
 </html>

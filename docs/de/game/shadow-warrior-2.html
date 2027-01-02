@@ -30,6 +30,7 @@
     <link rel="manifest" href="/site.webmanifest" />
     <link href="/styles/output.css?v=7092ffe2" rel="stylesheet" />
     <link href="/styles/lang-menu.css" rel="stylesheet" />
+    <link href="/styles/signup.css" rel="stylesheet" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="GOG Free Games Mail" />
     <meta property="og:locale" content="de_DE" />
@@ -69,6 +70,8 @@
       .card .blurb { display: -webkit-box; overflow: hidden; font-size: 14px; line-height: 1.45; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
       .card .when { margin-top: auto; padding-top: 6px; color: #9a8fab; font-size: 13px; }
       .signup { margin-top: 40px; padding: 20px; border: 1px solid #3b2f4d; border-radius: 8px; }
+      .signup-top { margin: 4px 0 20px; }
+      .signup-top #backup { margin: 4px 0 0; }
       .signup a, main > p a, footer a { color: #c39bff; text-decoration: underline; }
     </style>
     <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://gogfreegamesmail.com/de/game/shadow-warrior-2","url":"https://gogfreegamesmail.com/de/game/shadow-warrior-2","name":"Ist Shadow Warrior 2 auf GOG gratis? Wann es verschenkt wurde","description":"Shadow Warrior 2 war auf GOG schon einmal gratis: 4.–6. Okt. 2018. Ob es jetzt gratis ist, und jedes Datum, an dem es gratis war.","inLanguage":"de","isPartOf":{"@id":"https://gogfreegamesmail.com/#website"},"breadcrumb":{"@id":"https://gogfreegamesmail.com/de/game/shadow-warrior-2#breadcrumb"},"about":{"@type":"VideoGame","name":"Shadow Warrior 2","url":"https://www.gog.com/en/game/shadow_warrior_2","description":"The Shadow Warrior 2: Bounty Hunt Part 2 content update delivers thirteen thrilling new missions, two spectacular new weapons, and three powerful new perks for Lo Wang and the gang.","author":{"@type":"Organization","name":"Flying Wild Hog"},"publisher":{"@type":"Organization","name":"Devolver Digital"}}},{"@type":"BreadcrumbList","@id":"https://gogfreegamesmail.com/de/game/shadow-warrior-2#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Startseite","item":"https://gogfreegamesmail.com/de/"},{"@type":"ListItem","position":2,"name":"Gratis-Spiele","item":"https://gogfreegamesmail.com/de/free-games"},{"@type":"ListItem","position":3,"name":"Shadow Warrior 2","item":"https://gogfreegamesmail.com/de/game/shadow-warrior-2"}]}]}</script>
@@ -98,6 +101,36 @@
     <main id="main" class="mx-auto w-full max-w-screen-sm px-4 pb-16 pt-8">
       <h1 class="text-3xl font-bold text-gog-ink">Ist Shadow Warrior 2 auf GOG gratis?</h1>
       <p class="answer"><strong>Gerade nicht.</strong> GOG hat Shadow Warrior 2 einmal verschenkt: 4.–6. Okt. 2018.</p>
+      <div class="signup signup-top">
+        <p class="font-bold text-gog-ink">Die nächste GOG-Aktion ins Postfach?</p>
+        <div id="backup" hidden>
+            <form id="backup-form" aria-label="Für GOG Free Games Mail anmelden">
+              <label for="email">E-Mail-Adresse</label>
+              <input id="email" name="email" type="email" autocomplete="email" maxlength="254" placeholder="john@doe.com" required />
+              <div class="backup-website" aria-hidden="true">
+                <label for="website">Leer lassen</label>
+                <input id="website" name="website" type="text" tabindex="-1" autocomplete="off" />
+              </div>
+              <button data-sending="Wird gesendet…">Anmelden</button>
+              <p role="status"></p>
+              <p class="backup-small">
+                Ich bin einverstanden, E-Mails zu erhalten, und weiß, dass ich mich jederzeit einfach wieder abmelden kann.
+              </p>
+              <div id="backup-failed" hidden>
+                <p>
+                  Das hat nicht geklappt. Vielleicht blockiert ein Werbeblocker die Anmeldung: Schalte ihn für diese Seite aus, oder
+                  <a href="mailto:hello@erindhoxha.dev?subject=Subscribe%20to%20GOG%20Free%20Games%20Mail">schreib mir</a>
+                  und ich trage dich ein.
+                </p>
+              </div>
+            </form>
+            <div id="backup-done" tabindex="-1" hidden>
+              <p><strong>Fast geschafft! Schau in dein Postfach.</strong></p>
+              <p>Wir haben einen Bestätigungslink geschickt an <strong data-email></strong>. Klick ihn an, um Gratis-Spiele zu bekommen.</p>
+              <p class="backup-small">Nicht gefunden? Schau im Spam-Ordner nach. Wenn du schon angemeldet bist, bekommst du keinen.</p>
+            </div>
+          </div>
+      </div>
       <img class="hero" src="https://images.gog-statics.com/dd878390cb16f2cac44bdf79cfbbfe28b26239ae0524bfaf45dba3686e124ef4_product_card_v2_mobile_slider_639.webp" alt="Shadow Warrior 2" decoding="async" onerror="this.remove()">
       <p class="about">Das Update &quot;The Way of the Wang&quot; zu Shadow Warrior 2 eröffnet einen neuen Bereich im zentralen Ort des Spiels, der sieben besondere Prüfungen für Lo Wang zum Freischalten und Bewältigen bereithält.</p>
       <p class="by">Von Flying Wild Hog, veröffentlicht von Devolver Digital. Beschreibung von GOG.</p>
@@ -187,5 +220,6 @@
         after.hidden = false;
       }
     </script>
+    <script src="/signup.js" defer></script>
   </body>
 </html>

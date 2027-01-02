@@ -30,6 +30,7 @@
     <link rel="manifest" href="/site.webmanifest" />
     <link href="/styles/output.css?v=7092ffe2" rel="stylesheet" />
     <link href="/styles/lang-menu.css" rel="stylesheet" />
+    <link href="/styles/signup.css" rel="stylesheet" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="GOG Free Games Mail" />
     <meta property="og:locale" content="zh_CN" />
@@ -69,6 +70,8 @@
       .card .blurb { display: -webkit-box; overflow: hidden; font-size: 14px; line-height: 1.45; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
       .card .when { margin-top: auto; padding-top: 6px; color: #9a8fab; font-size: 13px; }
       .signup { margin-top: 40px; padding: 20px; border: 1px solid #3b2f4d; border-radius: 8px; }
+      .signup-top { margin: 4px 0 20px; }
+      .signup-top #backup { margin: 4px 0 0; }
       .signup a, main > p a, footer a { color: #c39bff; text-decoration: underline; }
     </style>
     <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://gogfreegamesmail.com/zh/game/lost-ruins","url":"https://gogfreegamesmail.com/zh/game/lost-ruins","name":"Lost Ruins 在 GOG 免费吗？赠送日期","description":"Lost Ruins 已在 GOG 免费 1 次：2023年12月18日 – 12月21日。现在是否免费，以及所有免费日期。","inLanguage":"zh-Hans","isPartOf":{"@id":"https://gogfreegamesmail.com/#website"},"breadcrumb":{"@id":"https://gogfreegamesmail.com/zh/game/lost-ruins#breadcrumb"},"about":{"@type":"VideoGame","name":"Lost Ruins","url":"https://www.gog.com/en/game/lost_ruins","description":"Lost Ruins is a 2D side-scrolling survival action game, where you play as a young girl that has awoken in a strange and foreign place without her memories. Explore a dark and dangerous world, battle hideous monsters, and topple incredible bosses.","author":{"@type":"Organization","name":"Altari Games"},"publisher":{"@type":"Organization","name":"DANGEN Entertainment"}}},{"@type":"BreadcrumbList","@id":"https://gogfreegamesmail.com/zh/game/lost-ruins#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://gogfreegamesmail.com/zh/"},{"@type":"ListItem","position":2,"name":"免费游戏","item":"https://gogfreegamesmail.com/zh/free-games"},{"@type":"ListItem","position":3,"name":"Lost Ruins","item":"https://gogfreegamesmail.com/zh/game/lost-ruins"}]}]}</script>
@@ -98,6 +101,36 @@
     <main id="main" class="mx-auto w-full max-w-screen-sm px-4 pb-16 pt-8">
       <h1 class="text-3xl font-bold text-gog-ink">Lost Ruins 在 GOG 免费吗？</h1>
       <p class="answer"><strong>现在不免费。</strong>GOG 曾免费赠送 Lost Ruins 一次：2023年12月18日 – 12月21日。</p>
+      <div class="signup signup-top">
+        <p class="font-bold text-gog-ink">想在邮箱里收到下一次 GOG 赠送吗？</p>
+        <div id="backup" hidden>
+            <form id="backup-form" aria-label="订阅 GOG Free Games Mail">
+              <label for="email">电子邮箱</label>
+              <input id="email" name="email" type="email" autocomplete="email" maxlength="254" placeholder="john@doe.com" required />
+              <div class="backup-website" aria-hidden="true">
+                <label for="website">请留空</label>
+                <input id="website" name="website" type="text" tabindex="-1" autocomplete="off" />
+              </div>
+              <button data-sending="正在发送…">订阅</button>
+              <p role="status"></p>
+              <p class="backup-small">
+                我同意接收邮件，并了解可以随时轻松退订。
+              </p>
+              <div id="backup-failed" hidden>
+                <p>
+                  没有成功。可能是广告拦截器阻止了它：请尝试在本网站关闭它，或
+                  <a href="mailto:hello@erindhoxha.dev?subject=Subscribe%20to%20GOG%20Free%20Games%20Mail">给我发邮件</a>
+                  ，我会帮你加上。
+                </p>
+              </div>
+            </form>
+            <div id="backup-done" tabindex="-1" hidden>
+              <p><strong>快好了！请查收邮件。</strong></p>
+              <p>我们已将确认链接发送至 <strong data-email></strong>. 点击链接即可开始接收免费游戏。</p>
+              <p class="backup-small">找不到？请检查垃圾邮件文件夹。如果你已经订阅，就不会再收到。</p>
+            </div>
+          </div>
+      </div>
       <img class="hero" src="https://images.gog-statics.com/1cd6b7cec9cb3fed89e0b59c585ce6f6550af601d844bbf45d8d765aa2c7ae2a_product_card_v2_mobile_slider_639.webp" alt="Lost Ruins" decoding="async" onerror="this.remove()">
       <p class="about">《失落的遗迹》是一款2D横向卷轴生存动作游戏。你的身份是一名女学生，某天在一处陌生古怪的地方醒来，发现自己失去了所有记忆。你将在黑暗危险的地下世界展开冒险之旅，消灭可怕的怪物和头目，揭开隐藏在迷宫深处的秘密。 某天，一名女孩在昏暗的地下迷宫醒来，发现自己丧失了所有记忆。四周埋伏了无数凶残的怪物，对女孩虎视眈眈，幸有魔法师比亚特丽斯出手相救。在比亚特丽斯的帮助下，女孩踏上了艰险的征途。她决意找出答案，揭开《失落的遗迹》里所隐藏的秘密。 战斗 游戏采用实时战斗模式，你将和敌人展开节奏明快的对战，有条不紊的作战技巧是获胜关键-斩杀、烧焦，甚至是让敌人的炮弹改道，反过来对付他们。…</p>
       <p class="by">开发商：Altari Games，发行商：DANGEN Entertainment. 描述来自 GOG。</p>
@@ -187,5 +220,6 @@
         after.hidden = false;
       }
     </script>
+    <script src="/signup.js" defer></script>
   </body>
 </html>

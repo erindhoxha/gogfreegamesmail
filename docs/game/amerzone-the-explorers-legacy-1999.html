@@ -30,6 +30,7 @@
     <link rel="manifest" href="/site.webmanifest" />
     <link href="/styles/output.css?v=7092ffe2" rel="stylesheet" />
     <link href="/styles/lang-menu.css" rel="stylesheet" />
+    <link href="/styles/signup.css" rel="stylesheet" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="GOG Free Games Mail" />
     <meta property="og:locale" content="en_US" />
@@ -69,6 +70,8 @@
       .card .blurb { display: -webkit-box; overflow: hidden; font-size: 14px; line-height: 1.45; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
       .card .when { margin-top: auto; padding-top: 6px; color: #9a8fab; font-size: 13px; }
       .signup { margin-top: 40px; padding: 20px; border: 1px solid #3b2f4d; border-radius: 8px; }
+      .signup-top { margin: 4px 0 20px; }
+      .signup-top #backup { margin: 4px 0 0; }
       .signup a, main > p a, footer a { color: #c39bff; text-decoration: underline; }
     </style>
     <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://gogfreegamesmail.com/game/amerzone-the-explorers-legacy-1999","url":"https://gogfreegamesmail.com/game/amerzone-the-explorers-legacy-1999","name":"Is Amerzone: The Explorer's Legacy (1999) Free on GOG? When It Was Given Away","description":"Amerzone: The Explorer's Legacy (1999) has been free on GOG once: Mar 22 – Mar 24, 2025. Whether it's free now, and every date it was free.","inLanguage":"en","isPartOf":{"@id":"https://gogfreegamesmail.com/#website"},"breadcrumb":{"@id":"https://gogfreegamesmail.com/game/amerzone-the-explorers-legacy-1999#breadcrumb"},"about":{"@type":"VideoGame","name":"Amerzone: The Explorer's Legacy (1999)","url":"https://www.gog.com/en/game/amerzone_the_explorer_legacy","description":"Discover the legacy and embark on the journey to Amerzone. Buy now! You are a journalist summoned by an aged explorer who has been \"branded\" with questionable credibility for over 50 years. The old explorer's tale tells of traveling to the mysterious Central American country, called Amerzone.","author":{"@type":"Organization","name":"Microids"},"publisher":{"@type":"Organization","name":"Microids"}}},{"@type":"BreadcrumbList","@id":"https://gogfreegamesmail.com/game/amerzone-the-explorers-legacy-1999#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://gogfreegamesmail.com/"},{"@type":"ListItem","position":2,"name":"Free games","item":"https://gogfreegamesmail.com/free-games"},{"@type":"ListItem","position":3,"name":"Amerzone: The Explorer's Legacy (1999)","item":"https://gogfreegamesmail.com/game/amerzone-the-explorers-legacy-1999"}]}]}</script>
@@ -98,6 +101,37 @@
     <main id="main" class="mx-auto w-full max-w-screen-sm px-4 pb-16 pt-8">
       <h1 class="text-3xl font-bold text-gog-ink">Is Amerzone: The Explorer&#39;s Legacy (1999) free on GOG?</h1>
       <p class="answer"><strong>Not right now.</strong> GOG gave Amerzone: The Explorer&#39;s Legacy (1999) away for free once, Mar 22 – Mar 24, 2025.</p>
+      <div class="signup signup-top">
+        <p class="font-bold text-gog-ink">Want the next GOG giveaway in your inbox?</p>
+        <div id="backup" hidden>
+            <form id="backup-form" aria-label="Sign up for GOG Free Games Mail">
+              <label for="email">Email address</label>
+              <input id="email" name="email" type="email" autocomplete="email" maxlength="254" placeholder="john@doe.com" required />
+              <div class="backup-website" aria-hidden="true">
+                <label for="website">Leave this empty</label>
+                <input id="website" name="website" type="text" tabindex="-1" autocomplete="off" />
+              </div>
+              <button>Sign up</button>
+              <p role="status"></p>
+              <p class="backup-small">
+                I agree to receive emails, with the understanding that I may easily opt-out of these communications at
+                any time after signing up.
+              </p>
+              <div id="backup-failed" hidden>
+                <p>
+                  That didn't work. An ad blocker may be stopping it: try turning it off for this site, or
+                  <a href="mailto:hello@erindhoxha.dev?subject=Subscribe%20to%20GOG%20Free%20Games%20Mail">email me</a>
+                  and I'll add you.
+                </p>
+              </div>
+            </form>
+            <div id="backup-done" tabindex="-1" hidden>
+              <p><strong>Almost done! Check your email.</strong></p>
+              <p>We've sent a confirmation link to <strong data-email></strong>. Click it to start getting free games.</p>
+              <p class="backup-small">Can't find it? Check your spam folder. If you're already signed up, you won't get one.</p>
+            </div>
+          </div>
+      </div>
       <img class="hero" src="https://images.gog-statics.com/5c5f1d2806fa7906f98336ab337ffd86e73d3d3c1a94da7d4f0950a92a37c47e_product_card_v2_mobile_slider_639.webp" alt="Amerzone: The Explorer&#39;s Legacy (1999)" decoding="async" onerror="this.remove()">
       <p class="about">Discover the legacy and embark on the journey to Amerzone. Buy now! You are a journalist summoned by an aged explorer who has been &quot;branded&quot; with questionable credibility for over 50 years. The old explorer&#39;s tale tells of traveling to the mysterious Central American country, called Amerzone.</p>
       <p class="by">By Microids. Description from GOG.</p>
@@ -187,5 +221,6 @@
         after.hidden = false;
       }
     </script>
+    <script src="/signup.js" defer></script>
   </body>
 </html>

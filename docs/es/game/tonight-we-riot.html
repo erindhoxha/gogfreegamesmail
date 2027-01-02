@@ -30,6 +30,7 @@
     <link rel="manifest" href="/site.webmanifest" />
     <link href="/styles/output.css?v=7092ffe2" rel="stylesheet" />
     <link href="/styles/lang-menu.css" rel="stylesheet" />
+    <link href="/styles/signup.css" rel="stylesheet" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="GOG Free Games Mail" />
     <meta property="og:locale" content="es_ES" />
@@ -69,6 +70,8 @@
       .card .blurb { display: -webkit-box; overflow: hidden; font-size: 14px; line-height: 1.45; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
       .card .when { margin-top: auto; padding-top: 6px; color: #9a8fab; font-size: 13px; }
       .signup { margin-top: 40px; padding: 20px; border: 1px solid #3b2f4d; border-radius: 8px; }
+      .signup-top { margin: 4px 0 20px; }
+      .signup-top #backup { margin: 4px 0 0; }
       .signup a, main > p a, footer a { color: #c39bff; text-decoration: underline; }
     </style>
     <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://gogfreegamesmail.com/es/game/tonight-we-riot","url":"https://gogfreegamesmail.com/es/game/tonight-we-riot","name":"¿Tonight We Riot es gratis en GOG? Cuándo lo regalaron","description":"Tonight We Riot ha sido gratis en GOG una vez: 30 abr – 2 may 2021. Si es gratis ahora y todas las fechas en que lo fue.","inLanguage":"es","isPartOf":{"@id":"https://gogfreegamesmail.com/#website"},"breadcrumb":{"@id":"https://gogfreegamesmail.com/es/game/tonight-we-riot#breadcrumb"},"about":{"@type":"VideoGame","name":"Tonight We Riot","url":"https://www.gog.com/en/game/tonight_we_riot","description":"A REVOLUTIONARY CROWD-BASED RETRO BRAWLER In a dystopia where wealthy capitalists control elections, media, and the lives of working people, we’re faced with two choices - accept it or fight for something better. Tonight We Riot doesn’t have just one hero.","author":{"@type":"Organization","name":"Pixel Pushers Union 512"},"publisher":{"@type":"Organization","name":"Means Interactive"}}},{"@type":"BreadcrumbList","@id":"https://gogfreegamesmail.com/es/game/tonight-we-riot#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://gogfreegamesmail.com/es/"},{"@type":"ListItem","position":2,"name":"Juegos gratis","item":"https://gogfreegamesmail.com/es/free-games"},{"@type":"ListItem","position":3,"name":"Tonight We Riot","item":"https://gogfreegamesmail.com/es/game/tonight-we-riot"}]}]}</script>
@@ -98,6 +101,36 @@
     <main id="main" class="mx-auto w-full max-w-screen-sm px-4 pb-16 pt-8">
       <h1 class="text-3xl font-bold text-gog-ink">¿Tonight We Riot es gratis en GOG?</h1>
       <p class="answer"><strong>Ahora mismo no.</strong> GOG regaló Tonight We Riot una vez: 30 abr – 2 may 2021.</p>
+      <div class="signup signup-top">
+        <p class="font-bold text-gog-ink">¿Quieres el próximo regalo de GOG en tu correo?</p>
+        <div id="backup" hidden>
+            <form id="backup-form" aria-label="Suscríbete a GOG Free Games Mail">
+              <label for="email">Correo electrónico</label>
+              <input id="email" name="email" type="email" autocomplete="email" maxlength="254" placeholder="john@doe.com" required />
+              <div class="backup-website" aria-hidden="true">
+                <label for="website">Deja esto vacío</label>
+                <input id="website" name="website" type="text" tabindex="-1" autocomplete="off" />
+              </div>
+              <button data-sending="Enviando…">Suscribirme</button>
+              <p role="status"></p>
+              <p class="backup-small">
+                Acepto recibir correos, sabiendo que puedo darme de baja fácilmente en cualquier momento.
+              </p>
+              <div id="backup-failed" hidden>
+                <p>
+                  No ha funcionado. Puede que un bloqueador de anuncios lo impida: prueba a desactivarlo en esta web o
+                  <a href="mailto:hello@erindhoxha.dev?subject=Subscribe%20to%20GOG%20Free%20Games%20Mail">escríbeme</a>
+                  y te añado yo.
+                </p>
+              </div>
+            </form>
+            <div id="backup-done" tabindex="-1" hidden>
+              <p><strong>¡Casi listo! Revisa tu correo.</strong></p>
+              <p>Hemos enviado un enlace de confirmación a <strong data-email></strong>. Haz clic en él para empezar a recibir juegos gratis.</p>
+              <p class="backup-small">¿No lo encuentras? Revisa la carpeta de spam. Si ya estás suscrito, no recibirás otro.</p>
+            </div>
+          </div>
+      </div>
       <img class="hero" src="https://images.gog-statics.com/4e04bf6980c83ef6c19cb5baa5c36a94859f78d0de14ec9d17f4fbc760fce358_product_card_v2_mobile_slider_639.webp" alt="Tonight We Riot" decoding="async" onerror="this.remove()">
       <p class="about" lang="en">A REVOLUTIONARY CROWD-BASED RETRO BRAWLER In a dystopia where wealthy capitalists control elections, media, and the lives of working people, we’re faced with two choices - accept it or fight for something better. Tonight We Riot doesn’t have just one hero.</p>
       <p class="by">De Pixel Pushers Union 512, publicado por Means Interactive. Descripción de GOG.</p>
@@ -187,5 +220,6 @@
         after.hidden = false;
       }
     </script>
+    <script src="/signup.js" defer></script>
   </body>
 </html>

@@ -30,6 +30,7 @@
     <link rel="manifest" href="/site.webmanifest" />
     <link href="/styles/output.css?v=7092ffe2" rel="stylesheet" />
     <link href="/styles/lang-menu.css" rel="stylesheet" />
+    <link href="/styles/signup.css" rel="stylesheet" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="GOG Free Games Mail" />
     <meta property="og:locale" content="zh_CN" />
@@ -69,6 +70,8 @@
       .card .blurb { display: -webkit-box; overflow: hidden; font-size: 14px; line-height: 1.45; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
       .card .when { margin-top: auto; padding-top: 6px; color: #9a8fab; font-size: 13px; }
       .signup { margin-top: 40px; padding: 20px; border: 1px solid #3b2f4d; border-radius: 8px; }
+      .signup-top { margin: 4px 0 20px; }
+      .signup-top #backup { margin: 4px 0 0; }
       .signup a, main > p a, footer a { color: #c39bff; text-decoration: underline; }
     </style>
     <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://gogfreegamesmail.com/zh/game/oaken","url":"https://gogfreegamesmail.com/zh/game/oaken","name":"Oaken 在 GOG 免费吗？赠送日期","description":"Oaken 已在 GOG 免费 1 次：2024年11月30日 – 12月2日。现在是否免费，以及所有免费日期。","inLanguage":"zh-Hans","isPartOf":{"@id":"https://gogfreegamesmail.com/#website"},"breadcrumb":{"@id":"https://gogfreegamesmail.com/zh/game/oaken#breadcrumb"},"about":{"@type":"VideoGame","name":"Oaken","url":"https://www.gog.com/en/game/oaken","description":"Oaken DEMO is available here The world of Oaken is a mythical place, existing in a not easily defined space and time. It is stretched among the branches of the Great Oak. Its inhabitants are spirits that listen to the same voice, called the Oak Song.","author":{"@type":"Organization","name":"Laki Studios"},"publisher":{"@type":"Organization","name":"Goblinz Publishing"}}},{"@type":"BreadcrumbList","@id":"https://gogfreegamesmail.com/zh/game/oaken#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://gogfreegamesmail.com/zh/"},{"@type":"ListItem","position":2,"name":"免费游戏","item":"https://gogfreegamesmail.com/zh/free-games"},{"@type":"ListItem","position":3,"name":"Oaken","item":"https://gogfreegamesmail.com/zh/game/oaken"}]}]}</script>
@@ -98,6 +101,36 @@
     <main id="main" class="mx-auto w-full max-w-screen-sm px-4 pb-16 pt-8">
       <h1 class="text-3xl font-bold text-gog-ink">Oaken 在 GOG 免费吗？</h1>
       <p class="answer"><strong>现在不免费。</strong>GOG 曾免费赠送 Oaken 一次：2024年11月30日 – 12月2日。</p>
+      <div class="signup signup-top">
+        <p class="font-bold text-gog-ink">想在邮箱里收到下一次 GOG 赠送吗？</p>
+        <div id="backup" hidden>
+            <form id="backup-form" aria-label="订阅 GOG Free Games Mail">
+              <label for="email">电子邮箱</label>
+              <input id="email" name="email" type="email" autocomplete="email" maxlength="254" placeholder="john@doe.com" required />
+              <div class="backup-website" aria-hidden="true">
+                <label for="website">请留空</label>
+                <input id="website" name="website" type="text" tabindex="-1" autocomplete="off" />
+              </div>
+              <button data-sending="正在发送…">订阅</button>
+              <p role="status"></p>
+              <p class="backup-small">
+                我同意接收邮件，并了解可以随时轻松退订。
+              </p>
+              <div id="backup-failed" hidden>
+                <p>
+                  没有成功。可能是广告拦截器阻止了它：请尝试在本网站关闭它，或
+                  <a href="mailto:hello@erindhoxha.dev?subject=Subscribe%20to%20GOG%20Free%20Games%20Mail">给我发邮件</a>
+                  ，我会帮你加上。
+                </p>
+              </div>
+            </form>
+            <div id="backup-done" tabindex="-1" hidden>
+              <p><strong>快好了！请查收邮件。</strong></p>
+              <p>我们已将确认链接发送至 <strong data-email></strong>. 点击链接即可开始接收免费游戏。</p>
+              <p class="backup-small">找不到？请检查垃圾邮件文件夹。如果你已经订阅，就不会再收到。</p>
+            </div>
+          </div>
+      </div>
       <img class="hero" src="https://images.gog-statics.com/0e92ab2da64177f6358a1bb02b1f6f289a64e45a4fcb0f9836a657c7040801f8_product_card_v2_mobile_slider_639.webp" alt="Oaken" decoding="async" onerror="this.remove()">
       <p class="about">《Oaken》的世界非常神秘，所处的时间和空间都不太容易确定。这个世界在大橡树的枝杈之间延伸，这个世界住着精灵一样的生灵，都听从“橡歌”这个声音的引导。 这个声音消失了，大橡树上发生了一连串的事情，大家需要齐心协力，只是不知道最终会治好大橡树还是会毁了大橡树。 含有许多Rogue元素，以英雄为主导，带有卡牌管理机制。 神秘的世界住着许多精灵的部落，有一种凯尔特文明的感觉。 世界地图随机生成，海量关卡、头目和事件等你发现。 六边形地图方格与众不同，转向和站位十分关键，非常需要策略思考。 随意提升法术与精灵的等级。 上手容易，精通很难，休闲与挑战两个模式可以满足各类玩家的喜好。</p>
       <p class="by">开发商：Laki Studios，发行商：Goblinz Publishing. 描述来自 GOG。</p>
@@ -187,5 +220,6 @@
         after.hidden = false;
       }
     </script>
+    <script src="/signup.js" defer></script>
   </body>
 </html>

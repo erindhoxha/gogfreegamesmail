@@ -30,6 +30,7 @@
     <link rel="manifest" href="/site.webmanifest" />
     <link href="/styles/output.css?v=7092ffe2" rel="stylesheet" />
     <link href="/styles/lang-menu.css" rel="stylesheet" />
+    <link href="/styles/signup.css" rel="stylesheet" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="GOG Free Games Mail" />
     <meta property="og:locale" content="tr_TR" />
@@ -69,6 +70,8 @@
       .card .blurb { display: -webkit-box; overflow: hidden; font-size: 14px; line-height: 1.45; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
       .card .when { margin-top: auto; padding-top: 6px; color: #9a8fab; font-size: 13px; }
       .signup { margin-top: 40px; padding: 20px; border: 1px solid #3b2f4d; border-radius: 8px; }
+      .signup-top { margin: 4px 0 20px; }
+      .signup-top #backup { margin: 4px 0 0; }
       .signup a, main > p a, footer a { color: #c39bff; text-decoration: underline; }
     </style>
     <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://gogfreegamesmail.com/tr/game/styx-shards-of-darkness","url":"https://gogfreegamesmail.com/tr/game/styx-shards-of-darkness","name":"Styx: Shards of Darkness GOG'da Ücretsiz mi? Ne Zaman Verildi","description":"Styx: Shards of Darkness GOG'da bir kez ücretsiz oldu: 22–25 Kas 2023. Şu an ücretsiz mi ve ücretsiz olduğu tüm tarihler.","inLanguage":"tr","isPartOf":{"@id":"https://gogfreegamesmail.com/#website"},"breadcrumb":{"@id":"https://gogfreegamesmail.com/tr/game/styx-shards-of-darkness#breadcrumb"},"about":{"@type":"VideoGame","name":"Styx: Shards of Darkness","url":"https://www.gog.com/en/game/styx_shards_of_darkness","description":"Styx returns in a new stealth adventure! Hired for a critical mission, explore and master huge open environments as Styx. Assassinate or sneak past enemies – Humans, Elves and Dwarves – but also much more fearsome, colossal creatures.","author":{"@type":"Organization","name":"Cyanide Studio"},"publisher":{"@type":"Organization","name":"Nacon"}}},{"@type":"BreadcrumbList","@id":"https://gogfreegamesmail.com/tr/game/styx-shards-of-darkness#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Ana sayfa","item":"https://gogfreegamesmail.com/tr/"},{"@type":"ListItem","position":2,"name":"Ücretsiz oyunlar","item":"https://gogfreegamesmail.com/tr/free-games"},{"@type":"ListItem","position":3,"name":"Styx: Shards of Darkness","item":"https://gogfreegamesmail.com/tr/game/styx-shards-of-darkness"}]}]}</script>
@@ -98,6 +101,36 @@
     <main id="main" class="mx-auto w-full max-w-screen-sm px-4 pb-16 pt-8">
       <h1 class="text-3xl font-bold text-gog-ink">Styx: Shards of Darkness GOG&#39;da ücretsiz mi?</h1>
       <p class="answer"><strong>Şu an değil.</strong> GOG Styx: Shards of Darkness oyununu bir kez ücretsiz verdi: 22–25 Kas 2023.</p>
+      <div class="signup signup-top">
+        <p class="font-bold text-gog-ink">Sıradaki GOG dağıtımını e-postanla al</p>
+        <div id="backup" hidden>
+            <form id="backup-form" aria-label="GOG Free Games Mail'e abone ol">
+              <label for="email">E-posta adresi</label>
+              <input id="email" name="email" type="email" autocomplete="email" maxlength="254" placeholder="john@doe.com" required />
+              <div class="backup-website" aria-hidden="true">
+                <label for="website">Bunu boş bırak</label>
+                <input id="website" name="website" type="text" tabindex="-1" autocomplete="off" />
+              </div>
+              <button data-sending="Gönderiliyor…">Abone ol</button>
+              <p role="status"></p>
+              <p class="backup-small">
+                E-posta almayı kabul ediyorum; aboneliğimi istediğim zaman kolayca iptal edebileceğimi biliyorum.
+              </p>
+              <div id="backup-failed" hidden>
+                <p>
+                  Olmadı. Bir reklam engelleyici engelliyor olabilir: bu sitede kapatmayı dene ya da
+                  <a href="mailto:hello@erindhoxha.dev?subject=Subscribe%20to%20GOG%20Free%20Games%20Mail">bana e-posta at</a>
+                  , seni ben ekleyeyim.
+                </p>
+              </div>
+            </form>
+            <div id="backup-done" tabindex="-1" hidden>
+              <p><strong>Neredeyse bitti! E-postanı kontrol et.</strong></p>
+              <p>Onay bağlantısını şu adrese gönderdik: <strong data-email></strong>. Ücretsiz oyunları almaya başlamak için bağlantıya tıkla.</p>
+              <p class="backup-small">Bulamadın mı? Spam klasörüne bak. Zaten aboneysen yeni bir tane gelmez.</p>
+            </div>
+          </div>
+      </div>
       <img class="hero" src="https://images.gog-statics.com/11b4528bbb6454703c0a0ac95e711acce476f0b98cccd71d1fa744d9a4c671f3_product_card_v2_mobile_slider_639.webp" alt="Styx: Shards of Darkness" decoding="async" onerror="this.remove()">
       <p class="about" lang="en">Styx returns in a new stealth adventure! Hired for a critical mission, explore and master huge open environments as Styx. Assassinate or sneak past enemies – Humans, Elves and Dwarves – but also much more fearsome, colossal creatures.</p>
       <p class="by">Geliştirici: Cyanide Studio, yayıncı: Nacon. Açıklama GOG&#39;dan.</p>
@@ -187,5 +220,6 @@
         after.hidden = false;
       }
     </script>
+    <script src="/signup.js" defer></script>
   </body>
 </html>

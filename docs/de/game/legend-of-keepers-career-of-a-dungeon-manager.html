@@ -30,6 +30,7 @@
     <link rel="manifest" href="/site.webmanifest" />
     <link href="/styles/output.css?v=7092ffe2" rel="stylesheet" />
     <link href="/styles/lang-menu.css" rel="stylesheet" />
+    <link href="/styles/signup.css" rel="stylesheet" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="GOG Free Games Mail" />
     <meta property="og:locale" content="de_DE" />
@@ -69,6 +70,8 @@
       .card .blurb { display: -webkit-box; overflow: hidden; font-size: 14px; line-height: 1.45; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
       .card .when { margin-top: auto; padding-top: 6px; color: #9a8fab; font-size: 13px; }
       .signup { margin-top: 40px; padding: 20px; border: 1px solid #3b2f4d; border-radius: 8px; }
+      .signup-top { margin: 4px 0 20px; }
+      .signup-top #backup { margin: 4px 0 0; }
       .signup a, main > p a, footer a { color: #c39bff; text-decoration: underline; }
     </style>
     <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://gogfreegamesmail.com/de/game/legend-of-keepers-career-of-a-dungeon-manager","url":"https://gogfreegamesmail.com/de/game/legend-of-keepers-career-of-a-dungeon-manager","name":"Ist Legend of Keepers: Career of a Dungeon Manager auf GOG gratis? Wann es verschenkt wurde","description":"Legend of Keepers: Career of a Dungeon Manager war auf GOG schon einmal gratis: 13.–16. Dez. 2023. Ob es jetzt gratis ist, und jedes Datum, an dem es gratis war.","inLanguage":"de","isPartOf":{"@id":"https://gogfreegamesmail.com/#website"},"breadcrumb":{"@id":"https://gogfreegamesmail.com/de/game/legend-of-keepers-career-of-a-dungeon-manager#breadcrumb"},"about":{"@type":"VideoGame","name":"Legend of Keepers: Career of a Dungeon Manager","url":"https://www.gog.com/en/game/legend_of_keepers_career_of_a_dungeon_master","description":"Free prologue for Legend of Keepers: Career of a Dungeon Manager is available here Newsletter In this original mix of Dungeon Management and Roguelite, you will lead your career as a Dungeon Manager!","author":{"@type":"Organization","name":"Goblinz Studio"},"publisher":{"@type":"Organization","name":"Goblinz Publishing"}}},{"@type":"BreadcrumbList","@id":"https://gogfreegamesmail.com/de/game/legend-of-keepers-career-of-a-dungeon-manager#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Startseite","item":"https://gogfreegamesmail.com/de/"},{"@type":"ListItem","position":2,"name":"Gratis-Spiele","item":"https://gogfreegamesmail.com/de/free-games"},{"@type":"ListItem","position":3,"name":"Legend of Keepers: Career of a Dungeon Manager","item":"https://gogfreegamesmail.com/de/game/legend-of-keepers-career-of-a-dungeon-manager"}]}]}</script>
@@ -98,6 +101,36 @@
     <main id="main" class="mx-auto w-full max-w-screen-sm px-4 pb-16 pt-8">
       <h1 class="text-3xl font-bold text-gog-ink">Ist Legend of Keepers: Career of a Dungeon Manager auf GOG gratis?</h1>
       <p class="answer"><strong>Gerade nicht.</strong> GOG hat Legend of Keepers: Career of a Dungeon Manager einmal verschenkt: 13.–16. Dez. 2023.</p>
+      <div class="signup signup-top">
+        <p class="font-bold text-gog-ink">Die nächste GOG-Aktion ins Postfach?</p>
+        <div id="backup" hidden>
+            <form id="backup-form" aria-label="Für GOG Free Games Mail anmelden">
+              <label for="email">E-Mail-Adresse</label>
+              <input id="email" name="email" type="email" autocomplete="email" maxlength="254" placeholder="john@doe.com" required />
+              <div class="backup-website" aria-hidden="true">
+                <label for="website">Leer lassen</label>
+                <input id="website" name="website" type="text" tabindex="-1" autocomplete="off" />
+              </div>
+              <button data-sending="Wird gesendet…">Anmelden</button>
+              <p role="status"></p>
+              <p class="backup-small">
+                Ich bin einverstanden, E-Mails zu erhalten, und weiß, dass ich mich jederzeit einfach wieder abmelden kann.
+              </p>
+              <div id="backup-failed" hidden>
+                <p>
+                  Das hat nicht geklappt. Vielleicht blockiert ein Werbeblocker die Anmeldung: Schalte ihn für diese Seite aus, oder
+                  <a href="mailto:hello@erindhoxha.dev?subject=Subscribe%20to%20GOG%20Free%20Games%20Mail">schreib mir</a>
+                  und ich trage dich ein.
+                </p>
+              </div>
+            </form>
+            <div id="backup-done" tabindex="-1" hidden>
+              <p><strong>Fast geschafft! Schau in dein Postfach.</strong></p>
+              <p>Wir haben einen Bestätigungslink geschickt an <strong data-email></strong>. Klick ihn an, um Gratis-Spiele zu bekommen.</p>
+              <p class="backup-small">Nicht gefunden? Schau im Spam-Ordner nach. Wenn du schon angemeldet bist, bekommst du keinen.</p>
+            </div>
+          </div>
+      </div>
       <img class="hero" src="https://images.gog-statics.com/1dd0787114be3b04a5a04f1eeead76cdbfd2ee032799730c09160add8b903293_product_card_v2_mobile_slider_639.webp" alt="Legend of Keepers: Career of a Dungeon Manager" decoding="async" onerror="this.remove()">
       <p class="about">Newsletter In diesem originellen Mix aus Dungeon Management und Roguelite bist du von Beruf Dungeon Master!</p>
       <p class="by">Von Goblinz Studio, veröffentlicht von Goblinz Publishing. Beschreibung von GOG.</p>
@@ -187,5 +220,6 @@
         after.hidden = false;
       }
     </script>
+    <script src="/signup.js" defer></script>
   </body>
 </html>

@@ -30,6 +30,7 @@
     <link rel="manifest" href="/site.webmanifest" />
     <link href="/styles/output.css?v=7092ffe2" rel="stylesheet" />
     <link href="/styles/lang-menu.css" rel="stylesheet" />
+    <link href="/styles/signup.css" rel="stylesheet" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="GOG Free Games Mail" />
     <meta property="og:locale" content="zh_CN" />
@@ -69,6 +70,8 @@
       .card .blurb { display: -webkit-box; overflow: hidden; font-size: 14px; line-height: 1.45; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
       .card .when { margin-top: auto; padding-top: 6px; color: #9a8fab; font-size: 13px; }
       .signup { margin-top: 40px; padding: 20px; border: 1px solid #3b2f4d; border-radius: 8px; }
+      .signup-top { margin: 4px 0 20px; }
+      .signup-top #backup { margin: 4px 0 0; }
       .signup a, main > p a, footer a { color: #c39bff; text-decoration: underline; }
     </style>
     <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://gogfreegamesmail.com/zh/game/king-of-seas","url":"https://gogfreegamesmail.com/zh/game/king-of-seas","name":"King of Seas 在 GOG 免费吗？赠送日期","description":"King of Seas 已在 GOG 免费 1 次：2022年12月16日 – 12月19日。现在是否免费，以及所有免费日期。","inLanguage":"zh-Hans","isPartOf":{"@id":"https://gogfreegamesmail.com/#website"},"breadcrumb":{"@id":"https://gogfreegamesmail.com/zh/game/king-of-seas#breadcrumb"},"about":{"@type":"VideoGame","name":"King of Seas","url":"https://www.gog.com/en/game/king_of_seas","description":"“Cannon shots echo on the seven seas as on the horizon the sun rises on a new dawn of pirates. Drop your moorings, unfold the sails and launch yourself into the heart of the storm shaping your empire. The murder of your father will not be forgiven.\"","author":{"@type":"Organization","name":"3DClouds"},"publisher":{"@type":"Organization","name":"Team17 Digital LTD."}}},{"@type":"BreadcrumbList","@id":"https://gogfreegamesmail.com/zh/game/king-of-seas#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://gogfreegamesmail.com/zh/"},{"@type":"ListItem","position":2,"name":"免费游戏","item":"https://gogfreegamesmail.com/zh/free-games"},{"@type":"ListItem","position":3,"name":"King of Seas","item":"https://gogfreegamesmail.com/zh/game/king-of-seas"}]}]}</script>
@@ -98,6 +101,36 @@
     <main id="main" class="mx-auto w-full max-w-screen-sm px-4 pb-16 pt-8">
       <h1 class="text-3xl font-bold text-gog-ink">King of Seas 在 GOG 免费吗？</h1>
       <p class="answer"><strong>现在不免费。</strong>GOG 曾免费赠送 King of Seas 一次：2022年12月16日 – 12月19日。</p>
+      <div class="signup signup-top">
+        <p class="font-bold text-gog-ink">想在邮箱里收到下一次 GOG 赠送吗？</p>
+        <div id="backup" hidden>
+            <form id="backup-form" aria-label="订阅 GOG Free Games Mail">
+              <label for="email">电子邮箱</label>
+              <input id="email" name="email" type="email" autocomplete="email" maxlength="254" placeholder="john@doe.com" required />
+              <div class="backup-website" aria-hidden="true">
+                <label for="website">请留空</label>
+                <input id="website" name="website" type="text" tabindex="-1" autocomplete="off" />
+              </div>
+              <button data-sending="正在发送…">订阅</button>
+              <p role="status"></p>
+              <p class="backup-small">
+                我同意接收邮件，并了解可以随时轻松退订。
+              </p>
+              <div id="backup-failed" hidden>
+                <p>
+                  没有成功。可能是广告拦截器阻止了它：请尝试在本网站关闭它，或
+                  <a href="mailto:hello@erindhoxha.dev?subject=Subscribe%20to%20GOG%20Free%20Games%20Mail">给我发邮件</a>
+                  ，我会帮你加上。
+                </p>
+              </div>
+            </form>
+            <div id="backup-done" tabindex="-1" hidden>
+              <p><strong>快好了！请查收邮件。</strong></p>
+              <p>我们已将确认链接发送至 <strong data-email></strong>. 点击链接即可开始接收免费游戏。</p>
+              <p class="backup-small">找不到？请检查垃圾邮件文件夹。如果你已经订阅，就不会再收到。</p>
+            </div>
+          </div>
+      </div>
       <img class="hero" src="https://images.gog-statics.com/c30319cf8c65f2a0a1006923ce0f48f77c3a7151f9992821b0d10cbdafb587e9_product_card_v2_mobile_slider_639.webp" alt="King of Seas" decoding="async" onerror="this.remove()">
       <p class="about">“随着地平线上太阳升起，海盗出现在新的曙光中，大炮的射击声回荡在七大海上。放下系泊设备，扬起风帆，并将自己置身于塑造您帝国的风暴中心。您父亲的谋杀将不被原谅。&quot; King of Seas（海洋之王）是一款动作角色扮演游戏，场景设定在一个致命的海盗世界中。在凶猛的情节中，您将努力夺回被夺走的一切，并在充满战斗，失落的岛屿与宝藏的奇妙世界中展开史诗般的冒险。一个充满着惊叹的角色和惊险任务的宇宙将会让您努力成为所有海盗之王。 主要机制 故事 : 一系列的任务将指导您的旅程，发现King of Seas（海洋之王）世界中的有趣的角色，这些角色将会引导您进入史诗般冒险的下一个阶段。 程序化生成 :…</p>
       <p class="by">开发商：3DClouds，发行商：Team17 Digital LTD. 描述来自 GOG。</p>
@@ -187,5 +220,6 @@
         after.hidden = false;
       }
     </script>
+    <script src="/signup.js" defer></script>
   </body>
 </html>

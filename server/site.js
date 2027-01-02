@@ -572,12 +572,23 @@ function buildSite(now = Date.now()) {
 // longer have one. Returns the pages for the sitemap: a game page counts as changed when its
 // file did.
 const GAME_DIR = path.join(DOCS, "game");
+// The signup form from docs/index.html (the one shown when Mailjet's is blocked), in a language:
+// the same swaps as the translated home pages (LANGS[lang].home). Game pages show it under the answer.
+function signupForm(lang) {
+  const block = fs.readFileSync(path.join(DOCS, "index.html"), "utf8").match(/<div id="backup" hidden>[\s\S]*?<\/div>\s*(?=<script src="\/signup\.js")/)?.[0];
+  if (!block) throw new Error("signup form (#backup) missing from docs/index.html");
+  let html = block.trim();
+  if (lang !== "en") for (const [key, text] of Object.entries(i18n.LANGS.en.home)) html = html.replace(i18n.phrase(text), () => i18n.LANGS[lang].home[key]);
+  return html;
+}
+
 function writeGamePages(games, now) {
   const info = gamePages.readInfo();
   const pages = gamePages.gamePages(games, info);
   const years = yearsOf(games).filter((y) => games.filter((g) => yearOf(g) === y).length >= MIN_INDEXED);
   const changed = {};
   // English in docs/game/, the other languages in docs/<prefix>/game/.
+  const forms = Object.fromEntries(i18n.CODES.map((c) => [c, signupForm(c)]));
   for (const lang of i18n.CODES) {
     const { prefix } = i18n.LANGS[lang];
     const dir = path.join(DOCS, prefix.slice(1), "game");
@@ -585,7 +596,7 @@ function writeGamePages(games, now) {
     const keep = new Set();
     for (const page of pages.values()) {
       keep.add(`${page.slug}.html`);
-      changed[`${prefix}${page.path}`] = writeIfChanged(path.join(dir, `${page.slug}.html`), gamePages.render(page, pages, now, info, years, lang));
+      changed[`${prefix}${page.path}`] = writeIfChanged(path.join(dir, `${page.slug}.html`), gamePages.render(page, pages, now, info, years, lang, forms[lang]));
     }
     for (const file of fs.readdirSync(dir)) if (file.endsWith(".html") && !keep.has(file)) fs.unlinkSync(path.join(dir, file));
   }

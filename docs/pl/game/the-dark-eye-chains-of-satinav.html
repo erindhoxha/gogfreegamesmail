@@ -30,6 +30,7 @@
     <link rel="manifest" href="/site.webmanifest" />
     <link href="/styles/output.css?v=7092ffe2" rel="stylesheet" />
     <link href="/styles/lang-menu.css" rel="stylesheet" />
+    <link href="/styles/signup.css" rel="stylesheet" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="GOG Free Games Mail" />
     <meta property="og:locale" content="pl_PL" />
@@ -69,6 +70,8 @@
       .card .blurb { display: -webkit-box; overflow: hidden; font-size: 14px; line-height: 1.45; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
       .card .when { margin-top: auto; padding-top: 6px; color: #9a8fab; font-size: 13px; }
       .signup { margin-top: 40px; padding: 20px; border: 1px solid #3b2f4d; border-radius: 8px; }
+      .signup-top { margin: 4px 0 20px; }
+      .signup-top #backup { margin: 4px 0 0; }
       .signup a, main > p a, footer a { color: #c39bff; text-decoration: underline; }
     </style>
     <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://gogfreegamesmail.com/pl/game/the-dark-eye-chains-of-satinav","url":"https://gogfreegamesmail.com/pl/game/the-dark-eye-chains-of-satinav","name":"Czy The Dark Eye: Chains of Satinav jest za darmo na GOG? Kiedy było rozdawane","description":"The Dark Eye: Chains of Satinav było za darmo na GOG raz: 28–30 gru 2024. Czy jest za darmo teraz i wszystkie daty.","inLanguage":"pl","isPartOf":{"@id":"https://gogfreegamesmail.com/#website"},"breadcrumb":{"@id":"https://gogfreegamesmail.com/pl/game/the-dark-eye-chains-of-satinav#breadcrumb"},"about":{"@type":"VideoGame","name":"The Dark Eye: Chains of Satinav","url":"https://www.gog.com/en/game/the_dark_eye_chains_of_satinav","description":"In Andergast, whose inhabitants are considered to be notoriously superstitious, King Efferdan awaits a state visit from high-ranking dignitaries. For centuries the kingdom has been at odds with neighboring Nostria, but now first steps are being undertaken toward a lasting peace.","author":{"@type":"Organization","name":"Daedalic Entertainment"},"publisher":{"@type":"Organization","name":"Daedalic Entertainment"}}},{"@type":"BreadcrumbList","@id":"https://gogfreegamesmail.com/pl/game/the-dark-eye-chains-of-satinav#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Strona główna","item":"https://gogfreegamesmail.com/pl/"},{"@type":"ListItem","position":2,"name":"Darmowe gry","item":"https://gogfreegamesmail.com/pl/free-games"},{"@type":"ListItem","position":3,"name":"The Dark Eye: Chains of Satinav","item":"https://gogfreegamesmail.com/pl/game/the-dark-eye-chains-of-satinav"}]}]}</script>
@@ -98,6 +101,36 @@
     <main id="main" class="mx-auto w-full max-w-screen-sm px-4 pb-16 pt-8">
       <h1 class="text-3xl font-bold text-gog-ink">Czy The Dark Eye: Chains of Satinav jest za darmo na GOG?</h1>
       <p class="answer"><strong>Teraz nie.</strong> GOG rozdało The Dark Eye: Chains of Satinav raz: 28–30 gru 2024.</p>
+      <div class="signup signup-top">
+        <p class="font-bold text-gog-ink">Chcesz dostać następne rozdanie GOG na maila?</p>
+        <div id="backup" hidden>
+            <form id="backup-form" aria-label="Zapisz się do GOG Free Games Mail">
+              <label for="email">Adres e-mail</label>
+              <input id="email" name="email" type="email" autocomplete="email" maxlength="254" placeholder="john@doe.com" required />
+              <div class="backup-website" aria-hidden="true">
+                <label for="website">Zostaw puste</label>
+                <input id="website" name="website" type="text" tabindex="-1" autocomplete="off" />
+              </div>
+              <button data-sending="Wysyłanie…">Zapisz się</button>
+              <p role="status"></p>
+              <p class="backup-small">
+                Zgadzam się na otrzymywanie maili i wiem, że w każdej chwili mogę łatwo zrezygnować.
+              </p>
+              <div id="backup-failed" hidden>
+                <p>
+                  Nie udało się. Może blokuje to bloker reklam: spróbuj go wyłączyć na tej stronie albo
+                  <a href="mailto:hello@erindhoxha.dev?subject=Subscribe%20to%20GOG%20Free%20Games%20Mail">napisz do mnie</a>
+                  , a dodam cię ręcznie.
+                </p>
+              </div>
+            </form>
+            <div id="backup-done" tabindex="-1" hidden>
+              <p><strong>Prawie gotowe! Sprawdź skrzynkę.</strong></p>
+              <p>Wysłaliśmy link potwierdzający na adres <strong data-email></strong>. Kliknij go, żeby zacząć dostawać darmowe gry.</p>
+              <p class="backup-small">Nie możesz znaleźć? Sprawdź folder spam. Jeśli już jesteś zapisany, nie dostaniesz kolejnego.</p>
+            </div>
+          </div>
+      </div>
       <img class="hero" src="https://images.gog-statics.com/0328bcc4508ca255268ffd457d439ec1cc99db0faf52edab788fddda09bbc3cb_product_card_v2_mobile_slider_639.webp" alt="The Dark Eye: Chains of Satinav" decoding="async" onerror="this.remove()">
       <p class="about">W Andergast, którego mieszkańcy słyną z przesądów, król Efferdan oczekuje na wizytę wysokich rangą dygnitarzy. Od setek lat Andergast był zwaśniony z sąsiednią Nostrią, wreszcie jednak podjęto pierwsze kroki na drodze do zawarcia trwałego pokoju.</p>
       <p class="by">Twórca: Daedalic Entertainment. Opis z GOG.</p>
@@ -187,5 +220,6 @@
         after.hidden = false;
       }
     </script>
+    <script src="/signup.js" defer></script>
   </body>
 </html>

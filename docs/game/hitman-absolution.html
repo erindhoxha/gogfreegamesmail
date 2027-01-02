@@ -30,6 +30,7 @@
     <link rel="manifest" href="/site.webmanifest" />
     <link href="/styles/output.css?v=7092ffe2" rel="stylesheet" />
     <link href="/styles/lang-menu.css" rel="stylesheet" />
+    <link href="/styles/signup.css" rel="stylesheet" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="GOG Free Games Mail" />
     <meta property="og:locale" content="en_US" />
@@ -69,6 +70,8 @@
       .card .blurb { display: -webkit-box; overflow: hidden; font-size: 14px; line-height: 1.45; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
       .card .when { margin-top: auto; padding-top: 6px; color: #9a8fab; font-size: 13px; }
       .signup { margin-top: 40px; padding: 20px; border: 1px solid #3b2f4d; border-radius: 8px; }
+      .signup-top { margin: 4px 0 20px; }
+      .signup-top #backup { margin: 4px 0 0; }
       .signup a, main > p a, footer a { color: #c39bff; text-decoration: underline; }
     </style>
     <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://gogfreegamesmail.com/game/hitman-absolution","url":"https://gogfreegamesmail.com/game/hitman-absolution","name":"Is Hitman: Absolution Free on GOG? When It Was Given Away","description":"Hitman: Absolution has been free on GOG once: Jun 12 – Jun 15, 2020. Whether it's free now, and every date it was free.","inLanguage":"en","isPartOf":{"@id":"https://gogfreegamesmail.com/#website"},"breadcrumb":{"@id":"https://gogfreegamesmail.com/game/hitman-absolution#breadcrumb"},"about":{"@type":"VideoGame","name":"Hitman: Absolution","url":"https://www.gog.com/en/game/hitman_absolution","description":"Buy in a bundle & save more You can buy this game in a bundle to get the best price. Pay only for the titles you don’t already own and enjoy an additional discount on them. Hitman: Absolution follows the Original Assassin undertaking his most personal contract to date.","author":{"@type":"Organization","name":"Io-Interactive"},"publisher":{"@type":"Organization","name":"Io-Interactive"}}},{"@type":"BreadcrumbList","@id":"https://gogfreegamesmail.com/game/hitman-absolution#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://gogfreegamesmail.com/"},{"@type":"ListItem","position":2,"name":"Free games","item":"https://gogfreegamesmail.com/free-games"},{"@type":"ListItem","position":3,"name":"Hitman: Absolution","item":"https://gogfreegamesmail.com/game/hitman-absolution"}]}]}</script>
@@ -98,6 +101,37 @@
     <main id="main" class="mx-auto w-full max-w-screen-sm px-4 pb-16 pt-8">
       <h1 class="text-3xl font-bold text-gog-ink">Is Hitman: Absolution free on GOG?</h1>
       <p class="answer"><strong>Not right now.</strong> GOG gave Hitman: Absolution away for free once, Jun 12 – Jun 15, 2020.</p>
+      <div class="signup signup-top">
+        <p class="font-bold text-gog-ink">Want the next GOG giveaway in your inbox?</p>
+        <div id="backup" hidden>
+            <form id="backup-form" aria-label="Sign up for GOG Free Games Mail">
+              <label for="email">Email address</label>
+              <input id="email" name="email" type="email" autocomplete="email" maxlength="254" placeholder="john@doe.com" required />
+              <div class="backup-website" aria-hidden="true">
+                <label for="website">Leave this empty</label>
+                <input id="website" name="website" type="text" tabindex="-1" autocomplete="off" />
+              </div>
+              <button>Sign up</button>
+              <p role="status"></p>
+              <p class="backup-small">
+                I agree to receive emails, with the understanding that I may easily opt-out of these communications at
+                any time after signing up.
+              </p>
+              <div id="backup-failed" hidden>
+                <p>
+                  That didn't work. An ad blocker may be stopping it: try turning it off for this site, or
+                  <a href="mailto:hello@erindhoxha.dev?subject=Subscribe%20to%20GOG%20Free%20Games%20Mail">email me</a>
+                  and I'll add you.
+                </p>
+              </div>
+            </form>
+            <div id="backup-done" tabindex="-1" hidden>
+              <p><strong>Almost done! Check your email.</strong></p>
+              <p>We've sent a confirmation link to <strong data-email></strong>. Click it to start getting free games.</p>
+              <p class="backup-small">Can't find it? Check your spam folder. If you're already signed up, you won't get one.</p>
+            </div>
+          </div>
+      </div>
       <img class="hero" src="https://images.gog-statics.com/6f11f7a9ddfa5aca0cdbdeaaa4200e691f2560432d6e9ab555007d0125ac8e77_product_card_v2_mobile_slider_639.webp" alt="Hitman: Absolution" decoding="async" onerror="this.remove()">
       <p class="about">Buy in a bundle &amp; save more You can buy this game in a bundle to get the best price. Pay only for the titles you don’t already own and enjoy an additional discount on them. Hitman: Absolution follows the Original Assassin undertaking his most personal contract to date.</p>
       <p class="by">By Io-Interactive. Description from GOG.</p>
@@ -187,5 +221,6 @@
         after.hidden = false;
       }
     </script>
+    <script src="/signup.js" defer></script>
   </body>
 </html>

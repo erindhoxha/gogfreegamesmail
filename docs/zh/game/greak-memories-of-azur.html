@@ -30,6 +30,7 @@
     <link rel="manifest" href="/site.webmanifest" />
     <link href="/styles/output.css?v=7092ffe2" rel="stylesheet" />
     <link href="/styles/lang-menu.css" rel="stylesheet" />
+    <link href="/styles/signup.css" rel="stylesheet" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="GOG Free Games Mail" />
     <meta property="og:locale" content="zh_CN" />
@@ -69,6 +70,8 @@
       .card .blurb { display: -webkit-box; overflow: hidden; font-size: 14px; line-height: 1.45; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
       .card .when { margin-top: auto; padding-top: 6px; color: #9a8fab; font-size: 13px; }
       .signup { margin-top: 40px; padding: 20px; border: 1px solid #3b2f4d; border-radius: 8px; }
+      .signup-top { margin: 4px 0 20px; }
+      .signup-top #backup { margin: 4px 0 0; }
       .signup a, main > p a, footer a { color: #c39bff; text-decoration: underline; }
     </style>
     <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://gogfreegamesmail.com/zh/game/greak-memories-of-azur","url":"https://gogfreegamesmail.com/zh/game/greak-memories-of-azur","name":"Greak: Memories of Azur 在 GOG 免费吗？赠送日期","description":"Greak: Memories of Azur 已在 GOG 免费 1 次：2022年12月24日 – 12月26日。现在是否免费，以及所有免费日期。","inLanguage":"zh-Hans","isPartOf":{"@id":"https://gogfreegamesmail.com/#website"},"breadcrumb":{"@id":"https://gogfreegamesmail.com/zh/game/greak-memories-of-azur#breadcrumb"},"about":{"@type":"VideoGame","name":"Greak: Memories of Azur","url":"https://www.gog.com/en/game/greak_memories_of_azur","description":"Greak: Memories of Azur is a side scrolling single-player game with hand-drawn animations. You will take the role of three siblings: Greak, Adara and Raydel to guide them through the lands of Azur. Alternate control between them and use their unique abilities to escape from the Urlag invasion.","author":{"@type":"Organization","name":"Navegante Entertainment"},"publisher":{"@type":"Organization","name":"Team17 Digital LTD."}}},{"@type":"BreadcrumbList","@id":"https://gogfreegamesmail.com/zh/game/greak-memories-of-azur#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://gogfreegamesmail.com/zh/"},{"@type":"ListItem","position":2,"name":"免费游戏","item":"https://gogfreegamesmail.com/zh/free-games"},{"@type":"ListItem","position":3,"name":"Greak: Memories of Azur","item":"https://gogfreegamesmail.com/zh/game/greak-memories-of-azur"}]}]}</script>
@@ -98,6 +101,36 @@
     <main id="main" class="mx-auto w-full max-w-screen-sm px-4 pb-16 pt-8">
       <h1 class="text-3xl font-bold text-gog-ink">Greak: Memories of Azur 在 GOG 免费吗？</h1>
       <p class="answer"><strong>现在不免费。</strong>GOG 曾免费赠送 Greak: Memories of Azur 一次：2022年12月24日 – 12月26日。</p>
+      <div class="signup signup-top">
+        <p class="font-bold text-gog-ink">想在邮箱里收到下一次 GOG 赠送吗？</p>
+        <div id="backup" hidden>
+            <form id="backup-form" aria-label="订阅 GOG Free Games Mail">
+              <label for="email">电子邮箱</label>
+              <input id="email" name="email" type="email" autocomplete="email" maxlength="254" placeholder="john@doe.com" required />
+              <div class="backup-website" aria-hidden="true">
+                <label for="website">请留空</label>
+                <input id="website" name="website" type="text" tabindex="-1" autocomplete="off" />
+              </div>
+              <button data-sending="正在发送…">订阅</button>
+              <p role="status"></p>
+              <p class="backup-small">
+                我同意接收邮件，并了解可以随时轻松退订。
+              </p>
+              <div id="backup-failed" hidden>
+                <p>
+                  没有成功。可能是广告拦截器阻止了它：请尝试在本网站关闭它，或
+                  <a href="mailto:hello@erindhoxha.dev?subject=Subscribe%20to%20GOG%20Free%20Games%20Mail">给我发邮件</a>
+                  ，我会帮你加上。
+                </p>
+              </div>
+            </form>
+            <div id="backup-done" tabindex="-1" hidden>
+              <p><strong>快好了！请查收邮件。</strong></p>
+              <p>我们已将确认链接发送至 <strong data-email></strong>. 点击链接即可开始接收免费游戏。</p>
+              <p class="backup-small">找不到？请检查垃圾邮件文件夹。如果你已经订阅，就不会再收到。</p>
+            </div>
+          </div>
+      </div>
       <img class="hero" src="https://images.gog-statics.com/4d2508cf24589d577bb7b19ae728a0d75914e57519394255e48c1353bcd7adaa_product_card_v2_mobile_slider_639.webp" alt="Greak: Memories of Azur" decoding="async" onerror="this.remove()">
       <p class="about">《Greak: Memories of Azur》是一款手绘动画风格的单人横向卷轴游戏。玩家将扮演 Greak、Adara 和 Raydel 三兄妹，带领他们穿梭 Azur 大地。玩家需轮流控制这三名角色，并使用他们的专属能力来逃离 Urlag 的入侵。 Greak 是游戏的主角，也是三兄妹中的年纪最小的弟弟。他出身于名为 Courines 的魔法种族，这个种族当前正遭遇一支名为 Urlags 的敌方势力侵略， 这起战事持续了很长一段时间，Courines 族人逐渐开始逃离故土。Greak 的目标是与他的哥哥 (Raydel) 和姐姐 (Adara) 团聚，接着一步步打造出一艘飞船，逃离…</p>
       <p class="by">开发商：Navegante Entertainment，发行商：Team17 Digital LTD. 描述来自 GOG。</p>
@@ -187,5 +220,6 @@
         after.hidden = false;
       }
     </script>
+    <script src="/signup.js" defer></script>
   </body>
 </html>

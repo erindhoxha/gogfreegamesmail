@@ -30,6 +30,7 @@
     <link rel="manifest" href="/site.webmanifest" />
     <link href="/styles/output.css?v=7092ffe2" rel="stylesheet" />
     <link href="/styles/lang-menu.css" rel="stylesheet" />
+    <link href="/styles/signup.css" rel="stylesheet" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="GOG Free Games Mail" />
     <meta property="og:locale" content="tr_TR" />
@@ -69,6 +70,8 @@
       .card .blurb { display: -webkit-box; overflow: hidden; font-size: 14px; line-height: 1.45; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
       .card .when { margin-top: auto; padding-top: 6px; color: #9a8fab; font-size: 13px; }
       .signup { margin-top: 40px; padding: 20px; border: 1px solid #3b2f4d; border-radius: 8px; }
+      .signup-top { margin: 4px 0 20px; }
+      .signup-top #backup { margin: 4px 0 0; }
       .signup a, main > p a, footer a { color: #c39bff; text-decoration: underline; }
     </style>
     <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://gogfreegamesmail.com/tr/game/obduction","url":"https://gogfreegamesmail.com/tr/game/obduction","name":"Obduction GOG'da Ücretsiz mi? Ne Zaman Verildi","description":"Obduction GOG'da bir kez ücretsiz oldu: 30 May – 1 Haz 2019. Şu an ücretsiz mi ve ücretsiz olduğu tüm tarihler.","inLanguage":"tr","isPartOf":{"@id":"https://gogfreegamesmail.com/#website"},"breadcrumb":{"@id":"https://gogfreegamesmail.com/tr/game/obduction#breadcrumb"},"about":{"@type":"VideoGame","name":"Obduction","url":"https://www.gog.com/en/game/obduction","description":"From Cyan, the indie studio that brought you Myst, comes a new sci-fi adventure. As you walk beside the lake on a cloudy night, a curious, organic artifact falls from the starry sky and inexplicably, without asking permission, transports you across the universe.","author":{"@type":"Organization","name":"Cyan Worlds"},"publisher":{"@type":"Organization","name":"Cyan Worlds"}}},{"@type":"BreadcrumbList","@id":"https://gogfreegamesmail.com/tr/game/obduction#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Ana sayfa","item":"https://gogfreegamesmail.com/tr/"},{"@type":"ListItem","position":2,"name":"Ücretsiz oyunlar","item":"https://gogfreegamesmail.com/tr/free-games"},{"@type":"ListItem","position":3,"name":"Obduction","item":"https://gogfreegamesmail.com/tr/game/obduction"}]}]}</script>
@@ -98,6 +101,36 @@
     <main id="main" class="mx-auto w-full max-w-screen-sm px-4 pb-16 pt-8">
       <h1 class="text-3xl font-bold text-gog-ink">Obduction GOG&#39;da ücretsiz mi?</h1>
       <p class="answer"><strong>Şu an değil.</strong> GOG Obduction oyununu bir kez ücretsiz verdi: 30 May – 1 Haz 2019.</p>
+      <div class="signup signup-top">
+        <p class="font-bold text-gog-ink">Sıradaki GOG dağıtımını e-postanla al</p>
+        <div id="backup" hidden>
+            <form id="backup-form" aria-label="GOG Free Games Mail'e abone ol">
+              <label for="email">E-posta adresi</label>
+              <input id="email" name="email" type="email" autocomplete="email" maxlength="254" placeholder="john@doe.com" required />
+              <div class="backup-website" aria-hidden="true">
+                <label for="website">Bunu boş bırak</label>
+                <input id="website" name="website" type="text" tabindex="-1" autocomplete="off" />
+              </div>
+              <button data-sending="Gönderiliyor…">Abone ol</button>
+              <p role="status"></p>
+              <p class="backup-small">
+                E-posta almayı kabul ediyorum; aboneliğimi istediğim zaman kolayca iptal edebileceğimi biliyorum.
+              </p>
+              <div id="backup-failed" hidden>
+                <p>
+                  Olmadı. Bir reklam engelleyici engelliyor olabilir: bu sitede kapatmayı dene ya da
+                  <a href="mailto:hello@erindhoxha.dev?subject=Subscribe%20to%20GOG%20Free%20Games%20Mail">bana e-posta at</a>
+                  , seni ben ekleyeyim.
+                </p>
+              </div>
+            </form>
+            <div id="backup-done" tabindex="-1" hidden>
+              <p><strong>Neredeyse bitti! E-postanı kontrol et.</strong></p>
+              <p>Onay bağlantısını şu adrese gönderdik: <strong data-email></strong>. Ücretsiz oyunları almaya başlamak için bağlantıya tıkla.</p>
+              <p class="backup-small">Bulamadın mı? Spam klasörüne bak. Zaten aboneysen yeni bir tane gelmez.</p>
+            </div>
+          </div>
+      </div>
       <img class="hero" src="https://images.gog-statics.com/241212a359c580bf23eb418118a7a8841262030d2e09d14e38e52768c7dc19f3_product_card_v2_mobile_slider_639.webp" alt="Obduction" decoding="async" onerror="this.remove()">
       <p class="about" lang="en">From Cyan, the indie studio that brought you Myst, comes a new sci-fi adventure. As you walk beside the lake on a cloudy night, a curious, organic artifact falls from the starry sky and inexplicably, without asking permission, transports you across the universe.</p>
       <p class="by">Geliştirici: Cyan Worlds. Açıklama GOG&#39;dan.</p>
@@ -187,5 +220,6 @@
         after.hidden = false;
       }
     </script>
+    <script src="/signup.js" defer></script>
   </body>
 </html>

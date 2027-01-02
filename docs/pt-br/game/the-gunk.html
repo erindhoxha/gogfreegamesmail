@@ -30,6 +30,7 @@
     <link rel="manifest" href="/site.webmanifest" />
     <link href="/styles/output.css?v=7092ffe2" rel="stylesheet" />
     <link href="/styles/lang-menu.css" rel="stylesheet" />
+    <link href="/styles/signup.css" rel="stylesheet" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="GOG Free Games Mail" />
     <meta property="og:locale" content="pt_BR" />
@@ -69,6 +70,8 @@
       .card .blurb { display: -webkit-box; overflow: hidden; font-size: 14px; line-height: 1.45; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
       .card .when { margin-top: auto; padding-top: 6px; color: #9a8fab; font-size: 13px; }
       .signup { margin-top: 40px; padding: 20px; border: 1px solid #3b2f4d; border-radius: 8px; }
+      .signup-top { margin: 4px 0 20px; }
+      .signup-top #backup { margin: 4px 0 0; }
       .signup a, main > p a, footer a { color: #c39bff; text-decoration: underline; }
     </style>
     <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://gogfreegamesmail.com/pt-br/game/the-gunk","url":"https://gogfreegamesmail.com/pt-br/game/the-gunk","name":"The Gunk está grátis na GOG? Quando foi dado","description":"The Gunk já ficou grátis na GOG uma vez: 25 de out. de 2024. Se está grátis agora e todas as datas em que ficou grátis.","inLanguage":"pt-BR","isPartOf":{"@id":"https://gogfreegamesmail.com/#website"},"breadcrumb":{"@id":"https://gogfreegamesmail.com/pt-br/game/the-gunk#breadcrumb"},"about":{"@type":"VideoGame","name":"The Gunk","url":"https://www.gog.com/en/game/the_gunk","description":"The Gunk stars Rani, part of our duo of gritty space haulers, struggling to make a buck as they chance upon an untouched planet brimming with life. They came in search of valuable resources, and it looks like they’ve hit the jackpot…","author":{"@type":"Organization","name":"Image and Form"},"publisher":{"@type":"Organization","name":"Thunderful Publishing"}}},{"@type":"BreadcrumbList","@id":"https://gogfreegamesmail.com/pt-br/game/the-gunk#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://gogfreegamesmail.com/pt-br/"},{"@type":"ListItem","position":2,"name":"Jogos grátis","item":"https://gogfreegamesmail.com/pt-br/free-games"},{"@type":"ListItem","position":3,"name":"The Gunk","item":"https://gogfreegamesmail.com/pt-br/game/the-gunk"}]}]}</script>
@@ -98,6 +101,36 @@
     <main id="main" class="mx-auto w-full max-w-screen-sm px-4 pb-16 pt-8">
       <h1 class="text-3xl font-bold text-gog-ink">The Gunk está grátis na GOG?</h1>
       <p class="answer"><strong>Agora não.</strong> A GOG deu The Gunk de graça uma vez: 25 de out. de 2024.</p>
+      <div class="signup signup-top">
+        <p class="font-bold text-gog-ink">Quer o próximo jogo grátis da GOG no seu e-mail?</p>
+        <div id="backup" hidden>
+            <form id="backup-form" aria-label="Inscreva-se no GOG Free Games Mail">
+              <label for="email">E-mail</label>
+              <input id="email" name="email" type="email" autocomplete="email" maxlength="254" placeholder="john@doe.com" required />
+              <div class="backup-website" aria-hidden="true">
+                <label for="website">Deixe em branco</label>
+                <input id="website" name="website" type="text" tabindex="-1" autocomplete="off" />
+              </div>
+              <button data-sending="Enviando…">Inscrever-se</button>
+              <p role="status"></p>
+              <p class="backup-small">
+                Aceito receber e-mails, sabendo que posso cancelar a inscrição facilmente a qualquer momento.
+              </p>
+              <div id="backup-failed" hidden>
+                <p>
+                  Não funcionou. Um bloqueador de anúncios pode estar impedindo: tente desativá-lo neste site ou
+                  <a href="mailto:hello@erindhoxha.dev?subject=Subscribe%20to%20GOG%20Free%20Games%20Mail">me mande um e-mail</a>
+                  que eu te adiciono.
+                </p>
+              </div>
+            </form>
+            <div id="backup-done" tabindex="-1" hidden>
+              <p><strong>Quase lá! Confira seu e-mail.</strong></p>
+              <p>Enviamos um link de confirmação para <strong data-email></strong>. Clique nele para começar a receber jogos grátis.</p>
+              <p class="backup-small">Não encontrou? Confira a pasta de spam. Se você já está inscrito, não vai receber outro.</p>
+            </div>
+          </div>
+      </div>
       <img class="hero" src="https://images.gog-statics.com/2afd5d08b09126fe1b2c33bba7f3a9472abbc7ad5134702e17d0a60ef6df61be_product_card_v2_mobile_slider_639.webp" alt="The Gunk" decoding="async" onerror="this.remove()">
       <p class="about" lang="en">The Gunk stars Rani, part of our duo of gritty space haulers, struggling to make a buck as they chance upon an untouched planet brimming with life. They came in search of valuable resources, and it looks like they’ve hit the jackpot…</p>
       <p class="by">De Image and Form, publicado por Thunderful Publishing. Descrição da GOG.</p>
@@ -187,5 +220,6 @@
         after.hidden = false;
       }
     </script>
+    <script src="/signup.js" defer></script>
   </body>
 </html>

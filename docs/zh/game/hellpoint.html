@@ -30,6 +30,7 @@
     <link rel="manifest" href="/site.webmanifest" />
     <link href="/styles/output.css?v=7092ffe2" rel="stylesheet" />
     <link href="/styles/lang-menu.css" rel="stylesheet" />
+    <link href="/styles/signup.css" rel="stylesheet" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="GOG Free Games Mail" />
     <meta property="og:locale" content="zh_CN" />
@@ -69,6 +70,8 @@
       .card .blurb { display: -webkit-box; overflow: hidden; font-size: 14px; line-height: 1.45; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
       .card .when { margin-top: auto; padding-top: 6px; color: #9a8fab; font-size: 13px; }
       .signup { margin-top: 40px; padding: 20px; border: 1px solid #3b2f4d; border-radius: 8px; }
+      .signup-top { margin: 4px 0 20px; }
+      .signup-top #backup { margin: 4px 0 0; }
       .signup a, main > p a, footer a { color: #c39bff; text-decoration: underline; }
     </style>
     <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://gogfreegamesmail.com/zh/game/hellpoint","url":"https://gogfreegamesmail.com/zh/game/hellpoint","name":"Hellpoint 在 GOG 免费吗？赠送日期","description":"Hellpoint 已在 GOG 免费 1 次：2021年6月14日 – 6月16日。现在是否免费，以及所有免费日期。","inLanguage":"zh-Hans","isPartOf":{"@id":"https://gogfreegamesmail.com/#website"},"breadcrumb":{"@id":"https://gogfreegamesmail.com/zh/game/hellpoint#breadcrumb"},"about":{"@type":"VideoGame","name":"Hellpoint","url":"https://www.gog.com/en/game/hellpoint","description":"Hellpoint is a dark and challenging action RPG set in a heavily atmospheric sci-fi universe where the line between science and occultism is blurred. Once a pinnacle of human achievement, the Irid Novo space station has fallen.","author":{"@type":"Organization","name":"Cradle Games"},"publisher":{"@type":"Organization","name":"tinyBuild"}}},{"@type":"BreadcrumbList","@id":"https://gogfreegamesmail.com/zh/game/hellpoint#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://gogfreegamesmail.com/zh/"},{"@type":"ListItem","position":2,"name":"免费游戏","item":"https://gogfreegamesmail.com/zh/free-games"},{"@type":"ListItem","position":3,"name":"Hellpoint","item":"https://gogfreegamesmail.com/zh/game/hellpoint"}]}]}</script>
@@ -98,6 +101,36 @@
     <main id="main" class="mx-auto w-full max-w-screen-sm px-4 pb-16 pt-8">
       <h1 class="text-3xl font-bold text-gog-ink">Hellpoint 在 GOG 免费吗？</h1>
       <p class="answer"><strong>现在不免费。</strong>GOG 曾免费赠送 Hellpoint 一次：2021年6月14日 – 6月16日。</p>
+      <div class="signup signup-top">
+        <p class="font-bold text-gog-ink">想在邮箱里收到下一次 GOG 赠送吗？</p>
+        <div id="backup" hidden>
+            <form id="backup-form" aria-label="订阅 GOG Free Games Mail">
+              <label for="email">电子邮箱</label>
+              <input id="email" name="email" type="email" autocomplete="email" maxlength="254" placeholder="john@doe.com" required />
+              <div class="backup-website" aria-hidden="true">
+                <label for="website">请留空</label>
+                <input id="website" name="website" type="text" tabindex="-1" autocomplete="off" />
+              </div>
+              <button data-sending="正在发送…">订阅</button>
+              <p role="status"></p>
+              <p class="backup-small">
+                我同意接收邮件，并了解可以随时轻松退订。
+              </p>
+              <div id="backup-failed" hidden>
+                <p>
+                  没有成功。可能是广告拦截器阻止了它：请尝试在本网站关闭它，或
+                  <a href="mailto:hello@erindhoxha.dev?subject=Subscribe%20to%20GOG%20Free%20Games%20Mail">给我发邮件</a>
+                  ，我会帮你加上。
+                </p>
+              </div>
+            </form>
+            <div id="backup-done" tabindex="-1" hidden>
+              <p><strong>快好了！请查收邮件。</strong></p>
+              <p>我们已将确认链接发送至 <strong data-email></strong>. 点击链接即可开始接收免费游戏。</p>
+              <p class="backup-small">找不到？请检查垃圾邮件文件夹。如果你已经订阅，就不会再收到。</p>
+            </div>
+          </div>
+      </div>
       <img class="hero" src="https://images.gog-statics.com/48d663a17cd97b2eba06e0d23fb1ecc51c6a4d38c64189bbd92d7321547525d5_product_card_v2_mobile_slider_639.webp" alt="Hellpoint" decoding="async" onerror="this.remove()">
       <p class="about">《Hellpoint》是一款黑暗且极具挑战性的动作 RPG，设置在一个气氛十足的科幻宇宙中，在那里，科学与神秘之间的界限并不明确。 新彩虹眼空间站曾经是人类成就的辉煌巅峰，现在却已毁灭，完全被邪恶的跨维度实体所占领，被邪恶的宇宙之神的意愿所支配。 你是神秘的创造者所精心制造出来的，被派去调查新彩虹眼，试图查明一系列邪恶的事件，它们导致了人称“大融合”的奇怪事件。 新彩虹眼空间站是一个彼此联系的庞大建筑，充满了隐藏的捷径、大量的秘密，秘密中还包含着其他秘密——这一切都等你来探索。在你的旅程中有许许多多的道路，当你深入到空间站最黑暗的角落时，你会越加恐惧颤抖。…</p>
       <p class="by">开发商：Cradle Games，发行商：tinyBuild. 描述来自 GOG。</p>
@@ -187,5 +220,6 @@
         after.hidden = false;
       }
     </script>
+    <script src="/signup.js" defer></script>
   </body>
 </html>

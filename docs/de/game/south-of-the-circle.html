@@ -30,6 +30,7 @@
     <link rel="manifest" href="/site.webmanifest" />
     <link href="/styles/output.css?v=7092ffe2" rel="stylesheet" />
     <link href="/styles/lang-menu.css" rel="stylesheet" />
+    <link href="/styles/signup.css" rel="stylesheet" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="GOG Free Games Mail" />
     <meta property="og:locale" content="de_DE" />
@@ -69,6 +70,8 @@
       .card .blurb { display: -webkit-box; overflow: hidden; font-size: 14px; line-height: 1.45; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
       .card .when { margin-top: auto; padding-top: 6px; color: #9a8fab; font-size: 13px; }
       .signup { margin-top: 40px; padding: 20px; border: 1px solid #3b2f4d; border-radius: 8px; }
+      .signup-top { margin: 4px 0 20px; }
+      .signup-top #backup { margin: 4px 0 0; }
       .signup a, main > p a, footer a { color: #c39bff; text-decoration: underline; }
     </style>
     <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://gogfreegamesmail.com/de/game/south-of-the-circle","url":"https://gogfreegamesmail.com/de/game/south-of-the-circle","name":"Ist South of the Circle auf GOG gratis? Wann es verschenkt wurde","description":"South of the Circle war auf GOG schon einmal gratis: 30. Dez. 2023 – 14. Jan. 2024. Ob es jetzt gratis ist, und jedes Datum, an dem es gratis war.","inLanguage":"de","isPartOf":{"@id":"https://gogfreegamesmail.com/#website"},"breadcrumb":{"@id":"https://gogfreegamesmail.com/de/game/south-of-the-circle#breadcrumb"},"about":{"@type":"VideoGame","name":"South of the Circle","url":"https://www.gog.com/en/game/south_of_the_circle","description":"South of the Circle is an emotional narrative experience with a deep multi-layered cinematic story. The main plot asks questions about the consequences of life choices, of pursuing either career or true love, manoeuvring between now and the past.","author":{"@type":"Organization","name":"State of Play Games"},"publisher":{"@type":"Organization","name":"11 bit studios"}}},{"@type":"BreadcrumbList","@id":"https://gogfreegamesmail.com/de/game/south-of-the-circle#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Startseite","item":"https://gogfreegamesmail.com/de/"},{"@type":"ListItem","position":2,"name":"Gratis-Spiele","item":"https://gogfreegamesmail.com/de/free-games"},{"@type":"ListItem","position":3,"name":"South of the Circle","item":"https://gogfreegamesmail.com/de/game/south-of-the-circle"}]}]}</script>
@@ -98,6 +101,36 @@
     <main id="main" class="mx-auto w-full max-w-screen-sm px-4 pb-16 pt-8">
       <h1 class="text-3xl font-bold text-gog-ink">Ist South of the Circle auf GOG gratis?</h1>
       <p class="answer"><strong>Gerade nicht.</strong> GOG hat South of the Circle einmal verschenkt: 30. Dez. 2023 – 14. Jan. 2024.</p>
+      <div class="signup signup-top">
+        <p class="font-bold text-gog-ink">Die nächste GOG-Aktion ins Postfach?</p>
+        <div id="backup" hidden>
+            <form id="backup-form" aria-label="Für GOG Free Games Mail anmelden">
+              <label for="email">E-Mail-Adresse</label>
+              <input id="email" name="email" type="email" autocomplete="email" maxlength="254" placeholder="john@doe.com" required />
+              <div class="backup-website" aria-hidden="true">
+                <label for="website">Leer lassen</label>
+                <input id="website" name="website" type="text" tabindex="-1" autocomplete="off" />
+              </div>
+              <button data-sending="Wird gesendet…">Anmelden</button>
+              <p role="status"></p>
+              <p class="backup-small">
+                Ich bin einverstanden, E-Mails zu erhalten, und weiß, dass ich mich jederzeit einfach wieder abmelden kann.
+              </p>
+              <div id="backup-failed" hidden>
+                <p>
+                  Das hat nicht geklappt. Vielleicht blockiert ein Werbeblocker die Anmeldung: Schalte ihn für diese Seite aus, oder
+                  <a href="mailto:hello@erindhoxha.dev?subject=Subscribe%20to%20GOG%20Free%20Games%20Mail">schreib mir</a>
+                  und ich trage dich ein.
+                </p>
+              </div>
+            </form>
+            <div id="backup-done" tabindex="-1" hidden>
+              <p><strong>Fast geschafft! Schau in dein Postfach.</strong></p>
+              <p>Wir haben einen Bestätigungslink geschickt an <strong data-email></strong>. Klick ihn an, um Gratis-Spiele zu bekommen.</p>
+              <p class="backup-small">Nicht gefunden? Schau im Spam-Ordner nach. Wenn du schon angemeldet bist, bekommst du keinen.</p>
+            </div>
+          </div>
+      </div>
       <img class="hero" src="https://images.gog-statics.com/d3df28b2c184355b3dfd838225ab8eff89b4006d7ae90ac79e7160aa2e5c8b53_product_card_v2_mobile_slider_639.webp" alt="South of the Circle" decoding="async" onerror="this.remove()">
       <p class="about">South of the Circle ist eine emotionale Erzählung mit einer tiefgründigen, vielschichtigen filmischen Geschichte. Die Haupthandlung stellt Fragen über die Konsequenzen von Lebensentscheidungen, über das Streben nach Karriere oder nach wahrer Liebe, über das Manövrieren zwischen Gegenwart und Vergangenheit.</p>
       <p class="by">Von State of Play Games, veröffentlicht von 11 bit studios. Beschreibung von GOG.</p>
@@ -187,5 +220,6 @@
         after.hidden = false;
       }
     </script>
+    <script src="/signup.js" defer></script>
   </body>
 </html>

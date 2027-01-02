@@ -283,7 +283,8 @@ function structuredData(page, url, title, description, about, lang = "en") {
 const OTHERS = 6;
 
 // In English or another language (game-i18n.js), at /<prefix>/game/<slug>.
-function render(page, pages, now, info, years, lang = "en") {
+// form: the signup form in this language (site.js signupForm), shown right under the answer.
+function render(page, pages, now, info, years, lang = "en", form = "") {
   const { esc, SITE, cssVersion } = site();
   const t = i18n.LANGS[lang];
   const w = GG[lang];
@@ -328,6 +329,7 @@ function render(page, pages, now, info, years, lang = "en") {
     <link rel="manifest" href="/site.webmanifest" />
     <link href="/styles/output.css?v=${cssVersion()}" rel="stylesheet" />
     <link href="/styles/lang-menu.css" rel="stylesheet" />
+    <link href="/styles/signup.css" rel="stylesheet" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="GOG Free Games Mail" />
     <meta property="og:locale" content="${t.og}" />
@@ -367,6 +369,8 @@ function render(page, pages, now, info, years, lang = "en") {
       .card .blurb { display: -webkit-box; overflow: hidden; font-size: 14px; line-height: 1.45; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
       .card .when { margin-top: auto; padding-top: 6px; color: #9a8fab; font-size: 13px; }
       .signup { margin-top: 40px; padding: 20px; border: 1px solid #3b2f4d; border-radius: 8px; }
+      .signup-top { margin: 4px 0 20px; }
+      .signup-top #backup { margin: 4px 0 0; }
       .signup a, main > p a, footer a { color: #c39bff; text-decoration: underline; }
     </style>
     ${structuredData(page, url, title, description, about, lang)}
@@ -385,7 +389,11 @@ function render(page, pages, now, info, years, lang = "en") {
     </nav>
     <main id="main" class="mx-auto w-full max-w-screen-sm px-4 pb-16 pt-8">
       <h1 class="text-3xl font-bold text-gog-ink">${esc(w.h1(name))}</h1>
-      ${answer(page, now, lang)}
+      ${answer(page, now, lang)}${form ? `
+      <div class="signup signup-top">
+        <p class="font-bold text-gog-ink">${esc(w.signupTitle)}</p>
+        ${form}
+      </div>` : ""}
       ${image ? `<img class="hero" src="${esc(picture(image))}" alt="${esc(name)}" decoding="async" onerror="this.remove()">` : ""}
       ${about ? `<p class="about"${text.english ? ' lang="en"' : ""}>${esc(text.text)}</p>
       <p class="by">${by ? `${esc(by.replace(/\.$/, ""))}. ` : ""}${esc(w.from)}</p>` : ""}
@@ -426,6 +434,7 @@ function render(page, pages, now, info, years, lang = "en") {
         after.hidden = false;
       }
     </script>
+    <script src="/signup.js" defer></script>
   </body>
 </html>
 `;

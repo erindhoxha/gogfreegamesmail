@@ -30,6 +30,7 @@
     <link rel="manifest" href="/site.webmanifest" />
     <link href="/styles/output.css?v=7092ffe2" rel="stylesheet" />
     <link href="/styles/lang-menu.css" rel="stylesheet" />
+    <link href="/styles/signup.css" rel="stylesheet" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="GOG Free Games Mail" />
     <meta property="og:locale" content="ru_RU" />
@@ -69,6 +70,8 @@
       .card .blurb { display: -webkit-box; overflow: hidden; font-size: 14px; line-height: 1.45; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
       .card .when { margin-top: auto; padding-top: 6px; color: #9a8fab; font-size: 13px; }
       .signup { margin-top: 40px; padding: 20px; border: 1px solid #3b2f4d; border-radius: 8px; }
+      .signup-top { margin: 4px 0 20px; }
+      .signup-top #backup { margin: 4px 0 0; }
       .signup a, main > p a, footer a { color: #c39bff; text-decoration: underline; }
     </style>
     <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://gogfreegamesmail.com/ru/game/silence","url":"https://gogfreegamesmail.com/ru/game/silence","name":"Silence бесплатно в GOG? Когда его раздавали","description":"Silence было бесплатно в GOG один раз: 7–10 июл. 2026 г.. Бесплатно ли сейчас и все даты.","inLanguage":"ru","isPartOf":{"@id":"https://gogfreegamesmail.com/#website"},"breadcrumb":{"@id":"https://gogfreegamesmail.com/ru/game/silence#breadcrumb"},"about":{"@type":"VideoGame","name":"Silence","url":"https://www.gog.com/en/game/silence","description":"War rages on. During an air raid, 16 year old Noah and his little sister Renie seek shelter in a bunker. There, not only are they protected from the deadly bombardment, but are also at the crossroads of a world between life and death: Silence.","author":{"@type":"Organization","name":"Daedalic Entertainment"},"publisher":{"@type":"Organization","name":"Daedalic Entertainment"}}},{"@type":"BreadcrumbList","@id":"https://gogfreegamesmail.com/ru/game/silence#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://gogfreegamesmail.com/ru/"},{"@type":"ListItem","position":2,"name":"Бесплатные игры","item":"https://gogfreegamesmail.com/ru/free-games"},{"@type":"ListItem","position":3,"name":"Silence","item":"https://gogfreegamesmail.com/ru/game/silence"}]}]}</script>
@@ -98,6 +101,36 @@
     <main id="main" class="mx-auto w-full max-w-screen-sm px-4 pb-16 pt-8">
       <h1 class="text-3xl font-bold text-gog-ink">Silence бесплатно в GOG?</h1>
       <p class="answer"><strong>Сейчас нет.</strong> GOG раздавал Silence один раз: 7–10 июл. 2026 г..</p>
+      <div class="signup signup-top">
+        <p class="font-bold text-gog-ink">Хотите получать следующую раздачу GOG на почту?</p>
+        <div id="backup" hidden>
+            <form id="backup-form" aria-label="Подписаться на GOG Free Games Mail">
+              <label for="email">Электронная почта</label>
+              <input id="email" name="email" type="email" autocomplete="email" maxlength="254" placeholder="john@doe.com" required />
+              <div class="backup-website" aria-hidden="true">
+                <label for="website">Оставьте пустым</label>
+                <input id="website" name="website" type="text" tabindex="-1" autocomplete="off" />
+              </div>
+              <button data-sending="Отправка…">Подписаться</button>
+              <p role="status"></p>
+              <p class="backup-small">
+                Я согласен получать письма и знаю, что могу легко отписаться в любой момент.
+              </p>
+              <div id="backup-failed" hidden>
+                <p>
+                  Не получилось. Возможно, мешает блокировщик рекламы: попробуйте отключить его на этом сайте или
+                  <a href="mailto:hello@erindhoxha.dev?subject=Subscribe%20to%20GOG%20Free%20Games%20Mail">напишите мне</a>
+                  , и я добавлю вас сам.
+                </p>
+              </div>
+            </form>
+            <div id="backup-done" tabindex="-1" hidden>
+              <p><strong>Почти готово! Проверьте почту.</strong></p>
+              <p>Мы отправили ссылку для подтверждения на <strong data-email></strong>. Нажмите на неё, чтобы начать получать бесплатные игры.</p>
+              <p class="backup-small">Не нашли письмо? Проверьте папку «Спам». Если вы уже подписаны, нового письма не будет.</p>
+            </div>
+          </div>
+      </div>
       <img class="hero" src="https://images.gog-statics.com/d52232cd694349166ac529cd8527d95b1e245d440bfcb47e222d46668b7a3338_product_card_v2_mobile_slider_639.webp" alt="Silence" decoding="async" onerror="this.remove()">
       <p class="about">Идет война. Шестнадцатилетний Ной с младшей сестрой Рени укрываются в убежище во время воздушного налета. Спасаясь от бомб, они оказываются на границе между жизнью и смертью – в Безмолвном мире. Сестра Ноя теряется, а он отправляется на ее поиски в этой чарующей, но опасной идиллии.</p>
       <p class="by">Разработчик: Daedalic Entertainment. Описание из GOG.</p>
@@ -186,5 +219,6 @@
         after.hidden = false;
       }
     </script>
+    <script src="/signup.js" defer></script>
   </body>
 </html>

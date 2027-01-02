@@ -30,6 +30,7 @@
     <link rel="manifest" href="/site.webmanifest" />
     <link href="/styles/output.css?v=7092ffe2" rel="stylesheet" />
     <link href="/styles/lang-menu.css" rel="stylesheet" />
+    <link href="/styles/signup.css" rel="stylesheet" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="GOG Free Games Mail" />
     <meta property="og:locale" content="ru_RU" />
@@ -69,6 +70,8 @@
       .card .blurb { display: -webkit-box; overflow: hidden; font-size: 14px; line-height: 1.45; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
       .card .when { margin-top: auto; padding-top: 6px; color: #9a8fab; font-size: 13px; }
       .signup { margin-top: 40px; padding: 20px; border: 1px solid #3b2f4d; border-radius: 8px; }
+      .signup-top { margin: 4px 0 20px; }
+      .signup-top #backup { margin: 4px 0 0; }
       .signup a, main > p a, footer a { color: #c39bff; text-decoration: underline; }
     </style>
     <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://gogfreegamesmail.com/ru/game/lost-ruins","url":"https://gogfreegamesmail.com/ru/game/lost-ruins","name":"Lost Ruins бесплатно в GOG? Когда его раздавали","description":"Lost Ruins было бесплатно в GOG один раз: 18–21 дек. 2023 г.. Бесплатно ли сейчас и все даты.","inLanguage":"ru","isPartOf":{"@id":"https://gogfreegamesmail.com/#website"},"breadcrumb":{"@id":"https://gogfreegamesmail.com/ru/game/lost-ruins#breadcrumb"},"about":{"@type":"VideoGame","name":"Lost Ruins","url":"https://www.gog.com/en/game/lost_ruins","description":"Lost Ruins is a 2D side-scrolling survival action game, where you play as a young girl that has awoken in a strange and foreign place without her memories. Explore a dark and dangerous world, battle hideous monsters, and topple incredible bosses.","author":{"@type":"Organization","name":"Altari Games"},"publisher":{"@type":"Organization","name":"DANGEN Entertainment"}}},{"@type":"BreadcrumbList","@id":"https://gogfreegamesmail.com/ru/game/lost-ruins#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://gogfreegamesmail.com/ru/"},{"@type":"ListItem","position":2,"name":"Бесплатные игры","item":"https://gogfreegamesmail.com/ru/free-games"},{"@type":"ListItem","position":3,"name":"Lost Ruins","item":"https://gogfreegamesmail.com/ru/game/lost-ruins"}]}]}</script>
@@ -98,6 +101,36 @@
     <main id="main" class="mx-auto w-full max-w-screen-sm px-4 pb-16 pt-8">
       <h1 class="text-3xl font-bold text-gog-ink">Lost Ruins бесплатно в GOG?</h1>
       <p class="answer"><strong>Сейчас нет.</strong> GOG раздавал Lost Ruins один раз: 18–21 дек. 2023 г..</p>
+      <div class="signup signup-top">
+        <p class="font-bold text-gog-ink">Хотите получать следующую раздачу GOG на почту?</p>
+        <div id="backup" hidden>
+            <form id="backup-form" aria-label="Подписаться на GOG Free Games Mail">
+              <label for="email">Электронная почта</label>
+              <input id="email" name="email" type="email" autocomplete="email" maxlength="254" placeholder="john@doe.com" required />
+              <div class="backup-website" aria-hidden="true">
+                <label for="website">Оставьте пустым</label>
+                <input id="website" name="website" type="text" tabindex="-1" autocomplete="off" />
+              </div>
+              <button data-sending="Отправка…">Подписаться</button>
+              <p role="status"></p>
+              <p class="backup-small">
+                Я согласен получать письма и знаю, что могу легко отписаться в любой момент.
+              </p>
+              <div id="backup-failed" hidden>
+                <p>
+                  Не получилось. Возможно, мешает блокировщик рекламы: попробуйте отключить его на этом сайте или
+                  <a href="mailto:hello@erindhoxha.dev?subject=Subscribe%20to%20GOG%20Free%20Games%20Mail">напишите мне</a>
+                  , и я добавлю вас сам.
+                </p>
+              </div>
+            </form>
+            <div id="backup-done" tabindex="-1" hidden>
+              <p><strong>Почти готово! Проверьте почту.</strong></p>
+              <p>Мы отправили ссылку для подтверждения на <strong data-email></strong>. Нажмите на неё, чтобы начать получать бесплатные игры.</p>
+              <p class="backup-small">Не нашли письмо? Проверьте папку «Спам». Если вы уже подписаны, нового письма не будет.</p>
+            </div>
+          </div>
+      </div>
       <img class="hero" src="https://images.gog-statics.com/1cd6b7cec9cb3fed89e0b59c585ce6f6550af601d844bbf45d8d765aa2c7ae2a_product_card_v2_mobile_slider_639.webp" alt="Lost Ruins" decoding="async" onerror="this.remove()">
       <p class="about">Lost Ruins — это 2D сайд-скроллер в жанре экшен с элементами выживания. В нем вам предстоит играть за девочку, которая потеряла память и оказалась в незнакомом странном месте. Исследуйте мрачный и опасный мир, сражайтесь с жуткими монстрами и побеждайте невероятных боссов. Девочка просыпается в полумраке подземелья.</p>
       <p class="by">Разработчик: Altari Games, издатель: DANGEN Entertainment. Описание из GOG.</p>
@@ -187,5 +220,6 @@
         after.hidden = false;
       }
     </script>
+    <script src="/signup.js" defer></script>
   </body>
 </html>

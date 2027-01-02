@@ -30,6 +30,7 @@
     <link rel="manifest" href="/site.webmanifest" />
     <link href="/styles/output.css?v=7092ffe2" rel="stylesheet" />
     <link href="/styles/lang-menu.css" rel="stylesheet" />
+    <link href="/styles/signup.css" rel="stylesheet" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="GOG Free Games Mail" />
     <meta property="og:locale" content="ru_RU" />
@@ -69,6 +70,8 @@
       .card .blurb { display: -webkit-box; overflow: hidden; font-size: 14px; line-height: 1.45; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
       .card .when { margin-top: auto; padding-top: 6px; color: #9a8fab; font-size: 13px; }
       .signup { margin-top: 40px; padding: 20px; border: 1px solid #3b2f4d; border-radius: 8px; }
+      .signup-top { margin: 4px 0 20px; }
+      .signup-top #backup { margin: 4px 0 0; }
       .signup a, main > p a, footer a { color: #c39bff; text-decoration: underline; }
     </style>
     <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://gogfreegamesmail.com/ru/game/mable-and-the-wood","url":"https://gogfreegamesmail.com/ru/game/mable-and-the-wood","name":"Mable & The Wood бесплатно в GOG? Когда его раздавали","description":"Mable & The Wood было бесплатно в GOG один раз: 20–22 мар. 2020 г.. Бесплатно ли сейчас и все даты.","inLanguage":"ru","isPartOf":{"@id":"https://gogfreegamesmail.com/#website"},"breadcrumb":{"@id":"https://gogfreegamesmail.com/ru/game/mable-and-the-wood#breadcrumb"},"about":{"@type":"VideoGame","name":"Mable & The Wood","url":"https://www.gog.com/en/game/mable_the_wood","description":"Mable & The Wood is a Metroidvania where you hunt down massive beasts and, upon destroying them, shapeshift into their forms in order to use their powers to save or destroy the world. Players with less violent intent can find secret paths to complete Mable without killing anything, including bosses.","author":{"@type":"Organization","name":"Triplevision Games"},"publisher":{"@type":"Organization","name":"Graffiti Games"}}},{"@type":"BreadcrumbList","@id":"https://gogfreegamesmail.com/ru/game/mable-and-the-wood#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://gogfreegamesmail.com/ru/"},{"@type":"ListItem","position":2,"name":"Бесплатные игры","item":"https://gogfreegamesmail.com/ru/free-games"},{"@type":"ListItem","position":3,"name":"Mable & The Wood","item":"https://gogfreegamesmail.com/ru/game/mable-and-the-wood"}]}]}</script>
@@ -98,6 +101,36 @@
     <main id="main" class="mx-auto w-full max-w-screen-sm px-4 pb-16 pt-8">
       <h1 class="text-3xl font-bold text-gog-ink">Mable &amp; The Wood бесплатно в GOG?</h1>
       <p class="answer"><strong>Сейчас нет.</strong> GOG раздавал Mable &amp; The Wood один раз: 20–22 мар. 2020 г..</p>
+      <div class="signup signup-top">
+        <p class="font-bold text-gog-ink">Хотите получать следующую раздачу GOG на почту?</p>
+        <div id="backup" hidden>
+            <form id="backup-form" aria-label="Подписаться на GOG Free Games Mail">
+              <label for="email">Электронная почта</label>
+              <input id="email" name="email" type="email" autocomplete="email" maxlength="254" placeholder="john@doe.com" required />
+              <div class="backup-website" aria-hidden="true">
+                <label for="website">Оставьте пустым</label>
+                <input id="website" name="website" type="text" tabindex="-1" autocomplete="off" />
+              </div>
+              <button data-sending="Отправка…">Подписаться</button>
+              <p role="status"></p>
+              <p class="backup-small">
+                Я согласен получать письма и знаю, что могу легко отписаться в любой момент.
+              </p>
+              <div id="backup-failed" hidden>
+                <p>
+                  Не получилось. Возможно, мешает блокировщик рекламы: попробуйте отключить его на этом сайте или
+                  <a href="mailto:hello@erindhoxha.dev?subject=Subscribe%20to%20GOG%20Free%20Games%20Mail">напишите мне</a>
+                  , и я добавлю вас сам.
+                </p>
+              </div>
+            </form>
+            <div id="backup-done" tabindex="-1" hidden>
+              <p><strong>Почти готово! Проверьте почту.</strong></p>
+              <p>Мы отправили ссылку для подтверждения на <strong data-email></strong>. Нажмите на неё, чтобы начать получать бесплатные игры.</p>
+              <p class="backup-small">Не нашли письмо? Проверьте папку «Спам». Если вы уже подписаны, нового письма не будет.</p>
+            </div>
+          </div>
+      </div>
       <img class="hero" src="https://images.gog-statics.com/35b43506fcfde8261914dc39702dc2313d4895e09fe8dc6716bda1f8ec64e1a2_product_card_v2_mobile_slider_639.webp" alt="Mable &amp; The Wood" decoding="async" onerror="this.remove()">
       <p class="about" lang="en">Mable &amp; The Wood is a Metroidvania where you hunt down massive beasts and, upon destroying them, shapeshift into their forms in order to use their powers to save or destroy the world. Players with less violent intent can find secret paths to complete Mable without killing anything, including bosses.</p>
       <p class="by">Разработчик: Triplevision Games, издатель: Graffiti Games. Описание из GOG.</p>
@@ -187,5 +220,6 @@
         after.hidden = false;
       }
     </script>
+    <script src="/signup.js" defer></script>
   </body>
 </html>

@@ -30,6 +30,7 @@
     <link rel="manifest" href="/site.webmanifest" />
     <link href="/styles/output.css?v=7092ffe2" rel="stylesheet" />
     <link href="/styles/lang-menu.css" rel="stylesheet" />
+    <link href="/styles/signup.css" rel="stylesheet" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="GOG Free Games Mail" />
     <meta property="og:locale" content="zh_CN" />
@@ -69,6 +70,8 @@
       .card .blurb { display: -webkit-box; overflow: hidden; font-size: 14px; line-height: 1.45; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
       .card .when { margin-top: auto; padding-top: 6px; color: #9a8fab; font-size: 13px; }
       .signup { margin-top: 40px; padding: 20px; border: 1px solid #3b2f4d; border-radius: 8px; }
+      .signup-top { margin: 4px 0 20px; }
+      .signup-top #backup { margin: 4px 0 0; }
       .signup a, main > p a, footer a { color: #c39bff; text-decoration: underline; }
     </style>
     <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://gogfreegamesmail.com/zh/game/obduction","url":"https://gogfreegamesmail.com/zh/game/obduction","name":"Obduction 在 GOG 免费吗？赠送日期","description":"Obduction 已在 GOG 免费 1 次：2019年5月30日 – 6月1日。现在是否免费，以及所有免费日期。","inLanguage":"zh-Hans","isPartOf":{"@id":"https://gogfreegamesmail.com/#website"},"breadcrumb":{"@id":"https://gogfreegamesmail.com/zh/game/obduction#breadcrumb"},"about":{"@type":"VideoGame","name":"Obduction","url":"https://www.gog.com/en/game/obduction","description":"From Cyan, the indie studio that brought you Myst, comes a new sci-fi adventure. As you walk beside the lake on a cloudy night, a curious, organic artifact falls from the starry sky and inexplicably, without asking permission, transports you across the universe.","author":{"@type":"Organization","name":"Cyan Worlds"},"publisher":{"@type":"Organization","name":"Cyan Worlds"}}},{"@type":"BreadcrumbList","@id":"https://gogfreegamesmail.com/zh/game/obduction#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://gogfreegamesmail.com/zh/"},{"@type":"ListItem","position":2,"name":"免费游戏","item":"https://gogfreegamesmail.com/zh/free-games"},{"@type":"ListItem","position":3,"name":"Obduction","item":"https://gogfreegamesmail.com/zh/game/obduction"}]}]}</script>
@@ -98,6 +101,36 @@
     <main id="main" class="mx-auto w-full max-w-screen-sm px-4 pb-16 pt-8">
       <h1 class="text-3xl font-bold text-gog-ink">Obduction 在 GOG 免费吗？</h1>
       <p class="answer"><strong>现在不免费。</strong>GOG 曾免费赠送 Obduction 一次：2019年5月30日 – 6月1日。</p>
+      <div class="signup signup-top">
+        <p class="font-bold text-gog-ink">想在邮箱里收到下一次 GOG 赠送吗？</p>
+        <div id="backup" hidden>
+            <form id="backup-form" aria-label="订阅 GOG Free Games Mail">
+              <label for="email">电子邮箱</label>
+              <input id="email" name="email" type="email" autocomplete="email" maxlength="254" placeholder="john@doe.com" required />
+              <div class="backup-website" aria-hidden="true">
+                <label for="website">请留空</label>
+                <input id="website" name="website" type="text" tabindex="-1" autocomplete="off" />
+              </div>
+              <button data-sending="正在发送…">订阅</button>
+              <p role="status"></p>
+              <p class="backup-small">
+                我同意接收邮件，并了解可以随时轻松退订。
+              </p>
+              <div id="backup-failed" hidden>
+                <p>
+                  没有成功。可能是广告拦截器阻止了它：请尝试在本网站关闭它，或
+                  <a href="mailto:hello@erindhoxha.dev?subject=Subscribe%20to%20GOG%20Free%20Games%20Mail">给我发邮件</a>
+                  ，我会帮你加上。
+                </p>
+              </div>
+            </form>
+            <div id="backup-done" tabindex="-1" hidden>
+              <p><strong>快好了！请查收邮件。</strong></p>
+              <p>我们已将确认链接发送至 <strong data-email></strong>. 点击链接即可开始接收免费游戏。</p>
+              <p class="backup-small">找不到？请检查垃圾邮件文件夹。如果你已经订阅，就不会再收到。</p>
+            </div>
+          </div>
+      </div>
       <img class="hero" src="https://images.gog-statics.com/241212a359c580bf23eb418118a7a8841262030d2e09d14e38e52768c7dc19f3_product_card_v2_mobile_slider_639.webp" alt="Obduction" decoding="async" onerror="this.remove()">
       <p class="about">曾经为你带来《神秘岛》（Myst）的独立工作室Cyan为你献上全新的科幻冒险。 在某个多云的夜晚，当你在湖畔漫步的时候，一个奇怪的有机机器从星空落下，还没等你说个“不”字，你就被莫名其妙卷入其中，一瞬间穿越了宇宙。你被从舒适的生活里劫持，扔进了一片外星场景里。但诡异的是，其中还夹杂着来自地球的碎片，来自于某些意想不到的时间和地点。 《仰冲异界》（Obduction）光怪陆离的世界等着你探索、发现、劝诱并仔细思考它的线索，唯有这样才能揭开它的神秘面纱。当你沉浸在超现实的美景，不断探索着神秘的景色时，请记住，你的选择将带来实质性的影响。从现在起，这就是你的故事吧。 请把这里当做你的家。</p>
       <p class="by">开发商：Cyan Worlds. 描述来自 GOG。</p>
@@ -187,5 +220,6 @@
         after.hidden = false;
       }
     </script>
+    <script src="/signup.js" defer></script>
   </body>
 </html>
