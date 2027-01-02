@@ -421,8 +421,9 @@ function renderList(games, now, year, lang = "en") {
         <p class="mt-1">${esc(t.signupText)}</p>
         <a href="${t.prefix}/#subscribe" class="mt-2 inline-block text-gog-link underline">${esc(t.signupLink)} ${arrowFor(lang)}</a>
       </div>
-      <p class="mt-8 text-sm text-gog-muted">${esc(t.footerLead)} <a class="text-gog-link underline" href="https://freegamesmail.com/free-games">${esc(t.footerLink)}</a>.</p>
+      <p class="mt-8 text-sm text-gog-muted">${esc(t.footerLead)} <a class="text-gog-link underline" href="https://freegamesmail.com${t.prefix}/free-games">${esc(t.footerLink)}</a>.</p>
       <p class="mt-2 text-sm text-gog-muted">${esc(t.credits)}</p>
+      <p class="mt-2 text-sm text-gog-muted">${i18n.otherSites("https://gogfreegamesmail.com", lang, ' class="text-gog-link underline"')}</p>
     </main>
     <script>
       // The menu of older years closes on a click elsewhere or Escape.
@@ -660,6 +661,7 @@ function translatedHome(english, history, now, games, lang) {
     .replace(/(property="og:url" content=")[^"]*"/, `$1${url}"`)
     .replace(/href="\/(free-games|advertise|privacy-policy|terms-and-conditions)"/g, `href="${t.prefix}/$1"`)
     .replace(/href="\/#subscribe"/g, `href="${t.prefix}/#subscribe"`)
+    .replace(/(<a href="https:\/\/(?:(?:epic|steam|gog)free|free)gamesmail\.com)\/(?=["?])/g, `$1${t.prefix}/`) // the other sites, in this language
     .replace('<a href="/" aria-current="page"', `<a href="${t.prefix}/" aria-current="page"`)
     .replace(/"@id": "https:\/\/gogfreegamesmail\.com\/#faq",(\s*)"url": "https:\/\/gogfreegamesmail\.com\/"/, `"@id": "${url}#faq",$1"url": "${url}",$1"inLanguage": "${t.hreflang}"`);
   return localHome(html, history, now, games, lang);

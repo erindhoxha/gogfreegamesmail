@@ -61,7 +61,9 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           # data: games marked as drafted; docs: the site and its email cards
+          BEFORE=$(git rev-parse HEAD) # for IndexNow: the pages this run changes
           git add data docs
           git commit -m "chore: mark drafted games as seen, update the site"
           git pull --rebase --autostash
           git push
+          node indexnow.js "$BEFORE" || true # tell Bing and co. which pages changed
