@@ -81,8 +81,27 @@ function requireEnv(name) {
   return value;
 }
 
+// The campaign's title in Mailjet: "GOG 2027-01-02: Game A, Game B" ("URGENT " first for urgent ones).
+const titleFor = (games, urgent = false, date = new Date()) =>
+  `${urgent ? "URGENT " : ""}GOG ${date.toISOString().slice(0, 10)}: ${games.map((g) => g.title).join(", ")}`.slice(0, 250);
+
+// A campaign for the same games made in the last day. Drafts now go out on their own, so this
+// stops a second send when a run's state didn't get committed (the next run would try again).
+const DAY_MS = 24 * 60 * 60 * 1000;
+const undated = (title) => String(title).replace(/ \d{4}-\d{2}-\d{2}: /, ": ");
+async function madeRecently(mailjet, title, now = Date.now()) {
+  const res = await mailjet.get("campaigndraft", { version: "v3" }).request({}, { Sort: "ID DESC", Limit: 50 });
+  return (res.body.Data || []).find((d) => now - new Date(d.CreatedAt).getTime() < DAY_MS && undated(d.Title) === undated(title)) || null;
+}
+
+// Returns the new draft's ID, or null when a campaign for these games was already made today.
 async function createDraft(mailjet, { subject, html, text, games, urgent = false }) {
-  const dateLabel = new Date().toISOString().slice(0, 10);
+  const title = titleFor(games, urgent);
+  const earlier = await madeRecently(mailjet, title);
+  if (earlier) {
+    console.log(`campaign ${earlier.ID} "${title}" was already made in the last day; not making or sending another`);
+    return null;
+  }
   const draft = await mailjet.post("campaigndraft", { version: "v3" }).request({
     Locale: "en_US",
     Sender: process.env.MJ_FROM_NAME || "GOG Free Games Mail",
@@ -90,7 +109,7 @@ async function createDraft(mailjet, { subject, html, text, games, urgent = false
     SenderEmail: requireEnv("MJ_FROM_EMAIL"),
     Subject: subject,
     ContactsListID: Number(requireEnv("MJ_CONTACT_LIST_ID")),
-    Title: `${urgent ? "URGENT " : ""}GOG ${dateLabel}: ${games.map((g) => g.title).join(", ")}`.slice(0, 250),
+    Title: title,
   });
   const id = draft.body.Data[0].ID;
 
@@ -219,15 +238,16 @@ async function main() {
 
   const mailjet = Mailjet.apiConnect(requireEnv("MJ_APIKEY_PUBLIC"), requireEnv("MJ_APIKEY_PRIVATE"));
   const id = await createDraft(mailjet, { subject, html, text, games });
-  console.log(`created draft ${id} "${subject}" with ${games.length} game(s), test sent to ${process.env.TEST_RECIPIENT}`);
-  const at = await sendLater(mailjet, id);
-
-  try {
-    const to = await sendReminder(mailjet, { id, subject, games, at });
-    console.log(`reminder sent to ${to}`);
-  } catch (error) {
-    // The draft exists either way, so don't fail the run over the reminder.
-    console.error(`reminder failed: ${error.response?.data ? JSON.stringify(error.response.data) : error.message}`);
+  if (id) {
+    console.log(`created draft ${id} "${subject}" with ${games.length} game(s), test sent to ${process.env.TEST_RECIPIENT}`);
+    const at = await sendLater(mailjet, id);
+    try {
+      const to = await sendReminder(mailjet, { id, subject, games, at });
+      console.log(`reminder sent to ${to}`);
+    } catch (error) {
+      // The draft exists either way, so don't fail the run over the reminder.
+      console.error(`reminder failed: ${error.response?.data ? JSON.stringify(error.response.data) : error.message}`);
+    }
   }
 
   // The draft now owns these games. Mark them seen so the next run doesn't draft them again.
@@ -258,4 +278,4 @@ if (require.main === module) {
   });
 }
 
-module.exports = { createDraft, sendLater, sendReminder, isUrgent, isExpired, nextDigestAt, requireEnv };
+module.exports = { createDraft, titleFor, madeRecently, sendLater, sendReminder, isUrgent, isExpired, nextDigestAt, requireEnv };

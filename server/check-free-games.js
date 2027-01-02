@@ -41,12 +41,14 @@ async function draftUrgent(state, now) {
       games: urgent,
       urgent: true,
     });
-    console.log(`created urgent draft ${id} "${subject}"`);
-    const at = await sendLater(mailjet, id);
-    try {
-      await sendReminder(mailjet, { id, subject, games: urgent, urgent: true, at });
-    } catch (error) {
-      console.error(`urgent reminder failed: ${error.response?.data ? JSON.stringify(error.response.data) : error.message}`);
+    if (id) {
+      console.log(`created urgent draft ${id} "${subject}"`);
+      const at = await sendLater(mailjet, id);
+      try {
+        await sendReminder(mailjet, { id, subject, games: urgent, urgent: true, at });
+      } catch (error) {
+        console.error(`urgent reminder failed: ${error.response?.data ? JSON.stringify(error.response.data) : error.message}`);
+      }
     }
   } catch (error) {
     // Leave them queued: the next run (30 min) retries, and the digest still has them.
