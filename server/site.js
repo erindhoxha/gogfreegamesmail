@@ -68,7 +68,7 @@ const small = (url) => url.replace(/(\/[0-9a-f]{64})(?:_product_card_v2_mobile_s
 
 const thumb = (g, size) => {
   const letter = esc((g.title.match(/[A-Za-z0-9]/) || ["?"])[0].toUpperCase());
-  const img = g.image ? `<img src="${esc(small(g.image))}" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" />` : "";
+  const img = g.image ? `<img src="${esc(small(g.image))}" alt="${esc(g.title)}" aria-hidden="true" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" />` : "";
   return `<span class="relative flex ${size} shrink-0 items-center justify-center overflow-hidden rounded-md bg-gog-panel font-bold text-gog-muted" aria-hidden="true">${letter}${img}</span>`;
 };
 
@@ -387,7 +387,7 @@ function renderList(games, now, year, lang = "en") {
   <body class="bg-gog-bg text-gog-text overflow-x-hidden">
     <nav class="border-b border-gog-panel/60 bg-gog-header/40 text-[15px] font-semibold max-[360px]:text-sm" aria-label="Main">
       <div class="mx-auto flex h-16 max-w-screen-sm items-center justify-between gap-3 px-4 max-[360px]:gap-2 max-[360px]:px-3">
-        <a href="${t.prefix}/" class="flex items-center gap-2 whitespace-nowrap rounded-md font-bold text-gog-ink outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gog-link"><img src="/favicon.svg" alt="" width="24" height="24" class="h-6 w-6 flex-none" /><span class="max-[560px]:sr-only">GOG Free Games Mail</span></a>
+        <a href="${t.prefix}/" class="flex items-center gap-2 whitespace-nowrap rounded-md font-bold text-gog-ink outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gog-link"><svg viewBox="0 0 512 512" width="24" height="24" class="h-6 w-6 flex-none" aria-hidden="true" focusable="false"><rect width="512" height="512" fill="#1F1929"/><path fill="none" stroke="#F1F4F8" stroke-width="64" d="M370 144H234a56 56 0 0 0-56 56v112a56 56 0 0 0 56 56h48a56 56 0 0 0 56-56v-56h-80"/></svg><span class="max-[560px]:sr-only">GOG Free Games Mail</span></a>
         <div class="flex items-center gap-1 max-[360px]:gap-0">
           <a href="${t.prefix}/free-games"${year ? "" : ' aria-current="page"'} class="rounded-md px-2.5 py-1.5 whitespace-nowrap outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gog-link max-[560px]:px-2 max-[360px]:px-1.5 bg-gog-panel text-gog-ink">${esc(t.navAll)}</a>
           <a href="${t.prefix}/advertise" class="site-nav-advertise rounded-md px-2.5 py-1.5 whitespace-nowrap outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gog-link max-[560px]:px-2 max-[360px]:px-1.5 hover:bg-gog-panel hover:text-gog-ink">${esc(t.navAdvertise)}</a>
@@ -491,7 +491,9 @@ function renderList(games, now, year, lang = "en") {
 
 // Writes the file only if it changed. The list pages show "Updated <date>" (in their language),
 // which would change every day on its own, so that line is ignored when comparing.
+// Pages get a title short enough for search results (page-i18n.js fitTitle).
 function writeIfChanged(file, content) {
+  if (file.endsWith(".html")) content = pageI18n.fitTitle(content);
   const old = fs.existsSync(file) ? fs.readFileSync(file, "utf8") : "";
   const strip = (s) => s.replace(/<p [^>]*data-updated>[^<]*<\/p>|Updated [A-Z][a-z]+ \d+, \d{4}/, "");
   if (strip(old) === strip(content)) return false;

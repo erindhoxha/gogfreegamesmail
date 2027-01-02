@@ -189,4 +189,24 @@ function localize(html, path, lang, opts) {
 
 const readDict = (file) => (fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, "utf8")) : {});
 
-module.exports = { page, localize, translate, texts, keyOf, readDict };
+// Search engines cut titles over about 70 characters (Bing warns about them). A longer title
+// loses its " | Site Name" ending, or else becomes the page's heading, whichever is shorter;
+// a title that fits, or a page without a better option, stays as it is.
+const TITLE_MAX = 70;
+const plain = (html) =>
+  squash(html.replace(/<[^>]+>/g, "").replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&nbsp;/g, " "));
+const chars = (s) => [...s].length;
+const escText = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+function fitTitle(html) {
+  const m = html.match(/<title>([^<]*)<\/title>/);
+  if (!m) return html;
+  const title = plain(m[1]);
+  if (chars(title) <= TITLE_MAX) return html;
+  const heading = plain(html.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/)?.[1] || "");
+  const options = [title.replace(/\s+\|\s+[^|]+$/, ""), heading].filter((t) => t && chars(t) < chars(title));
+  if (!options.length) return html;
+  const best = options.find((t) => chars(t) <= TITLE_MAX) || options.sort((x, y) => chars(x) - chars(y))[0];
+  return html.replace(m[0], () => `<title>${escText(best)}</title>`);
+}
+
+module.exports = { page, localize, translate, texts, keyOf, readDict, fitTitle };
