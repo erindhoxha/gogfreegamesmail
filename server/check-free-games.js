@@ -9,14 +9,14 @@ const { buildSite, allGames, PAST_FILE } = require("./site");
 const { updateInfo } = require("./game-pages");
 const { buildSubject, buildHtml, buildText } = require("./email");
 const { sponsorFor } = require("./sponsor");
-const { createDraft, sendReminder, isUrgent, isExpired, nextDigestAt, requireEnv } = require("./draft-digest");
+const { createDraft, sendLater, sendReminder, isUrgent, isExpired, nextDigestAt, requireEnv } = require("./draft-digest");
 
 // GOG sometimes gives the same game away again months later, so a notified game becomes
 // eligible again once this window passes.
 const SEEN_TTL_DAYS = 45;
 
 // Games whose offer ends before the 17:00 digest get their own draft right away.
-// Like the digest, it's only a draft: nothing reaches subscribers until you click Send.
+// Like the digest, it goes out 30 minutes after the test copy (auto-send.js; AUTO_SEND=off: a draft).
 async function draftUrgent(state, now) {
   const urgent = state.pending.filter((g) => isUrgent(g, state, now));
   if (urgent.length === 0) return;
@@ -42,8 +42,9 @@ async function draftUrgent(state, now) {
       urgent: true,
     });
     console.log(`created urgent draft ${id} "${subject}"`);
+    const at = await sendLater(mailjet, id);
     try {
-      await sendReminder(mailjet, { id, subject, games: urgent, urgent: true });
+      await sendReminder(mailjet, { id, subject, games: urgent, urgent: true, at });
     } catch (error) {
       console.error(`urgent reminder failed: ${error.response?.data ? JSON.stringify(error.response.data) : error.message}`);
     }

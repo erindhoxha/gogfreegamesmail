@@ -1,5 +1,5 @@
-// Turns the pending queue into a Mailjet campaign draft and sends a test copy for review.
-// Nothing reaches subscribers until you open the draft in Mailjet and click Send.
+// Turns the pending queue into a Mailjet campaign draft, sends a test copy for review, and
+// schedules the draft to go out 30 minutes later (auto-send.js; AUTO_SEND=off: it waits for you).
 //
 //   node server/draft-digest.js            first run at/after 17:00 Europe/Berlin, once per day
 //   FORCE_SEND=true node ...               ignore the time gate
@@ -15,12 +15,13 @@ const { buildSubject, buildHtml, buildText } = require("./email");
 const { sponsorFor } = require("./sponsor");
 const { buildSite } = require("./site");
 const { drawCard } = require("./card");
+const { autoSend, scheduleSend, timeLabel, SEND_DELAY_MINUTES } = require("./auto-send");
 
 const SEND_TIMEZONE = "Europe/Berlin";
 const SEND_HOUR = 17;
 
 // An offer that ends before the next digest plus this buffer gets its own urgent draft.
-// The buffer covers GitHub starting the digest run late and the time it takes you to click Send.
+// The buffer covers GitHub starting the digest run late and the 30 minutes before a draft goes out.
 const URGENT_BUFFER_MS = 6 * 60 * 60 * 1000;
 
 // GitHub often starts scheduled runs hours late, so the gate is "at or after", not "exactly".
@@ -110,8 +111,22 @@ async function createDraft(mailjet, { subject, html, text, games, urgent = false
 
 const MAILJET_DRAFTS_URL = "https://app.mailjet.com/campaigns";
 
+// Schedules a finished draft to go out (auto-send.js). Returns when, or null when it's left as a
+// draft: AUTO_SEND=off, or Mailjet refused (then the reminder says so, and you send it).
+async function sendLater(mailjet, id) {
+  if (!autoSend()) return null;
+  try {
+    const at = await scheduleSend(mailjet, id);
+    console.log(`draft ${id} scheduled for ${at.toISOString()}`);
+    return at;
+  } catch (error) {
+    console.error(`scheduling draft ${id} failed: ${error.response?.data ? JSON.stringify(error.response.data) : error.message}`);
+    return null;
+  }
+}
+
 // A plain nudge, separate from the test copy, so a waiting draft doesn't get missed.
-async function sendReminder(mailjet, { id, subject, games, urgent = false }) {
+async function sendReminder(mailjet, { id, subject, games, urgent = false, at = null }) {
   const to = requireEnv("TEST_RECIPIENT");
   const lines = games.map((g) => `- ${g.title}: ${g.note}`);
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
@@ -120,10 +135,19 @@ async function sendReminder(mailjet, { id, subject, games, urgent = false }) {
       {
         From: { Email: requireEnv("MJ_FROM_EMAIL"), Name: "GOG Free Games bot" },
         To: [{ Email: to }],
-        Subject: urgent
+        Subject: at
+          ? `Scheduled: GOG email goes out at ${timeLabel(at)} (${games.length} game${games.length === 1 ? "" : "s"})`
+          : urgent
           ? `URGENT: GOG draft ready, ${hoursLeft(games) || "ends before the digest"}`
           : `Review needed: GOG draft ready (${games.length} game${games.length === 1 ? "" : "s"})`,
-        TextPart: [
+        TextPart: at ? [
+          `This GOG Free Games Mail email goes out to subscribers at ${timeLabel(at)}, ${SEND_DELAY_MINUTES} minutes after the test copy.`,
+          ``,
+          `Draft #${id}: "${subject}"`,
+          ...lines,
+          ``,
+          `Check the test copy in your inbox. To stop it, open Mailjet > Campaigns before then and cancel the scheduled campaign: ${MAILJET_DRAFTS_URL}`,
+        ].join("\n") : [
           `A new GOG Free Games Mail draft is waiting in Mailjet. Nothing has been sent to subscribers.`,
           ...(urgent ? [``, `This offer ends before the 17:00 digest, so it has its own draft.`] : []),
           ``,
@@ -134,7 +158,10 @@ async function sendReminder(mailjet, { id, subject, games, urgent = false }) {
           `2. Open Mailjet > Campaigns > Drafts: ${MAILJET_DRAFTS_URL}`,
           urgent ? `3. Click Send now, before the offer ends.` : `3. Click Send. Some offers only last a day or two.`,
         ].join("\n"),
-        HTMLPart: `<p>A new GOG Free Games Mail draft is waiting in Mailjet. Nothing has been sent to subscribers.</p>
+        HTMLPart: at ? `<p>This GOG Free Games Mail email goes out to subscribers at <b>${timeLabel(at)}</b>, ${SEND_DELAY_MINUTES} minutes after the test copy.</p>
+<p><b>Draft #${id}:</b> ${esc(subject)}</p>
+<ul>${games.map((g) => `<li><b>${esc(g.title)}</b>: ${esc(g.note)}</li>`).join("")}</ul>
+<p>Check the test copy in your inbox. To stop it, open <a href="${MAILJET_DRAFTS_URL}">Mailjet &rsaquo; Campaigns</a> before then and cancel the scheduled campaign.</p>` : `<p>A new GOG Free Games Mail draft is waiting in Mailjet. Nothing has been sent to subscribers.</p>
 ${urgent ? "<p><b>This offer ends before the 17:00 digest, so it has its own draft.</b></p>" : ""}
 <p><b>Draft #${id}:</b> ${esc(subject)}</p>
 <ul>${games.map((g) => `<li><b>${esc(g.title)}</b>: ${esc(g.note)}</li>`).join("")}</ul>
@@ -193,9 +220,10 @@ async function main() {
   const mailjet = Mailjet.apiConnect(requireEnv("MJ_APIKEY_PUBLIC"), requireEnv("MJ_APIKEY_PRIVATE"));
   const id = await createDraft(mailjet, { subject, html, text, games });
   console.log(`created draft ${id} "${subject}" with ${games.length} game(s), test sent to ${process.env.TEST_RECIPIENT}`);
+  const at = await sendLater(mailjet, id);
 
   try {
-    const to = await sendReminder(mailjet, { id, subject, games });
+    const to = await sendReminder(mailjet, { id, subject, games, at });
     console.log(`reminder sent to ${to}`);
   } catch (error) {
     // The draft exists either way, so don't fail the run over the reminder.
@@ -230,4 +258,4 @@ if (require.main === module) {
   });
 }
 
-module.exports = { createDraft, sendReminder, isUrgent, isExpired, nextDigestAt, requireEnv };
+module.exports = { createDraft, sendLater, sendReminder, isUrgent, isExpired, nextDigestAt, requireEnv };
